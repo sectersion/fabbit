@@ -184,6 +184,28 @@ a week, not a month.
 A custom board, built around an MCU that already has a motion-control firmware port. That
 distinction is the whole decision.
 
+```mermaid
+flowchart TD
+    IN["120 V wall input<br/>fused inlet, mains switch, E-stop"]
+    IN --> PSU["24 V 10 A PSU"]
+    IN --> VFD["VFD, 120 V in"]
+    IN --> VAC["Shop vac, 700 W<br/>separate outlet if possible"]
+
+    VFD --> SP["500 W ER11 spindle<br/>12 k RPM"]
+    PSU --> CTRL["Controller board<br/>RP2040 + W5500 + 6 x TMC2209<br/>24 V to 5 V to 3.3 V bucks"]
+
+    CTRL -->|"step / dir / enable"| MOT["Steppers: X, Y, Z, nut runner"]
+    CTRL -->|"0-10 V or PWM"| VFD
+    CTRL -->|"tach in"| SP
+    CTRL -->|SPI| ETH["RJ45 magjack"]
+    CTRL -->|"MOSFET low side"| SOL["Solenoids: shaft lock, air blast"]
+    SENS["Sensors: 3 x pressure switch, tool present,<br/>probe, door interlock, E-stop, homing"] --> CTRL
+```
+
+Note where power goes: the 24 V rail feeds the **controller board**, which carries the
+stepper drivers, and the board drives the motors. The rail never touches a motor directly.
+
+
 | Block | Choice | Notes |
 |---|---|---|
 | MCU | **RP2040**, QFN-56 | grblHAL port exists; PIO generates steps; ~$1 |
