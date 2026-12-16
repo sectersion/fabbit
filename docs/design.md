@@ -1,0 +1,260 @@
+# Design
+
+The machine: a board printer. Blanks in a hopper, finished bare-copper boards in a tray,
+one button. Single-sided FR2, 1.6 mm, boards up to 100 × 100 mm, unique designs, no
+chemicals, no operator skill.
+
+This document freezes the decidable decisions with numbers. One subsystem cannot be
+decided on paper — the tool changer — and is flagged at the end.
+
+---
+
+## 1. Envelope and layout
+
+Three coplanar stations in a row along X. Coplanar is a hard rule: one Z reference for
+the whole bed.
+
+```
+        X travel 400 mm
+  <----------------------------------->
+  +----------+  +----------+  +----------+
+  |  HOPPER  |  |  PLATEN  |  |  TRAY    |
+  | 120×120  |  | 120×120  |  | 120×120  |
+  | spring   |  | vacuum   |  | finished |
+  | stack    |  | granite  |  | boards   |
+  +----------+  +----------+  +----------+
+        Y travel 140 mm
+```
+
+| Item | Value | Why |
+|---|---|---|
+| Blank | 120 × 120 × 1.6 mm FR2 | One size for every job; fixture is trivial |
+| Max board | 100 × 100 mm | Spec ceiling, 10 mm margin each side |
+| X travel | 400 mm | 3 × 120 + 2 × 10 gaps + margin |
+| Y travel | 140 mm | 120 + 20 |
+| Z travel | 80 mm | stack 48 mm + clearance + tool length |
+| Hopper depth | 30 blanks = 48 mm | spring platform keeps the top blank at fixed Z |
+| Footprint | ~560 × 420 × 480 mm | desk machine, 25-35 kg |
+| Frame | 2040 extrusion + printed brackets | no machined parts |
+
+The gantry bridges two X rails, so the Y beam is short (~180 mm) and stiff. Nothing is
+cantilevered.
+
+---
+
+## 2. Motion
+
+| Axis | Rail | Screw | Motor | Resolution |
+|---|---|---|---|---|
+| X | 2 × MGN12H, 400 mm | 1204 ballscrew | NEMA 17, 0.55 N·m | 1.25 µm/step |
+| Y | 1 × MGN12H, 140 mm | 1204 ballscrew | NEMA 17, 0.55 N·m | 1.25 µm/step |
+| Z | 1 × MGN12, 80 mm | 1204 ballscrew | NEMA 17, 0.55 N·m | 1.25 µm/step |
+
+Resolution is 200 steps/rev × 16 microsteps ÷ 4 mm lead. Microstepping is resolution, not
+accuracy — the accuracy numbers that matter are C7 ballscrew lead error (±0.05 mm/300 mm)
+and preloaded-nut backlash (<0.02 mm).
+
+**Ballscrews, not T8.** T8 with Delrin anti-backlash nuts is cheaper by ~$80 and wears
+out — the preload is a spring, and after a few hundred boards the backlash is visible. For
+a machine that must run unattended, the wear item is the disqualifier.
+
+25 mm/s is 375 RPM at a 4 mm lead, well under ballscrew critical speed for a 400 mm span.
+
+---
+
+## 3. Z reference — decided on paper
+
+This was the open question. It resolves without an experiment.
+
+The error budget: isolation depth window is 0.05-0.15 mm, so total Z error must stay
+under ~0.03 mm.
+
+| Contribution | Value | Handled by |
+|---|---|---|
+| Board warp | up to 0.3 mm | vacuum platen conforms the sheet to the plate |
+| Platen flatness | 0.01-0.02 mm over 100 mm (granite) | fixed, calibrated once |
+| Material thickness variation | ±0.16 mm (FR2 tolerance) | one touch-off per board |
+| Machine Z repeatability | ~0.01 mm | ballscrew + preloaded nut |
+| **Residual** | **~0.03 mm** | inside the 0.05-0.15 mm window |
+
+The vacuum does the work: 30 kPa on a 100 × 100 board is ~300 N, and a 0.3 mm bow in a
+1.6 mm sheet needs ~6 N to flatten. 50× margin. Once the sheet is conformed to a flat
+plate, the reference surface is the *plate*, which does not change from board to board.
+
+**So: no probe mesh. No floating head. One touch-off per board (~2 s), plus a one-time
+platen calibration at setup.**
+
+That deletes an entire software subsystem, the probe-continuity problem, and 77 s of
+probing per board. It also means the isolation depth is referenced to a surface you
+control rather than to a measurement of a surface you don't.
+
+Fallback if the measured residual exceeds 0.05 mm: add a 5 × 5 mesh (25 points, ~30 s).
+Cheap to add later, wrong to build first.
+
+### Platen
+
+- Ground aluminum tooling plate (flat ~0.05 mm/300 mm, $30-50) or granite (0.01 mm, $60-90).
+  Buy it flat; C10 forbids machining it.
+- 1 mm hole grid at 10 mm pitch for vacuum distribution.
+- Soft closed-cell foam gasket in a perimeter channel, 3-5 mm, to seal against a warped edge.
+- Plenum underneath, filtered, so chips never reach the pump.
+- Air blast across the plate between boards — a chip under the sheet is a local height
+  error nothing else can fix.
+
+---
+
+## 4. Vacuum — three circuits
+
+| Circuit | Pressure | Flow | Switch answers |
+|---|---|---|---|
+| Platen | ~30 kPa | low | board present and seated? |
+| Shroud | 5-10 kPa | 20-50 CFM | filter clogged? |
+| Pick cup | ~30 kPa | very low | did the pick succeed? |
+
+One pump plus valves; three independent pressure switches, because a silent vacuum
+failure is a ruined board with no error message.
+
+The shroud is a soft skirt a few mm above the board — deliberately not sealed, or the
+airflow lifts the workpiece and fights the platen. Cyclone then HEPA on the exhaust.
+
+---
+
+## 5. Material handling
+
+- **Hopper:** 30 blanks on a spring platform, top blank always at fixed Z.
+- **Pick head:** fixed beside the spindle on its own 40 mm pneumatic stroke, 40 mm bellows
+  cup. Not a rack tool — that would need a fluid coupling through the toolholder interface.
+- **Registration:** irrelevant. The board is cut out of the blank, so ±1 mm placement costs
+  nothing. The pick head rides a precise gantry and only has to be within a millimeter.
+- **Tray:** finished boards drop from under 5 mm, picked from the copper face.
+
+Sequence per board: pick blank → place on platen → vacuum on → touch off → isolation →
+drill → outline → vacuum off → pick → tray.
+
+Failure handling: double-pick (vacuum sensor + retry + air-blast separation), no-pick
+(retry twice, then pause), chip under blank (air blast, then re-seat).
+
+---
+
+## 6. Tooling
+
+All tools on 3.175 mm shanks, one ER11 collet size, three rack slots.
+
+| Slot | Tool | Job |
+|---|---|---|
+| 1 | 0.2 mm 30° V-bit | isolation, engraved legend |
+| 2 | 0.9 mm carbide drill | THT holes |
+| 3 | 1.0 mm 2-flute endmill | outline (curved — V-scoring cannot do crazy shapes) |
+
+Spindle: 300 W BLDC, ER11, 12 k RPM, 48 V, air cooled. Runout gate ≤20 µm at the tool tip,
+measured per holder.
+
+---
+
+## 7. The tool changer — not decidable on paper
+
+This is the one subsystem that cannot be frozen by analysis. An ATC is the least reliable
+mechanism in the machine and it is mandatory, because autonomy is the requirement. That is
+the deal you are accepting.
+
+Three candidate architectures:
+
+| Option | Repeatability | Cost | Risk |
+|---|---|---|---|
+| **Off-the-shelf quick-change chuck** + rack of pre-assembled holders | 20-50 µm runout | $40-120 | runout may be marginal; needs selection |
+| **Kinematic / magnetic coupling** (3 balls into 3 V-grooves + dog clutch) | inherently ~5 µm | $100 DIY | unproven at 12 k RPM; chips in the grooves destroy repeatability |
+| **Purchased ISO20 ATC spindle** | 5-10 µm | ~$450 + compressor | proven, but heavy, needs VFD and 220 V |
+
+Requirements any option must meet: tool-present sensing, touch-off after every change,
+runout ≤20 µm at the tip, air blast on the seat, and a retry path. Rack outside the work
+envelope, pockets covered.
+
+**Recommendation:** prototype the quick-change chuck option first (cheapest, fastest to
+test) and measure runout at the tip on all three holders. If it holds ≤20 µm, it wins and
+the design freezes around it. If not, the ISO20 spindle is the fallback and the budget
+moves up ~$400.
+
+This is the only place a bench test precedes the design freeze, and it should be scoped to
+a week, not a month.
+
+---
+
+## 8. Electronics
+
+| Block | Choice | Notes |
+|---|---|---|
+| Controller | FluidNC on ESP32, standalone | no OS, no cloud, web UI, macros, M6 support |
+| Steppers | 4 × TMC2209 or external drivers | 24 V |
+| Spindle | 48 V PSU + PWM + tach input | RPM sag is the bit-breakage signal |
+| Sensors | 3 × vacuum pressure switch, tool-present, door interlock, E-stop, homing | each fault pauses, never continues |
+| Outputs | 2 solenoids (drawbar, air blast) | |
+| Job input | SD card + web upload | offline-first |
+
+The I/O count justifies a custom board later, but v1 should be a bought ESP32 board so
+bring-up risk stays off the critical path.
+
+---
+
+## 9. Software
+
+```
+KiCad template  →  kicad-cli export  →  preflight/quote  →  CAM  →  post-processor  →  FluidNC
+   (rules)          (gerber+excellon)     (verdict+time)    (toolpaths)  (order, M6)      (run)
+```
+
+- **Preflight** rejects out-of-spec boards with a human-readable reason before metal moves.
+  This is the reliability mechanism, not a nicety.
+- **Post-processor** groups by tool, orders drill hits nearest-neighbor, inserts tool change
+  and touch-off, applies the single-point Z offset.
+- **Queue** on the controller: a manifest of jobs, so 30 boards run as one unattended batch.
+
+---
+
+## 10. BOM
+
+| Item | Cost |
+|---|---|
+| Extrusion, brackets, fasteners | $120 |
+| Rails (2 × 400, 1 × 140, 1 × 80 MGN12) | $90 |
+| Ballscrews (3 × 1204 + nuts, couplers, bearings) | $120 |
+| Motors (4 × NEMA 17) + drivers | $80 |
+| Controller, PSUs, wiring, DIN rail | $200 |
+| Spindle, collets, driver | $110 |
+| ATC (chuck + rack + holders) | $120 |
+| Vacuum: pump, cyclone, HEPA, hose, valves, sensors | $150 |
+| Platen, gasket, plenum | $60 |
+| Pick head: cylinder, cup, valve | $40 |
+| Enclosure panels, hinges, interlock | $80 |
+| Tooling and spares (bits, drills, endmills) | $120 |
+| **Total** | **~$1,290** |
+| With 20% contingency | **~$1,550** |
+
+---
+
+## 11. Performance model
+
+Per 100 × 100 board, 25 mm/s rapids, 15 mm/s cutting:
+
+| Step | Time |
+|---|---|
+| Pick, place, vacuum, touch-off | 20 s |
+| Isolation (~2.5 m path) | 5.5 min |
+| Drilling (~60 holes) | 1.6 min |
+| Outline (400 mm, 2 passes) | 1.7 min |
+| Tool changes (3 × 20 s) | 1.0 min |
+| Pick, tray | 10 s |
+| **Total** | **~10 min** |
+
+Smaller boards scale down roughly with perimeter and hole count: a 50 × 50 blinky lands
+near 4 min. Human time is 5 min in, 5 min out, regardless of batch size.
+
+---
+
+## 12. Open items
+
+| # | Item | Blocks |
+|---|---|---|
+| 1 | Board size distribution | stack footprint, whether 30-up is real, Y travel |
+| 2 | Budget ceiling ($1,500 or $2,500) | ATC option, platen material |
+| 3 | Corpus measurement (min gap, min trace, hole sizes) | design rules, template |
+| 4 | ATC bench test | design freeze on §7 |
