@@ -181,17 +181,58 @@ a week, not a month.
 
 ## 8. Electronics
 
+A custom board, built around an MCU that already has a motion-control firmware port. That
+distinction is the whole decision.
+
 | Block | Choice | Notes |
 |---|---|---|
-| Controller | FluidNC on ESP32, standalone | no OS, no cloud, web UI, macros, M6 support |
-| Steppers | 4 × TMC2209 or external drivers | 24 V |
-| Spindle | 48 V PSU + PWM + tach input | RPM sag is the bit-breakage signal |
-| Sensors | 3 × vacuum pressure switch, tool-present, door interlock, E-stop, homing | each fault pauses, never continues |
-| Outputs | 2 solenoids (drawbar, air blast) | |
-| Job input | SD card + web upload | offline-first |
+| MCU | **RP2040**, QFN-56 | grblHAL port exists; PIO generates steps; ~$1 |
+| Network | **W5500** over SPI + RJ45 magjack | wired Ethernet, deterministic, no WiFi stack |
+| Steppers | 6 × TMC2209 | 4 axes + spares, 24 V |
+| Spindle | VFD 0-10 V or PWM + relay + tach input | RPM sag is the bit-breakage signal |
+| Sensors | 3 × vacuum pressure switch, tool-present, probe, door interlock, E-stop, homing | each fault pauses, never continues |
+| Outputs | 2 solenoids (nut-runner lock, air blast) | |
+| Job input | SD card + HTTP upload | offline-first, no cloud |
 
-The I/O count justifies a custom board later, but v1 should be a bought ESP32 board so
-bring-up risk stays off the critical path.
+### Why RP2040 and not CH32V203
+
+The CH32V203 is a good chip — 144 MHz RISC-V, dual USB, CAN, cheap and available. It is the
+wrong chip for *this* job, and the reason has nothing to do with the silicon.
+
+grblHAL is ported to STM32F1/F3/F4/F7, ESP32, iMXRT, LPC176x, SAM3X, SAMD21, MSP432,
+TMC123/129x, PSoC5, and RP2040/RP2350. **CH32V203 is not on that list**, and neither
+FluidNC nor Klipper supports it either. Choosing it means writing the motion controller
+yourself: step generation, a lookahead planner, probing, tool-change macros, a TCP stack,
+and a web UI. That is months of work, and it sits directly on top of the "incredibly
+reliable" requirement.
+
+RP2040 is on the list, costs $1, and its PIO blocks generate steps in hardware. This machine
+needs about 60 kHz aggregate step rate (25 mm/s at 1.25 µm/step on three axes), which is well
+inside what it can do.
+
+Where CH32V203 *is* a good fit: small peripheral boards. A tool-changer controller, a sensor
+board, an LED panel — places where the firmware is a few hundred lines and self-contained.
+Use it there if you want to use it.
+
+### Alternatives, if RP2040 does not suit
+
+| Option | Trade |
+|---|---|
+| **STM32F407 + LAN8720** | native Ethernet MAC over RMII, lwIP in the grblHAL STM32F4 port; LQFP-100 is easier to hand-solder than QFN |
+| **ESP32-S3 + W5500** | FluidNC, WiFi *and* wired; Ooznest ships exactly this combination on a commercial grblHAL board, so there is precedent |
+| **Teensy 4.1 / iMXRT1062** | most mature grblHAL networking, but it is a module rather than a chip on your board |
+
+Wired Ethernet over WiFi, deliberately: a machine that pauses mid-board because the access
+point roamed is a machine that scrapped a board. WiFi is an optional module later.
+
+### Board notes
+
+- 4-layer, 100 × 100 mm. This is **not** a board the machine can make — v1 is single-sided,
+  so the controller comes from JLCPCB.
+- Bring-up risk is real. Order the board early, and bring up a Pico + a W5500 module on
+  breadboard first so firmware problems are never confused with a soldering problem.
+- Ground the spindle VFD separately from the logic ground, and keep the Ethernet pair away
+  from the stepper drivers. A 24 kHz PWM next to an RMII bus is how you get phantom faults.
 
 ---
 
