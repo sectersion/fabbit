@@ -146,7 +146,7 @@ All tools on 3.175 mm shanks, one ER11 collet size, three rack slots.
 | 2 | 0.9 mm carbide drill | THT holes |
 | 3 | 1.0 mm 2-flute endmill | outline (curved — V-scoring cannot do crazy shapes) |
 
-Spindle: 300 W BLDC, ER11, 12 k RPM, 48 V, air cooled. Runout gate ≤20 µm at the tool tip,
+Spindle: 500 W ER11, 12 k RPM, air cooled, driven by a 120 V VFD. Runout gate ≤20 µm at the tool tip,
 measured per holder.
 
 ---
@@ -193,6 +193,35 @@ distinction is the whole decision.
 | Sensors | 3 × vacuum pressure switch, tool-present, probe, door interlock, E-stop, homing | each fault pauses, never continues |
 | Outputs | 2 solenoids (nut-runner lock, air blast) | |
 | Job input | SD card + HTTP upload | offline-first, no cloud |
+
+### Power
+
+One 24 V rail for everything DC. The TMC2209 tops out at 29 V, so 24 V is not a
+compromise — it is the correct rail for the chosen drivers, and 48 V would mean switching
+to TMC5160 for no benefit at these loads.
+
+| Load | Rail | Current |
+|---|---|---|
+| 4 × NEMA 17 | 24 V | ~4 A typical, 8 A peak |
+| 2 solenoids | 24 V | 1 A intermittent |
+| RP2040, W5500, sensors | 5 / 3.3 V via buck | 0.5 A at 24 V |
+| **PSU** | **24 V 10 A** | 240 W |
+| Spindle | 120 V AC via VFD | ~5 A at 500 W |
+| Shop vac | 120 V AC | ~6 A at 700 W |
+
+The spindle cannot be on the 24 V rail. 0.8 kW at 24 V is 33 A, and a DC spindle big enough
+to be useful is a 775-class motor whose runout will break 0.2 mm V-bits. The VFD spindle
+runs on mains, and that is also what makes the nut-runner possible, because a VFD holds
+torque at low RPM where a BLDC does not.
+
+**Watch the breaker.** A 0.8 kW spindle (~7.8 A) plus a 1 kW shop vac (~8.3 A) is 16 A on a
+15 A circuit — it will trip mid-board. A 500 W spindle plus a 700 W vac is about 11 A, which
+fits with margin. If both must run, put the vac on a different outlet.
+
+Two practical notes: start the vac before the job and leave it running, because an induction
+motor starting next to a switching supply can brown out the controller and reset it
+mid-cut; and keep the VFD ground separate from logic ground, with the Ethernet pair routed
+away from the stepper drivers.
 
 ### Why RP2040 and not CH32V203
 

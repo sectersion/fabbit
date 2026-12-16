@@ -29,13 +29,13 @@ different boards — but there is a machine that makes each one in twenty minute
 | Min trace / gap | 0.3 mm target; 0.15 mm machine capability, pending corpus measurement |
 | Holes | 0.9 mm THT |
 | Tools | 0.2 mm V-bit, 0.9 mm drill, 1.0 mm endmill |
-| Spindle | 0.8 kW ER11, VFD, 12 k RPM |
+| Spindle | 500 W ER11, 120 V VFD, 12 k RPM |
 | Envelope | 400 × 140 × 80 mm |
 | Accuracy | ±0.05 mm XY, ~0.03 mm Z residual |
 | Cycle | ~10 min per 100 × 100 board, ~4 min per 50 × 50 |
 | Human time | 5 min to load, 5 min to unload, regardless of batch size |
-| Hardware cost | $1,382, or $1,659 with contingency |
-| Board cost | ~$2.58 marginal |
+| Hardware cost | $1,346, or $1,615 with contingency |
+| Board cost | ~$2.55 marginal |
 
 ---
 

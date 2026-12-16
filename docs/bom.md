@@ -12,9 +12,9 @@ number as an estimate and re-check at order time. Expect ±20% on imports.
 
 | Scenario | Hardware | With 20% |
 |---|---|---|
-| **Manual swap** (build this first) | $1,258 | $1,509 |
-| **Nut-runner ATC** (target) | **$1,383** | **$1,659** |
-| ISO20 ATC spindle | $2,793 | $3,351 |
+| **Manual swap** (build this first) | $1,221 | $1,465 |
+| **Nut-runner ATC** (target) | **$1,346** | **$1,615** |
+| ISO20 ATC spindle | $2,766 | $3,319 |
 
 Machine hardware excludes blanks: 50 × FR2 120 × 120 at $0.70 each, $35.
 
@@ -49,7 +49,8 @@ precision mechanism is added. It is a known hobby pattern with published builds,
 product, so it carries real risk — the estimate carries a rework allowance for that reason.
 
 It requires a VFD spindle rather than a BLDC one, because the nut-runner needs controlled
-low-speed torque. That is why the spindle line is a 0.8 kW VFD unit.
+low-speed torque. That is why the spindle line is a 500 W VFD unit on mains, not a DC
+spindle on the 24 V rail.
 
 ### ISO20 ATC spindle — $1,630
 
@@ -71,7 +72,7 @@ for the VFD, and adds a compressor to the office. Only worth it above a $3,300 c
 
 **Build v1 with the manual swap, prove the nut-runner in parallel, ship it when it works.**
 
-The machine minus the ATC is $1,258 and can already make boards. The ATC is the only
+The machine minus the ATC is $1,221 and can already make boards. The ATC is the only
 subsystem whose reliability is empirical, so it should not sit on the critical path of
 everything else.
 
@@ -83,10 +84,10 @@ everything else.
 |---|---|
 | FR2 blank, 120 × 120 × 1.6 mm | $0.70 |
 | Tooling wear (V-bit, drill, endmill amortized) | $0.50 |
-| Machine amortization ($1,383 over 1,000 boards) | $1.38 |
-| **Total** | **$2.58** |
+| Machine amortization ($1,346 over 1,000 boards) | $1.35 |
+| **Total** | **$2.55** |
 
-At 30 boards/hour and $2.58 marginal cost, payback against JLC's per-design minimum is
+At 30 boards/hour and $2.55 marginal cost, payback against JLC's per-design minimum is
 roughly 500 boards. The real argument was never cost — it is same-day turnaround with no
 minimum order and no sorting.
 
