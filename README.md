@@ -41,6 +41,8 @@ different boards — but there is a machine that makes each one in twenty minute
 
 ## Design at a glance
 
+![System block diagram](docs/block-diagram.png)
+
 Three coplanar stations in a row — hopper, work platen, output tray — so one Z reference
 serves the whole bed.
 
