@@ -184,6 +184,10 @@ a week, not a month.
 A custom board, built around an MCU that already has a motion-control firmware port. That
 distinction is the whole decision.
 
+![System block diagram](block-diagram.svg)
+
+Full diagram: [block-diagram.html](block-diagram.html) (open in a browser, print-friendly).
+
 ```mermaid
 flowchart TD
     IN["120 V wall input<br/>fused inlet, mains switch, E-stop"]

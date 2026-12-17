@@ -71,6 +71,7 @@ grblHAL. Standalone, no OS, no cloud.
 | [`docs/design.md`](docs/design.md) | The machine: envelope, motion, Z reference, material handling, tooling, electronics, software, performance model. |
 | [`docs/bom.md`](docs/bom.md) | Cost scenarios and the reasoning behind the tool-changer choice. |
 | [`bom.csv`](bom.csv) | Editable line items. `Total USD` is a formula, so change a qty and the total follows. |
+| [`docs/block-diagram.html`](docs/block-diagram.html) | The whole system on one page: mains, 24 V, control board, actuators, feedback, material handling, software pipeline. |
 
 ---
 
