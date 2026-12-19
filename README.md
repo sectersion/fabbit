@@ -80,7 +80,8 @@ compressed-air line and no duct to a window.
 | [`docs/audit.md`](docs/audit.md) | What can come out, ranked. The cuts already made, and the one subsystem that only exists for autonomy. |
 | [`docs/bom.md`](docs/bom.md) | Cost scenarios and the reasoning behind the tool-changer choice. |
 | [`bom.csv`](bom.csv) | Editable line items. `Total USD` is a formula, so change a qty and the total follows. |
-| [`docs/block-diagram.html`](docs/block-diagram.html) | The whole system on one page: mains, 24 V, control board, actuators, feedback, material handling, software pipeline. |
+| [`docs/proposal.md`](docs/proposal.md) | The proposal: problem, design, dependability, cost, break-even, plan, risks, and what is still unknown. |
+| [`docs/block-diagram.svg`](docs/block-diagram.svg) | The whole system on one page: mains, 24 V, control board, actuators, feedback, material handling, software pipeline. |
 
 ---
 

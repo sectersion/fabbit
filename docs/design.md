@@ -233,7 +233,7 @@ distinction is the whole decision.
 
 ![System block diagram](block-diagram.svg)
 
-Full diagram: [block-diagram.html](block-diagram.html) (open in a browser, print-friendly).
+Full diagram: [block-diagram.svg](block-diagram.svg).
 
 ```mermaid
 flowchart TD
