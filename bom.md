@@ -7,8 +7,8 @@ noted, before tax and freight.
 |---|---|---|---|---|---|---|---|---|
 | 1 | Spindle kit | 0.8 kW ER11, 24000 RPM, air cooled, body Ø65 × 223 mm, 110 V variant; includes 1.5 kW VFD, 65 mm clamp, 9 × ER11 collets (Φ1-Φ7 + Φ4, Φ6), aviation plug | 1 | $163.49 | $163.49 | [AliExpress 3256807888040504](https://www.aliexpress.us/item/3256807888040504.html) | 2026-12-19 | 4 × 7002 bearings, max torque 0.32 N·m, 3.0 A, 400 Hz |
 | 2 | Linear rail | MGN15H, 150 mm, with carriage | 1 | $12.36 | $12.36 | [AliExpress 2252799821165718](https://www.aliexpress.us/item/2252799821165718.html) | 2026-12-19 | Z axis. 16 mm block height, 32 mm wide, 43.4 mm long, 21.56 N·m allowable moment |
-| 3 | Ballscrew kit | SFU1204, C7 rolled, **200 mm**, BK10 + BF10 + DCG12H nut housing + coupler | 1 | $21.27 | $21.27 | AliExpress | 2026-12-19 | Z axis. 4 mm lead. Coupler supplied is 6.35 × 8 mm, which needs a 1/4" motor shaft or a replacement |
-| | | | | | **$197.12** | | | |
+| 3 | Ballscrew kit | SFU1204, C7 rolled, **200 mm**, BK10 + BF10 + DCG12H nut housing + coupler | 1 | $21.74 | $21.74 | [AliExpress 2251832853926580](https://www.aliexpress.us/item/2251832853926580.html) | 2026-12-19 | Z axis. 4 mm lead. Coupler supplied is 6.35 × 8 mm, which needs a 1/4" motor shaft or a replacement |
+| | | | | | **$197.59** | | | |
 
 ## Still to buy
 
