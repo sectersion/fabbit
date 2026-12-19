@@ -4,7 +4,7 @@ An honest pass over the design looking for things to delete. The target is not a
 machine, it is a machine with fewer ways to fail. Every subsystem listed here is one that
 exists, costs money, and can break.
 
-Current state: **eight subsystems, seven sensors, forty-odd line items, $1,300 hardware.**
+Current state: **eight subsystems, seven sensors, forty-odd line items, $1,538 hardware.**
 
 ---
 
@@ -98,7 +98,7 @@ want six-up simplicity". Both are coherent:
 | Human time per board | ~20 s | ~40 s |
 | Sensors | 8 | 6 |
 | Failure modes | +3, all hard to diagnose | — |
-| Cost | $1,300 | $1,275 |
+| Cost | $1,538 | $1,513 |
 
 **Recommendation: keep it, for now.** It is $25 and it is the difference between a machine
 that runs for an hour unattended and a machine that needs someone every ten minutes. But if
@@ -117,8 +117,8 @@ board made instead of ordered saves about **$1.30**.
 
 | Counting | Boards to pay back $1,185 |
 |---|---|
-| Parts and tooling only | **1,000** |
-| Plus staff time at $15/hour (about six minutes saved per design) | **464** |
+| Parts and tooling only | **1,183** |
+| Plus staff time at $15/hour (about six minutes saved per design) | **549** |
 
 At Hack Club's actual volume — about 400 boards per blinky event, six events a year, **2,400
 boards** — the machine pays back in **four and a half months** on cash alone and **two months**
@@ -159,8 +159,8 @@ Three conclusions:
 
 ## Revised system
 
-**Eight subsystems**, **seven sensors**, **$1,300** hardware, **$1,559** with contingency,
-**$2.50** per board.
+**Eight subsystems**, **seven sensors**, **$1,538** hardware, **$1,845** with contingency,
+**$2.74** per board.
 
 The rule that produced this list, for the next time the design grows:
 

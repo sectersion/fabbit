@@ -1035,7 +1035,7 @@ sup a {
   <header class="doc-head">
     <p class="kicker">Proposal for Hack Club HQ</p>
     <h1 class="title">Fabbit: a PCB fab for Hack Club</h1>
-    <p class="lede">A desktop mill that turns a Gerber file and a blank of copper-clad into a finished board in about ten minutes, with no chemicals. Budget is <strong>$1,559</strong>, and fourteen weeks to a machine we can trust.</p>
+    <p class="lede">A desktop mill that turns a Gerber file and a blank of copper-clad into a finished board in about ten minutes, with no chemicals. Budget is <strong>$1,845</strong>, and fourteen weeks to a machine we can trust.</p>
     <p class="byline">Oliver Bigbee, for Max Wofford. 19 December 2026.</p>
   </header>
 
@@ -1045,10 +1045,10 @@ sup a {
     <p>A quick-turn house prices per design and requires five pieces. Four hundred unique boards is not one bulk order; it is four hundred orders of five, four of which we throw away. We pay for two thousand boards to get four hundred, upload four hundred times, wait days for each batch, and then sort the results into four hundred envelopes.</p>
     <p>We already buy the components in bulk. The board is the part that still moves at minimum-order speed, and it is the last thing standing between a kid and a finished project.</p>
     <div class="stats">
-      <div class="stat"><div class="label">Cost per unique design, out of house</div><div class="value">$2.50</div><div class="delta">including four boards nobody uses</div></div>
+      <div class="stat"><div class="label">Cost per unique design, out of house</div><div class="value">$2.74</div><div class="delta">including four boards nobody uses</div></div>
       <div class="stat"><div class="label">Turnaround</div><div class="value">days</div><div class="delta">per batch, per design</div></div>
       <div class="stat"><div class="label">On the desk</div><div class="value">10<small> min</small></div><div class="delta">one board, start to finish</div></div>
-      <div class="stat"><div class="label">Marginal cost</div><div class="value">$2.50</div><div class="delta">blank, tooling, amortization</div></div>
+      <div class="stat"><div class="label">Marginal cost</div><div class="value">$2.74</div><div class="delta">blank, tooling, amortization</div></div>
     </div>
     <p>Fabbit does not win on price. At these volumes a design costs about the same either way. What changes is that the board is finished the same afternoon, in the building, with no order to place and nothing to sort.</p>
   </section>
@@ -1364,33 +1364,34 @@ sup a {
         <thead><tr><th>Group</th><th class="num">Cost</th></tr></thead>
         <tbody>
           <tr><td>Frame, rails, ballscrews, motors</td><td class="num">$372</td></tr>
-          <tr><td>Controller board, PSUs, wiring, enclosure</td><td class="num">$399</td></tr>
+          <tr><td>Controller board, PSUs, wiring, enclosure</td><td class="num">$577</td></tr>
           <tr><td>Spindle, VFD, collets</td><td class="num">$115</td></tr>
           <tr><td>Automatic tool changer</td><td class="num">$101</td></tr>
-          <tr><td>Vacuum, extraction, filtration, sensors</td><td class="num">$163</td></tr>
+          <tr><td>Vacuum, extraction, filtration, sensors</td><td class="num">$183</td></tr>
           <tr><td>Platen, bed, material handling</td><td class="num">$90</td></tr>
-          <tr><td>Tooling and spares</td><td class="num">$60</td></tr>
-          <tr><td><strong>Total hardware</strong></td><td class="num"><strong>$1,300</strong></td></tr>
-          <tr><td>Contingency, 20%</td><td class="num">$260</td></tr>
-          <tr><td><strong>Ask</strong></td><td class="num"><strong>$1,559</strong></td></tr>
+          <tr><td>Tooling and spares</td><td class="num">$100</td></tr>
+          <tr><td><strong>Total hardware</strong></td><td class="num"><strong>$1,538</strong></td></tr>
+          <tr><td>Contingency, 20%</td><td class="num">$307</td></tr>
+          <tr><td><strong>Ask</strong></td><td class="num"><strong>$1,845</strong></td></tr>
         </tbody>
       </table>
     </div>
     <p>These are list prices from AliExpress, Amazon, LCSC and JLCPCB, collected in December, and imports move. The line items are in the repository as a spreadsheet that recalculates when you edit a quantity.</p>
-    <p>Per board, the machine costs about $2.50: a blank at $0.70, tooling wear at $0.50, and amortization over a thousand boards at $1.30.</p>
+    <p>Per board, the machine costs about $2.74: a blank at $0.70, tooling wear at $0.50, and amortization over a thousand boards at $1.54.</p>
+    <p>The controller line is the one worth interrogating, because it is a custom board and not a part you can price from a listing. Five assembled boards, a second board revision in case the first is wrong, and a mains side done properly — inlet, contactor, fuses, earthing — come to $577, and that is with assembly outsourced to JLCPCB rather than soldered by hand.</p>
 
     <h3>Break-even</h3>
     <p>Out of house, a design costs about $2.50 including the four spare boards. In house the marginal cost is $1.20, so each board we make instead of order saves about $1.30 in cash.</p>
     <div class="table">
       <table>
-        <thead><tr><th>Counting</th><th class="num">Boards to pay back $1,300</th></tr></thead>
+        <thead><tr><th>Counting</th><th class="num">Boards to pay back $1,538</th></tr></thead>
         <tbody>
-          <tr><td>Parts and tooling only</td><td class="num">1,000</td></tr>
-          <tr><td>Plus staff time at $15/hour, about six minutes saved per design</td><td class="num">464</td></tr>
+          <tr><td>Parts and tooling only</td><td class="num">1,183</td></tr>
+          <tr><td>Plus staff time at $15/hour, about six minutes saved per design</td><td class="num">549</td></tr>
         </tbody>
       </table>
     </div>
-    <p style="margin-top:16px">At 2,400 boards a year that is a payback of five months on cash alone, or just over two months once staff time counts. After that it saves roughly $3,000 a year.</p>
+    <p style="margin-top:16px">At 2,400 boards a year that is a payback of about six months on cash alone, or under three months once staff time counts. After that it saves roughly $3,000 a year.</p>
     <p style="margin-top:16px">The same number settles capacity. Twenty-four hundred boards at three and a half minutes each is about 140 hours of machine time a year, under three hours a week. One machine is enough. The load is uneven, though: an event is around 23 hours of cutting, so the machine has to survive two or three days of running rather than a steady weekly trickle.</p>
   </section>
 
@@ -1427,7 +1428,7 @@ sup a {
   <section>
     <h2>The ask</h2>
     <div class="ask">
-      <p><strong>$1,559</strong> for parts and tooling, bench space with a normal outlet, and fourteen weeks of part-time work with a checkpoint at week four.</p>
+      <p><strong>$1,845</strong> for parts and tooling, bench space with a normal outlet, and fourteen weeks of part-time work with a checkpoint at week four.</p>
       <p>The machine is built with a 3D printer, a drill press and hand tools. There are no machined parts and nothing that needs a workshop we do not have.</p>
     </div>
   </section>

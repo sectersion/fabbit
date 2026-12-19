@@ -12,9 +12,9 @@ number as an estimate and re-check at order time. Expect ±20% on imports.
 
 | Scenario | Hardware | With 20% |
 |---|---|---|
-| **Self-contained, automatic tool change** (recommended) | **$1,300** | **$1,559** |
-| without the tool changer, prompted swaps | $1,199 | $1,439 |
-| with an ISO20 ATC spindle instead | $2,835 | $3,402 |
+| **Self-contained, automatic tool change** (recommended) | **$1,538** | **$1,845** |
+| without the tool changer, prompted swaps | $1,437 | $1,724 |
+| with an ISO20 ATC spindle instead | $3,073 | $3,688 |
 
 Machine hardware excludes blanks: 50 × FR2 120 × 120 at $0.70 each, $35.
 
@@ -88,11 +88,11 @@ failure modes are already instrumented.
 |---|---|
 | FR2 blank, 120 × 120 × 1.6 mm | $0.70 |
 | Tooling wear (V-bit, drill, endmill amortized) | $0.50 |
-| Machine amortization ($1,300 over 1,000 boards) | $1.30 |
-| **Total** | **$2.50** |
+| Machine amortization ($1,538 over 1,000 boards) | $1.54 |
+| **Total** | **$2.74** |
 
-At 30 boards/hour and $2.50 marginal cost, payback against JLC's per-design minimum is
-about 1,000 boards on cash alone, or 464 if staff time counts at $15/hour — four and a half
+At 30 boards/hour and $2.74 marginal cost, payback against JLC's per-design minimum is
+about 1,180 boards on cash alone, or 550 if staff time counts at $15/hour — four and a half
 months at Hack Club's 2,400 boards a year. The real argument
 was never cost — it is same-day turnaround with no minimum order and no sorting.
 
