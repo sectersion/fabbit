@@ -78,7 +78,7 @@ compressed-air line and no duct to a window.
 | [`docs/design.md`](docs/design.md) | The machine: envelope, motion, Z reference, material handling, tooling, electronics, software, performance model. |
 | [`docs/reliability.md`](docs/reliability.md) | How "dependable" gets built: fault classes, instrumentation, derating, consumables, and the validation definition. |
 | [`docs/audit.md`](docs/audit.md) | What can come out, ranked. The cuts already made, and the one subsystem that only exists for autonomy. |
-| [`docs/bom.md`](docs/bom.md) | Cost scenarios and the reasoning behind the tool-changer choice. |
+| [`docs/bom.md`](docs/bom.md) | Every part, priced, with a column saying whether each number was seen on a product page or estimated. |
 | [`bom.csv`](bom.csv) | Editable line items. `Total USD` is a formula, so change a qty and the total follows. |
 | [`docs/proposal.md`](docs/proposal.md) | The proposal: problem, design, dependability, cost, break-even, plan, risks, and what is still unknown. |
 | [`docs/block-diagram.svg`](docs/block-diagram.svg) | The whole system on one page: mains, 24 V, control board, actuators, feedback, material handling, software pipeline. |
