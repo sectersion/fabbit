@@ -11,8 +11,8 @@ noted, before tax and freight.
 | 4 | Stepper | NEMA 17 **42HS40**, 2 A, 0.42-0.48 N·m, 5 mm shaft, 40 mm body, 1 m cable | 4 | $14.14 | $56.56 | AliExpress | 2026-12-19 | X, Y, Z and the nut runner. 5 mm shaft: the kit coupler is 6.35 mm, so a 5 × 8 coupler is needed |
 | 5 | Coupler | Jaw spider coupler, D25 × L35, **5 × 8 mm** | 3 | $4.75 | $14.25 | [AliExpress 3256805844884811](https://www.aliexpress.us/item/3256805844884811.html) | 2026-12-19 | One per axis. Replaces the 6.35 × 8 in the ballscrew kit |
 | 6 | Collet | ER11-1/8 (3.175 mm), imperial, accuracy 0.005 mm | 2 | $9.85 | $19.70 | [AliExpress 3256811372675418](https://www.aliexpress.us/item/3256811372675418.html) | 2026-12-19 | One in use, one spare. Tighter than the spindle, so it will not be the error source |
-| 7 | Z axis plates | 6061, 6 mm — fixed plate (rail, BK10, BF10, motor) and moving plate (block, nut housing, clamp) | 1 | $18.00 | $18.00 | self-machined | 2026-12-19 | material only; machined in house from a 6 mm offcut |
-| | | | | | **$306.10** | | | |
+| 7 | Z axis plates | 6061, 6 mm — fixed plate (rail, BK10, BF10, motor) and moving plate (block, nut housing, clamp) | 1 | $35.00 | $35.00 | SendCutSend | 2026-12-19 | estimate for two plates with holes, cut from DXF; confirm at order |
+| | | | | | **$323.10** | | | |
 
 ## Still to buy
 
