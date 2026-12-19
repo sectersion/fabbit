@@ -121,12 +121,13 @@ pressure. One device that does both is a shop vac, and a shop vac is a thing on 
 ### Extraction is a closed loop
 
 ```
-shroud -> cyclone (chips) -> HEPA H13 (fines) -> blower -> back into the enclosure
+shroud -> foam prefilter (chips) -> HEPA H13 (fines) -> blower -> back into the enclosure
 ```
 
 Recirculating rather than venting. There is no duct to a window and no loss of room air, so
 the enclosure can be genuinely sealed against dust and noise. Phenolic dust is fine and
-light; a single-stage cyclone plus HEPA catches it long before the blower.
+light — grams per board — so a washable foam prefilter plus HEPA catches it long before the
+blower. A cyclone would be three parts and three sealed joints doing the job of one.
 
 Filter service is the one scheduled chore: the pressure switch on the shroud line trips as
 the HEPA loads, and the machine stops and asks rather than running a pass with no
@@ -250,7 +251,7 @@ flowchart TD
     IN --> BLOWER["Internal blower, 250 W<br/>shroud - cyclone - HEPA - recirculated"]
 
     VFD --> SP["500 W ER11 spindle<br/>12 k RPM"]
-    PSU --> CTRL["Controller board<br/>RP2040 + W5500 + 4 x TMC2209<br/>24 V to 5 V to 3.3 V bucks"]
+    PSU --> CTRL["Controller board<br/>RP2040 + W5500 + 3 x TMC2209<br/>24 V to 5 V to 3.3 V bucks"]
     PSU --> PUMP["24 V vacuum pump<br/>platen and pick cup"]
 
     CTRL -->|"step / dir / enable"| MOT["Steppers: X, Y, Z"]
@@ -269,9 +270,9 @@ stepper drivers, and the board drives the motors. The rail never touches a motor
 |---|---|---|
 | MCU | **RP2040**, QFN-56 | grblHAL port exists; PIO generates steps; ~$1 |
 | Network | **W5500** over SPI + RJ45 magjack | wired Ethernet, deterministic, no WiFi stack |
-| Steppers | 6 × TMC2209 | 4 axes + spares, 24 V |
+| Steppers | 3 × TMC2209 | X, Y, Z at 24 V |
 | Spindle | VFD 0-10 V or PWM + relay + tach input | RPM sag is the bit-breakage signal |
-| Sensors | 3 × vacuum pressure switch, tool-present, probe, door interlock, E-stop, homing | each fault pauses, never continues |
+| Sensors | 2 × pressure switch, probe, door interlock, E-stop, homing | each fault pauses, never continues. Tool presence comes from the touch-off length check. |
 | Outputs | 2 solenoids (platen vacuum, pick cup) | no compressed air anywhere in the machine |
 | Job input | SD card + HTTP upload | offline-first, no cloud |
 
@@ -339,8 +340,10 @@ point roamed is a machine that scrapped a board. WiFi is an optional module late
 
 ### Board notes
 
-- 4-layer, 100 × 100 mm. This is **not** a board the machine can make — v1 is single-sided,
-  so the controller comes from JLCPCB.
+- 2-layer, 100 × 100 mm. Three axes, one valve, seven sensors and a W5500 over SPI fit two
+  layers comfortably, and two layers is cheaper to buy, faster to assemble and far easier to
+  inspect and rework. This is **not** a board the machine can make — v1 is single-sided — so
+  the controller comes from JLCPCB.
 - Bring-up risk is real. Order the board early, and bring up a Pico + a W5500 module on
   breadboard first so firmware problems are never confused with a soldering problem.
 - Ground the spindle VFD separately from the logic ground, and keep the Ethernet pair away
@@ -365,22 +368,13 @@ KiCad template  →  kicad-cli export  →  preflight/quote  →  CAM  →  post
 
 ## 10. BOM
 
-| Item | Cost |
-|---|---|
-| Extrusion, brackets, fasteners | $120 |
-| Rails (2 × 400, 1 × 140, 1 × 80 MGN12) | $90 |
-| Ballscrews (3 × 1204 + nuts, couplers, bearings) | $120 |
-| Motors (4 × NEMA 17) + drivers | $80 |
-| Controller, PSUs, wiring, DIN rail | $200 |
-| Spindle, collets, driver | $110 |
-| ATC (chuck + rack + holders) | $120 |
-| Vacuum: pump, cyclone, HEPA, hose, valves, sensors | $150 |
-| Platen, gasket, plenum | $60 |
-| Pick head: cup, valve, arm | $25 |
-| Enclosure panels, hinges, interlock | $80 |
-| Tooling and spares (bits, drills, endmills) | $120 |
-| **Total** | **~$1,290** |
-| With 20% contingency | **~$1,550** |
+Line items live in [`bom.csv`](../bom.csv) — edit that, not this file. Scenarios and reasoning
+are in [bom.md](bom.md).
+
+| | Hardware | With 20% |
+|---|---|---|
+| Current design | **$1,164** | **$1,397** |
+| Per board | $2.36 — blank, tooling wear, amortization over 1,000 boards | |
 
 ---
 

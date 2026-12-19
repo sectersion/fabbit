@@ -55,7 +55,7 @@
 <path d="M 1120 1060 L 1135 1060 L 1150 1060" fill="none" stroke="#4A5568" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M 1340 1060 L 1355 1060 L 1370 1060" fill="none" stroke="#4A5568" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M 980 268 L 1000 268 L 1000 232 L 1475 232 M 1135 232 L 1135 249 M 1325 232 L 1325 249 M 1475 232 L 1475 216" fill="none" stroke="#3C6FA8" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M 1195 660 L 1202 660 M 1195 720 L 1202 720 M 1195 780 L 1202 780 M 1195 840 L 1202 840 M 1195 900 L 1202 900 M 1202 660 L 1202 900 M 1202 660 L 1202 572 M 1202 572 L 905 572 M 905 572 L 905 474" fill="none" stroke="#6C51A3" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 1195 660 L 1202 660 M 1195 720 L 1202 720 M 1195 780 L 1202 780 M 1195 840 L 1202 840 M 1202 660 L 1202 840 M 1202 660 L 1202 572 M 1202 572 L 905 572 M 905 572 L 905 474" fill="none" stroke="#6C51A3" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M1130 242 L1135 250 L1140 242" fill="none" stroke="#3C6FA8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M1320 242 L1325 250 L1330 242" fill="none" stroke="#3C6FA8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 1470 223 L 1475 215 L 1480 223" fill="none" stroke="#3C6FA8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -104,7 +104,7 @@
 <text x="700" y="342" font-size="9.8" fill="#1D3F63" opacity="0.7" text-anchor="middle">wired Ethernet</text>
 <rect x="445" y="330" width="150" height="84" rx="7" fill="#FFFFFF" stroke="#D5D9E0" stroke-width="1" stroke-dasharray="4 3"/>
 <text x="520" y="362" font-size="12.5" font-weight="600" fill="#5A6472" text-anchor="middle">made elsewhere</text>
-<text x="520" y="378" font-size="9.8" fill="#5A6472" opacity="0.7" text-anchor="middle">4-layer, from JLCPCB:</text>
+<text x="520" y="378" font-size="9.8" fill="#5A6472" opacity="0.7" text-anchor="middle">2-layer, from JLCPCB:</text>
 <text x="520" y="390.5" font-size="9.8" fill="#5A6472" opacity="0.7" text-anchor="middle">the machine cannot</text>
 <text x="520" y="403" font-size="9.8" fill="#5A6472" opacity="0.7" text-anchor="middle">make its own controller</text>
 <rect x="830" y="64" width="150" height="64" rx="7" fill="#E8F0FA" stroke="#3C6FA8" stroke-width="1.4"/>
@@ -120,7 +120,7 @@
 <text x="905" y="348" font-size="12.5" font-weight="600" fill="#1D3F63" text-anchor="middle">tach input</text>
 <text x="905" y="364" font-size="9.8" fill="#1D3F63" opacity="0.7" text-anchor="middle">RPM sag = breakage</text>
 <rect x="830" y="408" width="150" height="64" rx="7" fill="#E8F0FA" stroke="#3C6FA8" stroke-width="1.4"/>
-<text x="905" y="434" font-size="12.5" font-weight="600" fill="#1D3F63" text-anchor="middle">sensor inputs x9</text>
+<text x="905" y="434" font-size="12.5" font-weight="600" fill="#1D3F63" text-anchor="middle">sensor inputs x7</text>
 <text x="905" y="450" font-size="9.8" fill="#1D3F63" opacity="0.7" text-anchor="middle">pull-ups - debounce</text>
 <rect x="1050" y="64" width="250" height="64" rx="7" fill="#E6F3EA" stroke="#2E7D4F" stroke-width="1.4"/>
 <text x="1175" y="90" font-size="12.5" font-weight="600" fill="#1A4A30" text-anchor="middle">VFD</text>
@@ -149,7 +149,7 @@
 <rect x="50" y="634" width="340" height="52" rx="7" fill="#E3F2F1" stroke="#1F7A72" stroke-width="1.4"/>
 <text x="220" y="664" font-size="11.5" font-weight="600" fill="#0F4A45" text-anchor="middle">shroud - skirt 3 mm off board</text>
 <rect x="50" y="700" width="340" height="52" rx="7" fill="#E3F2F1" stroke="#1F7A72" stroke-width="1.4"/>
-<text x="220" y="730" font-size="12.5" font-weight="600" fill="#0F4A45" text-anchor="middle">cyclone separator</text>
+<text x="220" y="730" font-size="12.5" font-weight="600" fill="#0F4A45" text-anchor="middle">foam prefilter, washable</text>
 <rect x="50" y="766" width="340" height="52" rx="7" fill="#E3F2F1" stroke="#1F7A72" stroke-width="1.4"/>
 <text x="220" y="796" font-size="12.5" font-weight="600" fill="#0F4A45" text-anchor="middle">HEPA H13, fines</text>
 <rect x="50" y="832" width="340" height="52" rx="7" fill="#E3F2F1" stroke="#1F7A72" stroke-width="1.4"/>
@@ -173,18 +173,16 @@
 <rect x="445" y="890" width="350" height="44" rx="7" fill="#FFFFFF" stroke="#D5D9E0" stroke-width="1" stroke-dasharray="4 3"/>
 <text x="620" y="916" font-size="11.5" font-weight="600" fill="#5A6472" text-anchor="middle">~3.5 min for a 50 x 50 blinky</text>
 <rect x="845" y="634" width="350" height="52" rx="7" fill="#F0EAF9" stroke="#6C51A3" stroke-width="1.4"/>
-<text x="1020" y="654" font-size="12.5" font-weight="600" fill="#3D2A63" text-anchor="middle">pressure switch, platen</text>
-<text x="1020" y="670" font-size="9.8" fill="#3D2A63" opacity="0.7" text-anchor="middle">board seated?</text>
+<text x="1020" y="654" font-size="12.5" font-weight="600" fill="#3D2A63" text-anchor="middle">pressure switch, hold-down</text>
+<text x="1020" y="670" font-size="9.8" fill="#3D2A63" opacity="0.7" text-anchor="middle">board seated, pick succeeded</text>
 <rect x="845" y="694" width="350" height="52" rx="7" fill="#F0EAF9" stroke="#6C51A3" stroke-width="1.4"/>
-<text x="1020" y="714" font-size="12.5" font-weight="600" fill="#3D2A63" text-anchor="middle">pressure switch, shroud</text>
+<text x="1020" y="714" font-size="11.5" font-weight="600" fill="#3D2A63" text-anchor="middle">pressure switch, extraction</text>
 <text x="1020" y="730" font-size="9.8" fill="#3D2A63" opacity="0.7" text-anchor="middle">filter clogged?</text>
 <rect x="845" y="754" width="350" height="52" rx="7" fill="#F0EAF9" stroke="#6C51A3" stroke-width="1.4"/>
-<text x="1020" y="774" font-size="12.5" font-weight="600" fill="#3D2A63" text-anchor="middle">pressure switch, pick cup</text>
-<text x="1020" y="790" font-size="9.8" fill="#3D2A63" opacity="0.7" text-anchor="middle">pick succeeded?</text>
+<text x="1020" y="774" font-size="12.5" font-weight="600" fill="#3D2A63" text-anchor="middle">touch-off plate = Z datum</text>
+<text x="1020" y="790" font-size="9.8" fill="#3D2A63" opacity="0.7" text-anchor="middle">also proves the tool length</text>
 <rect x="845" y="814" width="350" height="52" rx="7" fill="#F0EAF9" stroke="#6C51A3" stroke-width="1.4"/>
-<text x="1020" y="844" font-size="12.5" font-weight="600" fill="#3D2A63" text-anchor="middle">tool present in spindle</text>
-<rect x="845" y="874" width="350" height="52" rx="7" fill="#F0EAF9" stroke="#6C51A3" stroke-width="1.4"/>
-<text x="1020" y="904" font-size="12.5" font-weight="600" fill="#3D2A63" text-anchor="middle">touch-off plate = Z datum</text>
+<text x="1020" y="844" font-size="11.5" font-weight="600" fill="#3D2A63" text-anchor="middle">door interlock, E-stop, homing</text>
 <rect x="1250" y="634" width="360" height="52" rx="7" fill="#F2F4F7" stroke="#4A5568" stroke-width="1.4"/>
 <text x="1430" y="664" font-size="11.5" font-weight="600" fill="#232B36" text-anchor="middle">gantry - 2 x MGN12H, 400 mm X</text>
 <rect x="1250" y="698" width="360" height="52" rx="7" fill="#F2F4F7" stroke="#4A5568" stroke-width="1.4"/>

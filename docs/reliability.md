@@ -51,11 +51,17 @@ produces a scrap board with a success message.
 | Spindle | bit broken, collet slipping, bogging | RPM tach compared to commanded |
 | Z reference | wrong datum, probe contact lost | continuity check before every touch-off |
 | Tool change | wrong bit, bit not seated | touch-off length check against expected |
+| Air path | chip under a placed blank | blow-off before each place |
 | Motion | lost steps, jammed axis | follow error in the controller |
 | Enclosure | door open during a cut | interlock switch |
 
-Nine inputs. Each one is a cheap switch and a pull-up. Each one converts a scrap board into
+Seven inputs. Each one is a cheap switch and a pull-up. Each one converts a scrap board into
 a message.
+
+A sensor that duplicates another is worse than none: it is one more input that can drift and
+one more alarm that can be wrong. Tool presence is proven by the touch-off length check, so
+there is no separate tool sensor; the platen and the pick cup share a pump and never run at
+the same time, so they share one pressure switch.
 
 ---
 
