@@ -9,8 +9,7 @@ noted, before tax and freight.
 | 2 | Linear rail | MGN15H, 150 mm, with carriage | 1 | $12.36 | $12.36 | [AliExpress 2252799821165718](https://www.aliexpress.us/item/2252799821165718.html) | 2026-12-19 | Z axis. 16 mm block height, 32 mm wide, 43.4 mm long, 21.56 N·m allowable moment |
 | 3 | Ballscrew kit | SFU1204, C7 rolled, **200 mm**, BK10 + BF10 + DCG12H nut housing + coupler | 1 | $21.74 | $21.74 | [AliExpress 2251832853926580](https://www.aliexpress.us/item/2251832853926580.html) | 2026-12-19 | Z axis. 4 mm lead. Coupler supplied is 6.35 × 8 mm, which needs a 1/4" motor shaft or a replacement |
 | 4 | Stepper | NEMA 17 **42HS40**, 2 A, 0.42-0.48 N·m, 5 mm shaft, 40 mm body, 1 m cable | 4 | $14.14 | $56.56 | AliExpress | 2026-12-19 | X, Y, Z and the nut runner. 5 mm shaft: the kit coupler is 6.35 mm, so a 5 × 8 coupler is needed |
-| 5 | Coupler | Jaw spider coupler, D25 × L35, **5 × 8 mm** | 3 | $4.75 | $14.25 | AliExpress | 2026-12-19 | One per axis. Replaces the 6.35 × 8 in the ballscrew kit |
-| 6 | [3256805844884811](https://www.aliexpress.us/item/3256805844884811.html) | — | 1 | — | — | AliExpress | 2026-12-19 | awaiting name and price |
+| 5 | Coupler | Jaw spider coupler, D25 × L35, **5 × 8 mm** | 3 | $4.75 | $14.25 | [AliExpress 3256805844884811](https://www.aliexpress.us/item/3256805844884811.html) | 2026-12-19 | One per axis. Replaces the 6.35 × 8 in the ballscrew kit |
 | | | | | | **$268.40** | | | |
 
 ## Still to buy
