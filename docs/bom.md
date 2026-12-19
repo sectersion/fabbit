@@ -12,9 +12,9 @@ number as an estimate and re-check at order time. Expect ±20% on imports.
 
 | Scenario | Hardware | With 20% |
 |---|---|---|
-| **Self-contained, batch-by-tool** (recommended) | **$1,164** | **$1,397** |
-| plus nut-runner ATC (v2, optional) | $1,275 | $1,530 |
-| plus ISO20 ATC spindle | $2,679 | $3,215 |
+| **Self-contained, batch-by-tool, 4-layer** (recommended) | **$1,185** | **$1,421** |
+| plus nut-runner ATC (v2, optional) | $1,296 | $1,555 |
+| plus ISO20 ATC spindle | $2,700 | $3,240 |
 
 Machine hardware excludes blanks: 50 × FR2 120 × 120 at $0.70 each, $35.
 
@@ -90,12 +90,12 @@ failure modes are already instrumented.
 |---|---|
 | FR2 blank, 120 × 120 × 1.6 mm | $0.70 |
 | Tooling wear (V-bit, drill, endmill amortized) | $0.50 |
-| Machine amortization ($1,164 over 1,000 boards) | $1.16 |
-| **Total** | **$2.36** |
+| Machine amortization ($1,185 over 1,000 boards) | $1.18 |
+| **Total** | **$2.38** |
 
-At 30 boards/hour and $2.36 marginal cost, payback against JLC's per-design minimum is
-roughly 500 boards. The real argument was never cost — it is same-day turnaround with no
-minimum order and no sorting.
+At 30 boards/hour and $2.38 marginal cost, payback against JLC's per-design minimum is
+about 911 boards on cash alone, or 423 if staff time counts at $15/hour. The real argument
+was never cost — it is same-day turnaround with no minimum order and no sorting.
 
 ---
 

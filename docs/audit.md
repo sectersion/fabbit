@@ -4,7 +4,7 @@ An honest pass over the design looking for things to delete. The target is not a
 machine, it is a machine with fewer ways to fail. Every subsystem listed here is one that
 exists, costs money, and can break.
 
-Current state: **eight subsystems, nine sensors, forty-odd line items, $1,164 hardware.**
+Current state: **seven subsystems, seven sensors, forty-odd line items, $1,185 hardware.**
 
 ---
 
@@ -37,14 +37,15 @@ the same job in one part instead of three (cyclone, two hose joints, a chamber s
 
 Saves $24 and three sealed joints that were each a potential leak.
 
-### 2. Four-layer controller — cut to two
+### 2. Four-layer controller — considered, and kept
 
-The board grew a fourth layer to carry the tool changer's I/O and a clean Ethernet pair.
-With three axes, one valve, eight sensors and a W5500 over SPI, a 2-layer 100 × 100 routes
-comfortably. Two layers is cheaper to buy, cheaper to assemble, faster to order, and much
-easier to inspect and rework when a student has to fix their own mistake at 11 pm.
+A 2-layer board would route comfortably with three axes, one valve and seven sensors, and it
+would be cheaper, faster to order, and easier to rework. It was cut, then put back.
 
-Saves $20 and, more importantly, a week of layout.
+The fourth layer buys two things: a clean Ethernet pair kept away from the stepper drivers,
+and room for the v2 tool changer without respinning the board. Twenty dollars, against a
+mystery fault on a 24 kHz PWM line that takes a week to find — that is a bad trade twice
+over.
 
 ### 3. The tool-present sensor — cut
 
@@ -97,7 +98,7 @@ want six-up simplicity". Both are coherent:
 | Human time per board | ~20 s | ~40 s |
 | Sensors | 8 | 6 |
 | Failure modes | +3, all hard to diagnose | — |
-| Cost | $1,164 | $1,139 |
+| Cost | $1,185 | $1,160 |
 
 **Recommendation: keep it, for now.** It is $25 and it is the difference between a machine
 that runs for an hour unattended and a machine that needs someone every ten minutes. But if
@@ -105,6 +106,28 @@ the first machine proves hard to make reliable, this is the first subsystem to d
 before anything else, and without regret.
 
 ---
+
+## Break-even: how many boards justify the machine
+
+The question a sponsor will actually ask. Cash only, then cash plus staff time.
+
+Out of house, one unique design costs about **$2.50**, of which four boards are wasted on the
+five-piece minimum. In house, marginal cost is **$1.20** — blank and tooling wear. So every
+board made instead of ordered saves about **$1.30**.
+
+| Counting | Boards to pay back $1,185 |
+|---|---|
+| Parts and tooling only | **911** |
+| Plus staff time at $15/hour (about six minutes saved per design) | **423** |
+
+Two conclusions:
+
+- **It needs several hundred boards to be an investment at all.** Below roughly 400 it is a
+  workshop project — instructive, not justified on economics.
+- **The picker earns its own keep at about 300 boards.** It saves twenty seconds of handling
+  per board, roughly $0.08 at staff rates, against $25 of parts. That is the number that should
+  decide whether to cut it. The failure modes argue for cutting it, the arithmetic argues for
+  keeping it, and they meet at around 300 boards a year.
 
 ## What we already cut, and why it was right
 
@@ -132,8 +155,8 @@ before anything else, and without regret.
 
 ## Revised system
 
-**Seven subsystems** (extraction merged into vacuum), **seven sensors**, **$1,164** hardware,
-**$1,397** with contingency, **$2.36** per board.
+**Seven subsystems** (extraction merged into vacuum), **seven sensors**, **$1,185** hardware,
+**$1,421** with contingency, **$2.38** per board.
 
 The rule that produced this list, for the next time the design grows:
 
