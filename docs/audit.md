@@ -120,14 +120,18 @@ board made instead of ordered saves about **$1.30**.
 | Parts and tooling only | **911** |
 | Plus staff time at $15/hour (about six minutes saved per design) | **423** |
 
-Two conclusions:
+At Hack Club's actual volume — about 400 boards per blinky event, six events a year, **2,400
+boards** — the machine pays back in **four and a half months** on cash alone and **two months**
+counting staff time, then saves about **$3,100 a year**.
 
-- **It needs several hundred boards to be an investment at all.** Below roughly 400 it is a
-  workshop project — instructive, not justified on economics.
-- **The picker earns its own keep at about 300 boards.** It saves twenty seconds of handling
-  per board, roughly $0.08 at staff rates, against $25 of parts. That is the number that should
-  decide whether to cut it. The failure modes argue for cutting it, the arithmetic argues for
-  keeping it, and they meet at around 300 boards a year.
+Three conclusions:
+
+- **Volume is not the risk.** At 2,400 boards a year the machine is comfortably justified, and
+  the picker's 300-board payback is passed in the second month.
+- **Capacity is not the risk either.** 2,400 boards at ~3.5 minutes is 140 hours a year, under
+  three hours a week. One machine covers it; the load is bursty, about 23 hours per event.
+- **The risk is that it does not work.** Which is the whole reason for the reliability section
+  and the week-four checkpoint. The economics were never the hard part.
 
 ## What we already cut, and why it was right
 

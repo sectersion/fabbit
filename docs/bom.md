@@ -94,7 +94,8 @@ failure modes are already instrumented.
 | **Total** | **$2.38** |
 
 At 30 boards/hour and $2.38 marginal cost, payback against JLC's per-design minimum is
-about 911 boards on cash alone, or 423 if staff time counts at $15/hour. The real argument
+about 911 boards on cash alone, or 423 if staff time counts at $15/hour — four and a half
+months at Hack Club's 2,400 boards a year. The real argument
 was never cost — it is same-day turnaround with no minimum order and no sorting.
 
 ---
