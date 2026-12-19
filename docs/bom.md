@@ -87,13 +87,14 @@ failure modes are already instrumented.
 | Item | Cost |
 |---|---|
 | FR2 blank, 120 × 120 × 1.6 mm | $0.70 |
-| Tooling wear (V-bit, drill, endmill amortized) | $0.50 |
-| Machine amortization ($1,538 over 1,000 boards) | $1.54 |
-| **Total** | **$2.74** |
+| Tooling wear (V-bit, drill, endmill) | $0.85 |
+| **Marginal cost** | **$1.55** |
+| Amortization, first year at 2,400 boards | $0.64 |
+| **Year one, all in** | **$2.19** |
 
-At 30 boards/hour and $2.74 marginal cost, payback against JLC's per-design minimum is
-about 1,180 boards on cash alone, or 550 if staff time counts at $15/hour — four and a half
-months at Hack Club's 2,400 boards a year. The real argument
+Against JLC at $2.50 a design, the cash saving is $0.95 a board, so payback is about 1,619
+boards, or 628 once staff time counts at $15/hour. At 2,400 boards a year that is eight
+months and three months respectively. The real argument
 was never cost — it is same-day turnaround with no minimum order and no sorting.
 
 ---

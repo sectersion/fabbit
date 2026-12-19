@@ -112,17 +112,17 @@ before anything else, and without regret.
 The question a sponsor will actually ask. Cash only, then cash plus staff time.
 
 Out of house, one unique design costs about **$2.50**, of which four boards are wasted on the
-five-piece minimum. In house, marginal cost is **$1.20** — blank and tooling wear. So every
-board made instead of ordered saves about **$1.30**.
+five-piece minimum. In house, marginal cost is **$1.55** — blank and tooling wear. So every
+board made instead of ordered saves about **$0.95**.
 
 | Counting | Boards to pay back $1,185 |
 |---|---|
-| Parts and tooling only | **1,183** |
-| Plus staff time at $15/hour (about six minutes saved per design) | **549** |
+| Parts and tooling only | **1,619** |
+| Plus staff time at $15/hour (about six minutes saved per design) | **628** |
 
 At Hack Club's actual volume — about 400 boards per blinky event, six events a year, **2,400
-boards** — the machine pays back in **four and a half months** on cash alone and **two months**
-counting staff time, then saves about **$3,100 a year**.
+boards** — the machine pays back in **eight months** on cash alone and **three months** counting staff time,
+then saves about **$2,300 a year**.
 
 Three conclusions:
 
