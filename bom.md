@@ -10,7 +10,8 @@ noted, before tax and freight.
 | 3 | Ballscrew kit | SFU1204, C7 rolled, **200 mm**, BK10 + BF10 + DCG12H nut housing + coupler | 1 | $21.74 | $21.74 | [AliExpress 2251832853926580](https://www.aliexpress.us/item/2251832853926580.html) | 2026-12-19 | Z axis. 4 mm lead. Coupler supplied is 6.35 × 8 mm, which needs a 1/4" motor shaft or a replacement |
 | 4 | Stepper | NEMA 17 **42HS40**, 2 A, 0.42-0.48 N·m, 5 mm shaft, 40 mm body, 1 m cable | 4 | $14.14 | $56.56 | AliExpress | 2026-12-19 | X, Y, Z and the nut runner. 5 mm shaft: the kit coupler is 6.35 mm, so a 5 × 8 coupler is needed |
 | 5 | Coupler | Jaw spider coupler, D25 × L35, **5 × 8 mm** | 3 | $4.75 | $14.25 | [AliExpress 3256805844884811](https://www.aliexpress.us/item/3256805844884811.html) | 2026-12-19 | One per axis. Replaces the 6.35 × 8 in the ballscrew kit |
-| | | | | | **$268.40** | | | |
+| 6 | Collet | ER11-1/8 (3.175 mm), imperial, accuracy 0.005 mm | 2 | $9.85 | $19.70 | [AliExpress 3256811372675418](https://www.aliexpress.us/item/3256811372675418.html) | 2026-12-19 | One in use, one spare. Tighter than the spindle, so it will not be the error source |
+| | | | | | **$288.10** | | | |
 
 ## Still to buy
 
