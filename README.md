@@ -57,8 +57,10 @@ plate — so the reference surface becomes the plate, which does not change betw
 One touch-off per board handles thickness tolerance. No probe mesh, no height-correction
 software, no probing time.
 
-Tool changes happen with a nut-runner: the spindle drives its own collet nut on and off
-while a pin locks the shaft. Three pre-assembled collet + nut + bit stations sit in a rack.
+There is no automatic tool changer. Instead the work is sorted by tool: isolate all thirty
+blanks, swap the bit by hand in sixty seconds, drill all thirty, swap again, cut out all
+thirty. Three prompted swaps per run, with the machine unattended for 20-45 minute
+stretches in between. See [docs/reliability.md](docs/reliability.md) for the reasoning.
 
 The controller is a custom board — RP2040 for motion, W5500 for wired Ethernet — running
 grblHAL. Standalone, no OS, no cloud.
@@ -71,6 +73,7 @@ grblHAL. Standalone, no OS, no cloud.
 |---|---|
 | [`docs/constraints.md`](docs/constraints.md) | The requirement space, before any part was chosen. Also the six places where the constraints fight each other. |
 | [`docs/design.md`](docs/design.md) | The machine: envelope, motion, Z reference, material handling, tooling, electronics, software, performance model. |
+| [`docs/reliability.md`](docs/reliability.md) | How "dependable" gets built: fault classes, instrumentation, derating, consumables, and the validation definition. |
 | [`docs/bom.md`](docs/bom.md) | Cost scenarios and the reasoning behind the tool-changer choice. |
 | [`bom.csv`](bom.csv) | Editable line items. `Total USD` is a formula, so change a qty and the total follows. |
 | [`docs/block-diagram.html`](docs/block-diagram.html) | The whole system on one page: mains, 24 V, control board, actuators, feedback, material handling, software pipeline. |
@@ -83,7 +86,7 @@ grblHAL. Standalone, no OS, no cloud.
 |---|---|---|
 | Vacuum platen over probe mesh | 50× force margin means the vacuum flattens the warp, so the reference is the platen rather than the board. Deletes a software subsystem and 77 s of probing per board. | design §3 |
 | Ballscrews, not T8 | Anti-backlash nuts wear; wear disqualifies an unattended machine. | design §2 |
-| Nut-runner ATC over ISO20 spindle | $111 versus $1,630, same ER11 interface, so runout is unchanged. | bom.md |
+| No automatic tool changer | Sort work by tool instead: three prompted swaps per thirty boards, and the least reliable mechanism in the machine disappears. | design §7 |
 | RP2040 + W5500, not CH32V203 | grblHAL has no CH32V203 port; that part would mean writing the motion controller from scratch. | design §8 |
 | Wired Ethernet, not WiFi | A machine that pauses because an access point roamed has scrapped a board. | design §8 |
 | 0.9 mm as the only hole size | Single-sided boards have no vias, so small holes buy nothing and one size collapses the drill set. | design §6 |

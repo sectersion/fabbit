@@ -1035,7 +1035,7 @@ sup a {
   <header class="doc-head">
     <p class="kicker">Proposal — Hack Club HQ</p>
     <h1 class="title">Fabbit: a desktop PCB fab for Hack Club boards</h1>
-    <p class="lede">A machine that turns a Gerber and a blank of copper-clad into a finished board in <strong>ten minutes</strong>, unattended, with no chemicals. Budget is <strong>$1,615</strong> and fourteen weeks to a validated machine.</p>
+    <p class="lede">A machine that turns a Gerber and a blank of copper-clad into a finished board in <strong>ten minutes</strong>, unattended, with no chemicals. Budget is <strong>$1,482</strong> and fourteen weeks to a validated machine.</p>
     <p class="byline">Oliver Bigbee · for Max Wofford · 19 December 2026</p>
   </header>
 
@@ -1048,7 +1048,7 @@ sup a {
       <div class="stat"><div class="label">Cost per unique design, out of house</div><div class="value">$2.50</div><div class="delta">plus four boards nobody wants</div></div>
       <div class="stat"><div class="label">Turnaround</div><div class="value">days</div><div class="delta">and a minimum order</div></div>
       <div class="stat"><div class="label">On the desk</div><div class="value">10<small> min</small></div><div class="delta">one board, unattended</div></div>
-      <div class="stat"><div class="label">Marginal cost</div><div class="value">$2.55</div><div class="delta">blank, tooling, amortization</div></div>
+      <div class="stat"><div class="label">Marginal cost</div><div class="value">$2.44</div><div class="delta">blank, tooling, amortization</div></div>
     </div>
     <p>The case is not that Fabbit is cheaper. At these volumes it roughly matches. The case is that it is <strong>same-day, has no minimum, and never has to be sorted</strong>.</p>
   </section>
@@ -1056,7 +1056,8 @@ sup a {
   <section>
     <h2>What it is</h2>
     <p>A small CNC mill built to be a printer rather than a mill. Three flat stations in a row — a hopper of blanks, a vacuum work platen, and an output tray — with a gantry that moves the spindle between them.</p>
-    <p>Load thirty blanks, press go, walk away. The machine picks a blank, mills the isolation channels around every trace, drills the holes, cuts the outline, drops the board in the tray, and starts the next one. Five minutes to load, five minutes to unload, no attention in between.</p>
+    <p>Load thirty blanks, press go, walk away. The machine picks a blank, mills the isolation channels around every trace, drills the holes, cuts the outline, drops the board in the tray, and starts the next one. It interrupts you three times in a full run, once per cutting tool, and each interruption is sixty seconds of work at the spindle.</p>
+    <p>Five minutes to load, five minutes to unload, and about three minutes of bit changes across thirty boards.</p>
     <p>No etchant, no plating, no soldermask, no chemicals of any kind. The board comes out as bare copper on a phenolic blank: industrial-looking, completely functional, and solderable the moment it leaves the tray. Material is FR2 (paper core, phenolic resin, single-sided) rather than FR4, which matters — no glass fiber means less abrasive dust, longer tool life, and a far easier safety story for a room full of people.</p>
   </section>
 
@@ -1306,12 +1307,35 @@ sup a {
     <p>The obvious fix is to probe a grid of points and correct the height in software. The better fix is to flatten the material: 30 kPa of vacuum pulls about 300 N onto a 100 × 100 mm board, and flattening a 0.3 mm bow in a 1.6 mm phenolic sheet takes about 6 N. That is a fiftyfold margin. The vacuum does not merely hold the board, it conforms it to a flat plate.</p>
     <p>And once the board is conformed to a flat plate, the surface being cut is the plate — which does not change from board to board. Calibrate once, touch off one point per board for thickness, done. No probe mesh, no height-correction software, and no probing time in the cycle.</p>
 
-    <h3>Tool changes without a tool changer we have to invent</h3>
-    <p>Jobs need three tools: a V-bit to isolate, a drill for the holes, and an endmill to cut out the outline — a curved outline rules out scoring, so a real endmill is mandatory. Changing them by hand thirty times is exactly the human attention this machine exists to remove.</p>
-    <p>The cheap solution is a nut-runner: the spindle drives its own collet nut on and off while a pin locks the shaft, and each tool sits pre-assembled in a socket in the rack. It costs about $150, reuses the spindle's existing ER11 interface, and adds no new precision mechanism. Purchased automatic-tool-change spindles cost $1,040 and up, which is more than the rest of the machine combined.</p>
+    <h3>Sort the work by tool, don't build a tool changer</h3>
+    <p>Jobs need three tools: a V-bit to isolate, a drill for the holes, and an endmill to cut out the outline — a curved outline rules out scoring, so a real endmill is mandatory. The obvious response is an automatic tool changer, and it is the wrong one.</p>
+    <p>A tool changer is the least reliable mechanism you could put in this machine, and it exists to solve a scheduling problem. So solve the scheduling problem: isolate all thirty blanks, swap the bit by hand in sixty seconds, drill all thirty, swap again, cut out all thirty. Three prompted swaps per run, four seconds of human time per board, and the machine is unattended for stretches of twenty to forty-five minutes in between.</p>
+    <p>It removes the rack, the holders, the drawbar, the solenoid and the tool-present sensor, along with every way that assembly can jam. It also removes the one failure that would be hardest to catch: an intermittent connection through the toolholder producing a wrong height map, which looks exactly like success until the boards are ruined.</p>
 
     <h3>Ballscrews instead of lead screws</h3>
     <p>Cheap lead screws are usually paired with Delrin anti-backlash nuts whose preload is a spring. They work, and then they wear, and the backlash shows up as boards that were fine in February and are not in June. For a machine whose whole promise is unattended reliability, the wear item is the disqualifier. Ballscrews cost about $80 more across all three axes.</p>
+  </section>
+
+  <section>
+    <h2>How it stays dependable</h2>
+    <p class="intro">The requirement that outranks the others is that it works, every time, without anyone watching. That is a design constraint, not an aspiration, and it has a rule: fewer mechanisms, more sensors.</p>
+    <p>Every moving part is a failure mode you cannot test until it fails. Every sensor is a failure mode that announces itself. So the machine carries few mechanisms and enough instrumentation to know when one is lying.</p>
+    <div class="table">
+      <table>
+        <thead><tr><th>Subsystem</th><th>The failure it would hide</th><th>What tells us</th></tr></thead>
+        <tbody>
+          <tr><td>Chip extraction</td><td>filter clogged, hose off</td><td>pressure switch on the shroud line</td></tr>
+          <tr><td>Board hold-down</td><td>blank lifted, chip underneath</td><td>pressure switch on the platen</td></tr>
+          <tr><td>Blank pick</td><td>double-pick, no-pick</td><td>pressure switch on the cup, plus retry</td></tr>
+          <tr><td>Spindle</td><td>bit broken, collet slipping</td><td>RPM compared to commanded</td></tr>
+          <tr><td>Z reference</td><td>wrong datum</td><td>continuity check before every touch-off</td></tr>
+          <tr><td>Tool change</td><td>wrong bit, bit not seated</td><td>length check against expected</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Nine inputs, each a cheap switch. Each one turns a scrap board into a message — which is the whole difference between a machine you trust and a machine you check.</p>
+    <p>The other half is <strong>derating</strong>. The machine runs at about half of what it can do: 12,000 RPM instead of 24,000, 15 mm/s instead of 40, a 0.05 mm cut instead of 0.15. The cycle time barely changes, because the time goes into tool changes and travel, not cutting speed. It is nearly free, and it is where most of the reliability comes from.</p>
+    <p>And every fault has a policy decided in advance: resume, stop and ask, or log and continue. Collapsing those three into one behaviour is how machines end up either stopping constantly for nothing, or quietly finishing a ruined board.</p>
   </section>
 
   <section>
@@ -1344,17 +1368,16 @@ sup a {
           <tr><td>Frame, rails, ballscrews, motors</td><td class="num">$560</td></tr>
           <tr><td>Controller board, PSUs, wiring, enclosure</td><td class="num">$425</td></tr>
           <tr><td>Spindle, VFD, collets</td><td class="num">$113</td></tr>
-          <tr><td>Tool changer</td><td class="num">$111</td></tr>
           <tr><td>Vacuum, dust extraction, sensors</td><td class="num">$199</td></tr>
           <tr><td>Platen, bed, material handling</td><td class="num">$108</td></tr>
           <tr><td>Tooling and spares</td><td class="num">$60</td></tr>
-          <tr><td><strong>Total hardware</strong></td><td class="num"><strong>$1,346</strong></td></tr>
-          <tr><td>Contingency, 20%</td><td class="num">$269</td></tr>
-          <tr><td><strong>Ask</strong></td><td class="num"><strong>$1,615</strong></td></tr>
+          <tr><td><strong>Total hardware</strong></td><td class="num"><strong>$1,235</strong></td></tr>
+          <tr><td>Contingency, 20%</td><td class="num">$247</td></tr>
+          <tr><td><strong>Ask</strong></td><td class="num"><strong>$1,482</strong></td></tr>
         </tbody>
       </table>
     </div>
-    <p>Line items are in the repository as an editable spreadsheet; these are listed prices from AliExpress, Amazon, LCSC and JLCPCB, and imports move. Per board the machine costs about <strong>$2.55</strong> — a blank at $0.70, tooling wear at $0.50, and machine amortization over a thousand boards at $1.35.</p>
+    <p>Line items are in the repository as an editable spreadsheet; these are listed prices from AliExpress, Amazon, LCSC and JLCPCB, and imports move. Per board the machine costs about <strong>$2.44</strong> — a blank at $0.70, tooling wear at $0.50, and machine amortization over a thousand boards at $1.24.</p>
   </section>
 
   <section>
@@ -1362,7 +1385,7 @@ sup a {
     <ol class="timeline">
       <li><span class="when">Weeks 1–2</span><span class="what">Feasibility</span><span class="detail">A bench rig with a spindle and a flat plate. Prove 0.3 mm isolation on FR2 and measure the depth window.</span></li>
       <li><span class="when">Weeks 3–5</span><span class="what">Motion platform</span><span class="detail">Frame, rails, ballscrews. Measure backlash and repeatability against the 0.05 mm budget.</span></li>
-      <li><span class="when">Weeks 4–7</span><span class="what">Tool changer, in parallel</span><span class="detail">The one subsystem that cannot be settled on paper. Fifty pick-and-place cycles, runout measured at the tool tip.</span></li>
+      <li><span class="when">Weeks 4–7</span><span class="what">Dependability pass</span><span class="detail">Every sensor in the taxonomy wired and tested against a forced fault. Derating the whole machine to half its capability.</span></li>
       <li><span class="when">Weeks 6–10</span><span class="what">Software and dust</span><span class="detail">Gerber to G-code to board, one command. Shroud, cyclone, HEPA, and the airflow interlock that pauses a job.</span></li>
       <li><span class="when">Weeks 9–11</span><span class="what">Integration</span><span class="detail">First complete board, then five in a row without intervention.</span></li>
       <li><span class="when">Weeks 12–14</span><span class="what">Validation</span><span class="detail">Twenty different real boards, a documented build, and a per-board cost we measured rather than estimated.</span></li>
@@ -1376,8 +1399,8 @@ sup a {
       <table>
         <thead><tr><th>Risk</th><th>What we do about it</th></tr></thead>
         <tbody>
-          <tr><td>The tool changer is unproven at this size</td><td>Build it standalone, in parallel, and keep a two-tool manual fallback. It is the only subsystem whose reliability cannot be settled by analysis.</td></tr>
-          <tr><td>Real boards are tighter than the machine</td><td>Measure the archive first. Design rules come from what Hack Club boards actually are, enforced by the template and checked by preflight.</td></tr>
+          <tr><td>Something fails silently and ruins a board</td><td>Every subsystem that can fail quietly gets a sensor: extraction, hold-down, pick, spindle speed, tool length, Z contact. Silent failure is the only kind that produces a scrap board with a success message.</td></tr>
+          <tr><td>Reliability that only holds for one design</td><td>Validation is twenty different real boards, with every pause logged and explained. An unexplained pause counts as a failure even when the board is good.</td></tr>
           <tr><td>The blanks warp more than expected</td><td>The vacuum has a fiftyfold flattening margin. If measurement says otherwise, a coarse height map is thirty seconds of cycle time to add.</td></tr>
           <tr><td>Dust in a room full of people</td><td>Extraction at the cut, cyclone, HEPA, sealed electronics, and a pressure switch that pauses the job on low flow.</td></tr>
         </tbody>
@@ -1388,7 +1411,7 @@ sup a {
   <section>
     <h2>The ask</h2>
     <div class="ask">
-      <p><strong>$1,615</strong> for parts and tooling, bench space with a normal outlet, and fourteen weeks of part-time work with a hard checkpoint at week four.</p>
+      <p><strong>$1,482</strong> for parts and tooling, bench space with a normal outlet, and fourteen weeks of part-time work with a hard checkpoint at week four.</p>
       <p>The machine is designed to be built with a 3D printer, a drill press and hand tools. No machined parts, no special facilities, and nothing that needs a workshop we do not have.</p>
     </div>
   </section>
@@ -1399,7 +1422,7 @@ sup a {
     <ul>
       <li><strong>The design rules are a guess until we measure them.</strong> Before committing to 0.3 mm, I want to run every Gerber from past blinky events through a script and get the actual distribution of minimum gaps, trace widths and hole sizes. That afternoon of work turns the machine's specification from a judgement call into data.</li>
       <li><strong>Board size distribution.</strong> It sets the travel and the hopper depth. Everything so far assumes 100 × 100 mm maximum.</li>
-      <li><strong>The tool changer has not been built.</strong> It is a known hobby pattern with published examples, not a tested design. That is why it is scheduled first and kept off the critical path.</li>
+      <li><strong>Nothing here has been built yet.</strong> Every figure is a design estimate from datasheets and published specs. The week-four checkpoint exists to replace estimates with measurements before the rest of the budget is spent.</li>
     </ul>
     <p>Everything else — the Z strategy, the motion system, the controller, the cost — is decided and written down in the repository, with the reasoning attached.</p>
   </section>

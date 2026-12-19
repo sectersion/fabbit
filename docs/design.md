@@ -151,31 +151,57 @@ measured per holder.
 
 ---
 
-## 7. The tool changer — not decidable on paper
+## 7. Tool change: batch it, do not automate it
 
-This is the one subsystem that cannot be frozen by analysis. An ATC is the least reliable
-mechanism in the machine and it is mandatory, because autonomy is the requirement. That is
-the deal you are accepting.
+An automatic tool changer is the least reliable mechanism you could put in this machine, and
+it exists to solve a scheduling problem. Solve the scheduling problem instead.
 
-Three candidate architectures:
+**Sort the work by tool, not by board.** A run of thirty blanks becomes three passes:
 
-| Option | Repeatability | Cost | Risk |
+| Pass | Tool | Work | Time for 30 boards |
 |---|---|---|---|
-| **Off-the-shelf quick-change chuck** + rack of pre-assembled holders | 20-50 µm runout | $40-120 | runout may be marginal; needs selection |
-| **Kinematic / magnetic coupling** (3 balls into 3 V-grooves + dog clutch) | inherently ~5 µm | $100 DIY | unproven at 12 k RPM; chips in the grooves destroy repeatability |
-| **Purchased ISO20 ATC spindle** | 5-10 µm | ~$450 + compressor | proven, but heavy, needs VFD and 220 V |
+| 1 | 0.2 mm V-bit | isolate every board | ~45 min |
+| 2 | 0.9 mm drill | drill every board | ~20 min |
+| 3 | 1.0 mm endmill | cut out every board | ~30 min |
 
-Requirements any option must meet: tool-present sensing, touch-off after every change,
-runout ≤20 µm at the tip, air blast on the seat, and a retry path. Rack outside the work
-envelope, pockets covered.
+Between passes the machine pauses and asks for a tool. Someone opens the collet, drops in
+the next bit, touches off, presses go. That is about sixty seconds, three times per run.
 
-**Recommendation:** prototype the quick-change chuck option first (cheapest, fastest to
-test) and measure runout at the tip on all three holders. If it holds ≤20 µm, it wins and
-the design freezes around it. If not, the ISO20 spindle is the fallback and the budget
-moves up ~$400.
+**Three guaranteed human touches per thirty boards, versus a mechanism that has to work
+five hundred times without a single jam.** At four seconds per board, amortized, the swap
+costs nothing. The tool changer costs a quarter of the budget and every failure mode it
+carries.
 
-This is the only place a bench test precedes the design freeze, and it should be scoped to
-a week, not a month.
+This is what "set once, run unattended" actually means in practice: unattended for
+45-minute stretches, not for three days. The operator budget was always human time, not
+runtime, and three prompted swaps inside a working day is not a burden. A jammed drawbar in
+an unattended overnight run *is*.
+
+### What this removes
+
+- The rack, the holders, the drawbar, the solenoid, the air blast, and the tool-present
+  sensor — roughly $111 and the machine's least testable subsystem.
+- The failure where the machine grabs nothing and cuts air for twenty minutes.
+- The failure where it fails to release and drags the rack across the bed.
+- The requirement that probing survive a toolholder interface, which was the one place an
+  intermittent connection could silently produce a wrong height map.
+
+### What it costs
+
+- Boards sit in a buffer between passes, so the blank handling has to hold partially milled
+  boards. This is a tray with six pockets and a registration stop, not a new mechanism.
+- The CAM pipeline must be batch-aware: it needs to emit per-tool passes across a queue of
+  boards rather than one board end to end. That is bookkeeping in software, and software is
+  the part you can test without cutting metal.
+- One touch per pass needs to be *verifiable*. The touch-off plate confirms the new bit's
+  length before the pass starts, and a mismatch pauses instead of continuing.
+
+### When to reconsider
+
+If the machine runs reliably for a few hundred boards and the only remaining complaint is
+that people want overnight runs, add the nut-runner then — on a machine that is already
+proven, with the failure modes already instrumented. Do not build it first and hope the
+rest works.
 
 ---
 

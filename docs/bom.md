@@ -12,23 +12,26 @@ number as an estimate and re-check at order time. Expect ±20% on imports.
 
 | Scenario | Hardware | With 20% |
 |---|---|---|
-| **Manual swap** (build this first) | $1,221 | $1,465 |
-| **Nut-runner ATC** (target) | **$1,346** | **$1,615** |
+| **Batched tool changes** (recommended) | **$1,235** | **$1,482** |
+| Nut-runner ATC (v2, optional) | $1,346 | $1,615 |
 | ISO20 ATC spindle | $2,766 | $3,319 |
 
 Machine hardware excludes blanks: 50 × FR2 120 × 120 at $0.70 each, $35.
 
 ---
 
-## The three ATC options
+## Tool change options
 
-### Manual swap — $0
+### Batched tool changes — $0 — recommended
 
-Three tools, two prompts, ~30 s each. Not autonomous, so it fails the core requirement, but
-it is the right way to build v1 because it validates the platen, the vacuum, the toolpath,
-and the queue while the ATC is still on the bench.
+Sort the work by tool instead of by board: isolate all thirty blanks, swap, drill all
+thirty, swap, cut out all thirty. Three prompted sixty-second swaps per run instead of a
+mechanism that has to work five hundred times without a jam. See design §7.
 
-### Nut-runner ATC — $111 — **recommended**
+Unattended stretches run 20-45 minutes. Human time per thirty boards is about twelve
+minutes: load, unload, and three swaps.
+
+### Nut-runner ATC — $111 — v2, only if overnight runs become a requirement
 
 The spindle drives its own collet nut on and off. Each tool is a pre-assembled
 collet + nut + bit sitting in a socket in the rack. To pick one up, the machine lowers the
@@ -44,9 +47,11 @@ thread the nut on. Reverse to drop it.
 | Air blast nozzle and valve | $15 |
 | **Total** | **$111** |
 
-Why it wins: it uses the spindle's existing ER11 interface, so runout is unchanged and no
-precision mechanism is added. It is a known hobby pattern with published builds, not a
-product, so it carries real risk — the estimate carries a rework allowance for that reason.
+It uses the spindle's existing ER11 interface, so runout is unchanged and no precision
+mechanism is added. It is a known hobby pattern with published builds, not a product, so it
+carries real risk — the estimate carries a rework allowance for that reason. Deferred to v2:
+on a machine that has to be dependable, the least testable subsystem should not be in the
+first build.
 
 It requires a VFD spindle rather than a BLDC one, because the nut-runner needs controlled
 low-speed torque. That is why the spindle line is a 500 W VFD unit on mains, not a DC
@@ -70,11 +75,12 @@ for the VFD, and adds a compressor to the office. Only worth it above a $3,300 c
 
 ## Recommendation
 
-**Build v1 with the manual swap, prove the nut-runner in parallel, ship it when it works.**
+**Build v1 with batched tool changes. There is no automatic tool changer.**
 
-The machine minus the ATC is $1,221 and can already make boards. The ATC is the only
-subsystem whose reliability is empirical, so it should not sit on the critical path of
-everything else.
+The ATC is the least reliable mechanism available and the scheduling problem it solves is
+solved just as well by sorting work by tool. If the machine proves itself over a few hundred
+boards and overnight runs become a real requirement, add it then — to a machine whose
+failure modes are already instrumented.
 
 ---
 
@@ -84,10 +90,10 @@ everything else.
 |---|---|
 | FR2 blank, 120 × 120 × 1.6 mm | $0.70 |
 | Tooling wear (V-bit, drill, endmill amortized) | $0.50 |
-| Machine amortization ($1,346 over 1,000 boards) | $1.35 |
-| **Total** | **$2.55** |
+| Machine amortization ($1,235 over 1,000 boards) | $1.24 |
+| **Total** | **$2.44** |
 
-At 30 boards/hour and $2.55 marginal cost, payback against JLC's per-design minimum is
+At 30 boards/hour and $2.44 marginal cost, payback against JLC's per-design minimum is
 roughly 500 boards. The real argument was never cost — it is same-day turnaround with no
 minimum order and no sorting.
 
@@ -101,7 +107,7 @@ Order in this sequence so nothing idles waiting on a slow part:
    almost nothing else.
 2. **Spindle, VFD, collets, tooling** — the isolation test needs only this and a flat plate.
 3. **Rails, ballscrews, motors, controller board** — the motion platform.
-4. **ATC parts** — last, and only after the machine makes a good board with a manual swap.
+4. **Nothing ATC-related.** The v1 machine does batched tool changes with a wrench.
 
 Spares on day one: 20 × 0.9 mm drills, 20 × V-bits, one spare NEMA 17, one spare pressure
 switch. Running out of a $0.30 drill mid-validation is the classic stall.
@@ -112,7 +118,7 @@ switch. Running out of a $0.30 drill mid-validation is the classic stall.
 
 - Every price. Single-day listings, and imports move.
 - ISO20 availability at the low end — the observed range spans different spindle classes.
-- The nut-runner ATC has not been built. Known pattern, not a tested design.
+- The nut-runner ATC has not been built and is not in v1. Known pattern, not a tested design.
 - Blank pricing assumes a few hundred pieces.
 - Controller board cost assumes a 4-layer 100 × 100 with one-sided assembly; it moves a lot
   with part count and whether you hand-solder the passives.
