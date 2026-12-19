@@ -1,18 +1,18 @@
 # BOM
 
-Live list. Only parts actually chosen get a row; everything else stays out until it's picked.
-Prices are what the listing said on the date noted, before tax and freight.
+Live list. Only parts actually chosen get a row. Prices are what the listing said on the date
+noted, before tax and freight.
 
 | # | Part | Spec | Qty | Unit | Ext | Source | Date | Notes |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Spindle kit | 0.8 kW ER11, 24000 RPM, air cooled, 65 mm, 110 V variant; includes 1.5 kW VFD, 65 mm bracket, ER11 collet set (1-7 mm), aviation plug | 1 | $163.49 | $163.49 | [AliExpress 3256807888040504](https://www.aliexpress.us/item/3256807888040504.html) | 2026-12-19 | 4 × 7002 bearings, max torque 0.32 N·m. Ordered as the 110 V variant. |
+| 1 | Spindle kit | 0.8 kW ER11, 24000 RPM, air cooled, body Ø65 × 223 mm, 110 V variant; includes 1.5 kW VFD, 65 mm clamp, 9 × ER11 collets (Φ1-Φ7 + Φ4, Φ6), aviation plug | 1 | $163.49 | $163.49 | [AliExpress 3256807888040504](https://www.aliexpress.us/item/3256807888040504.html) | 2026-12-19 | 4 × 7002 bearings, max torque 0.32 N·m, 3.0 A, 400 Hz |
 | | | | | | **$163.49** | | | |
 
 ## Still to buy
 
 | Group | Status |
 |---|---|
-| Frame, rails, ballscrews, motors | not chosen |
+| Frame, rails, ballscrews, motors | needs the layout drawing first |
 | Controller board, PSUs, wiring | not chosen |
 | Enclosure | not chosen |
 | Vacuum, extraction | not chosen |
@@ -20,13 +20,58 @@ Prices are what the listing said on the date noted, before tax and freight.
 | Tool changer parts | not chosen |
 | Tooling | not chosen |
 
-## Open notes on the spindle
+---
 
-- **The collet set is 1-7 mm, which does not include 3.175 mm.** Every PCB bit and drill has a
-  3.175 mm shank. Needs two AA-grade 3.175 mm ER11 collets bought separately.
-- **Max torque is 0.32 N·m.** An ER11 nut wants roughly 5 N·m to be properly tight, so the
-  spindle cannot torque its own nut. The tool changer's driver needs a gearbox (1:10 planetary
-  on a NEMA 17 gets to about 5 N·m), and whatever holds the nut has to take that torque.
-  Two ways out: gear it, or accept a snug nut and check whether it holds runout in practice —
-  PCB cutting forces are grams, so it may be fine, but it needs measuring, not assuming.
-- VFD is 1.5 kW driving an 0.8 kW motor, which is the right way round.
+## Fixed dimensions
+
+Read off the manufacturer drawings. Everything upstream of the spindle is now measurable rather
+than guessed.
+
+| Feature | Dimension | Constrains |
+|---|---|---|
+| Body | Ø65 × 223 mm overall | Z carriage plate width, gantry clearance above |
+| Body length behind clamp | 153 mm | how far the rear plug overhangs the carriage |
+| Rear plug | Ø48, aviation connector | cable exit radius, cable chain position |
+| Front flange | Ø48, 4 × mounting holes | second mount option, rigid if bolted to the plate |
+| Shoulder | Ø50.5 | clearance above the clamp |
+| Nose | Ø23, 23 mm proud of the flange | clearance for the tool changer approach |
+| Collet nut | **SW12**, max 17.5 mm long | socket size for the nut driver |
+| Clamp block | 102 × 80 × 62 mm, Ø65 bore, 2.5 mm slot, 4 bolts | bolts to the Z carriage, sets spindle axis height |
+| Mass | ~2.3 kg | Z motor load, gantry deflection |
+
+Two of these need checking against the physical part when it lands, because the drawing is
+ambiguous:
+
+- **Is 62 mm the block height, or the distance from the base to the bore centreline?** It moves
+  the spindle axis by about 30 mm, which is the difference between a Z carriage that fits and one
+  that doesn't.
+- **SW12 at the nut.** Standard ER11 nuts are 17 mm across flats; this one is drawn at 12. If the
+  nut really is 12 mm, the socket is smaller and easier to make, but replacement nuts and any
+  aftermarket quick-nut will not fit.
+
+## What those dimensions already tell us
+
+- **The nut is 23 mm below the mounting face.** The tool changer's socket has to reach down past
+  a Ø48 flange and a Ø50.5 shoulder to get it. Either the socket is a deep cup with an inside
+  diameter over 51 mm, or the changer grips from the side rather than the top.
+- **The motor is 153 mm behind the clamp.** On a 400 mm bed with 80 mm of Z travel, that tail
+  overhangs the frame unless the carriage is set back. Worth drawing before buying rails.
+- **The spindle is only 2.3 kg**, which is light enough that a single MGN12 on Z is defensible if
+  the moments are checked, and a MGN15 is safe.
+- **The motor label reads 220 V.** That's correct and expected: the spindle is a 3-phase motor,
+  and a 110 V-input VFD's job is to produce 220 V three-phase. The "110 V" in the listing
+  description refers to the inverter's input.
+
+## Two parts this purchase already forces
+
+| Part | Requirement | Why |
+|---|---|---|
+| ER11 collet, 3.175 mm, AA grade | 2 off | the set is metric only; every PCB bit is 1/8" |
+| Nut socket | 12 mm A/F, ≥ 25 mm deep reach | reaches the nut past the Ø50.5 shoulder |
+
+## Open notes
+
+- **Max torque is 0.32 N·m.** An ER11 nut wants roughly 5 N·m. The spindle cannot torque its own
+  nut, so the nut driver needs a gearbox or the nut stays merely snug. Measure what snug does to
+  runout before choosing.
+- The 9-collet set is Φ1-Φ7 plus duplicates of Φ4 and Φ6. Nothing in it fits a 3.175 mm shank.
