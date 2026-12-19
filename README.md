@@ -65,6 +65,10 @@ stretches in between. See [docs/reliability.md](docs/reliability.md) for the rea
 The controller is a custom board — RP2040 for motion, W5500 for wired Ethernet — running
 grblHAL. Standalone, no OS, no cloud.
 
+The machine is self-contained: one power cord and nothing beside it on the bench. Extraction,
+filtration and vacuum live inside the enclosure, so there is no shop vac on the floor, no
+compressed-air line and no duct to a window.
+
 ---
 
 ## Docs

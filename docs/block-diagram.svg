@@ -28,7 +28,7 @@
 <path d="M 130 202 L 130 219 L 130 236" fill="none" stroke="#C2543A" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M 310 202 L 310 219 L 310 236" fill="none" stroke="#C2543A" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M 390 160 L 405 160 L 405 38 L 1022 38 L 1022 80 L 1050 80" fill="none" stroke="#C2543A" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M 390 274 L 418 274 L 418 858 L 390 858" fill="none" stroke="#C2543A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 390 191 L 418 191 L 418 858 L 390 858" fill="none" stroke="#C2543A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M 1300 96 L 1320 96 L 1340 96" fill="none" stroke="#C99A22" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M 130 312 L 130 340 L 425 340 L 425 92 L 445 92" fill="none" stroke="#C99A22" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M 520 120 L 520 135 L 520 150" fill="none" stroke="#C99A22" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
@@ -54,12 +54,11 @@
 <path d="M 900 1060 L 915 1060 L 930 1060" fill="none" stroke="#4A5568" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M 1120 1060 L 1135 1060 L 1150 1060" fill="none" stroke="#4A5568" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M 1340 1060 L 1355 1060 L 1370 1060" fill="none" stroke="#4A5568" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M 980 268 L 1000 268 L 1000 232 L 1534 232 M 1114 232 L 1114 248 M 1254 232 L 1254 248 M 1394 232 L 1394 248 M 1534 232 L 1534 248" fill="none" stroke="#3C6FA8" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 980 268 L 1000 268 L 1000 232 L 1475 232 M 1135 232 L 1135 249 M 1325 232 L 1325 249 M 1475 232 L 1475 216" fill="none" stroke="#3C6FA8" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M 1195 660 L 1202 660 M 1195 720 L 1202 720 M 1195 780 L 1202 780 M 1195 840 L 1202 840 M 1195 900 L 1202 900 M 1202 660 L 1202 900 M 1202 660 L 1202 572 M 1202 572 L 905 572 M 905 572 L 905 474" fill="none" stroke="#6C51A3" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1109 241 L1114 249 L1119 241" fill="none" stroke="#3C6FA8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M1249 241 L1254 249 L1259 241" fill="none" stroke="#3C6FA8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M1389 241 L1394 249 L1399 241" fill="none" stroke="#3C6FA8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M1529 241 L1534 249 L1539 241" fill="none" stroke="#3C6FA8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1130 242 L1135 250 L1140 242" fill="none" stroke="#3C6FA8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1320 242 L1325 250 L1330 242" fill="none" stroke="#3C6FA8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1470 223 L 1475 215 L 1480 223" fill="none" stroke="#3C6FA8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 897 480 L 905 471 L 913 480" fill="none" stroke="#6C51A3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="713.5" y="32" font-size="9.5" fill="#6D7888" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round">120 V</text>
 <text x="277.5" y="334" font-size="9.5" fill="#6D7888" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round">24 V</text>
@@ -79,8 +78,8 @@
 <text x="130" y="268" font-size="12.5" font-weight="600" fill="#6B4E0A" text-anchor="middle">24 V / 10 A</text>
 <text x="130" y="284" font-size="9.8" fill="#6B4E0A" opacity="0.7" text-anchor="middle">240 W supply</text>
 <rect x="230" y="236" width="160" height="76" rx="7" fill="#FDECE7" stroke="#C2543A" stroke-width="1.4"/>
-<text x="310" y="268" font-size="12.5" font-weight="600" fill="#7A2A15" text-anchor="middle">mains outlet B</text>
-<text x="310" y="284" font-size="9.8" fill="#7A2A15" opacity="0.7" text-anchor="middle">shop vac, separate</text>
+<text x="310" y="268" font-size="12.5" font-weight="600" fill="#7A2A15" text-anchor="middle">one cord</text>
+<text x="310" y="284" font-size="9.8" fill="#7A2A15" opacity="0.7" text-anchor="middle">no other external supply</text>
 <rect x="50" y="352" width="340" height="64" rx="7" fill="#FFFFFF" stroke="#D5D9E0" stroke-width="1" stroke-dasharray="4 3"/>
 <text x="220" y="378" font-size="12.5" font-weight="600" fill="#5A6472" text-anchor="middle">one 24 V rail</text>
 <text x="220" y="394" font-size="9.8" fill="#5A6472" opacity="0.7" text-anchor="middle">TMC2209 tops out at 29 V, so 24 V is the correct rail</text>
@@ -109,13 +108,13 @@
 <text x="520" y="390.5" font-size="9.8" fill="#5A6472" opacity="0.7" text-anchor="middle">the machine cannot</text>
 <text x="520" y="403" font-size="9.8" fill="#5A6472" opacity="0.7" text-anchor="middle">make its own controller</text>
 <rect x="830" y="64" width="150" height="64" rx="7" fill="#E8F0FA" stroke="#3C6FA8" stroke-width="1.4"/>
-<text x="905" y="90" font-size="12.5" font-weight="600" fill="#1D3F63" text-anchor="middle">TMC2209 x4</text>
-<text x="905" y="106" font-size="9.8" fill="#1D3F63" opacity="0.7" text-anchor="middle">X - Y - Z - A</text>
+<text x="905" y="90" font-size="12.5" font-weight="600" fill="#1D3F63" text-anchor="middle">TMC2209 x3</text>
+<text x="905" y="106" font-size="9.8" fill="#1D3F63" opacity="0.7" text-anchor="middle">X - Y - Z</text>
 <rect x="830" y="150" width="150" height="64" rx="7" fill="#E8F0FA" stroke="#3C6FA8" stroke-width="1.4"/>
 <text x="905" y="176" font-size="12.5" font-weight="600" fill="#1D3F63" text-anchor="middle">VFD interface</text>
 <text x="905" y="192" font-size="9.8" fill="#1D3F63" opacity="0.7" text-anchor="middle">0-10 V - relay</text>
 <rect x="830" y="236" width="150" height="64" rx="7" fill="#E8F0FA" stroke="#3C6FA8" stroke-width="1.4"/>
-<text x="905" y="262" font-size="12.5" font-weight="600" fill="#1D3F63" text-anchor="middle">MOSFET x4</text>
+<text x="905" y="262" font-size="12.5" font-weight="600" fill="#1D3F63" text-anchor="middle">MOSFET x2</text>
 <text x="905" y="278" font-size="9.8" fill="#1D3F63" opacity="0.7" text-anchor="middle">24 V low side</text>
 <rect x="830" y="322" width="150" height="64" rx="7" fill="#E8F0FA" stroke="#3C6FA8" stroke-width="1.4"/>
 <text x="905" y="348" font-size="12.5" font-weight="600" fill="#1D3F63" text-anchor="middle">tach input</text>
@@ -133,36 +132,30 @@
 <text x="1175" y="176" font-size="12.5" font-weight="600" fill="#1A4A30" text-anchor="middle">steppers X - Y - Z</text>
 <text x="1175" y="192" font-size="9.8" fill="#1A4A30" opacity="0.7" text-anchor="middle">24 V - 1.25 um per step</text>
 <rect x="1340" y="150" width="270" height="64" rx="7" fill="#E6F3EA" stroke="#2E7D4F" stroke-width="1.4"/>
-<text x="1475" y="176" font-size="12.5" font-weight="600" fill="#1A4A30" text-anchor="middle">stepper A</text>
-<text x="1475" y="192" font-size="9.8" fill="#1A4A30" opacity="0.7" text-anchor="middle">nut-runner driver</text>
-<rect x="1050" y="250" width="128" height="64" rx="7" fill="#E6F3EA" stroke="#2E7D4F" stroke-width="1.4"/>
-<text x="1114" y="276" font-size="12.5" font-weight="600" fill="#1A4A30" text-anchor="middle">shaft lock</text>
-<text x="1114" y="292" font-size="9.8" fill="#1A4A30" opacity="0.7" text-anchor="middle">solenoid</text>
-<rect x="1190" y="250" width="128" height="64" rx="7" fill="#E6F3EA" stroke="#2E7D4F" stroke-width="1.4"/>
-<text x="1254" y="276" font-size="12.5" font-weight="600" fill="#1A4A30" text-anchor="middle">air blast</text>
-<text x="1254" y="292" font-size="9.8" fill="#1A4A30" opacity="0.7" text-anchor="middle">solenoid</text>
-<rect x="1330" y="250" width="128" height="64" rx="7" fill="#E6F3EA" stroke="#2E7D4F" stroke-width="1.4"/>
-<text x="1394" y="276" font-size="12.5" font-weight="600" fill="#1A4A30" text-anchor="middle">platen valve</text>
-<text x="1394" y="292" font-size="9.8" fill="#1A4A30" opacity="0.7" text-anchor="middle">solenoid</text>
-<rect x="1470" y="250" width="128" height="64" rx="7" fill="#E6F3EA" stroke="#2E7D4F" stroke-width="1.4"/>
-<text x="1534" y="276" font-size="12.5" font-weight="600" fill="#1A4A30" text-anchor="middle">pick valve</text>
-<text x="1534" y="292" font-size="9.8" fill="#1A4A30" opacity="0.7" text-anchor="middle">solenoid</text>
+<text x="1475" y="176" font-size="12.5" font-weight="600" fill="#1A4A30" text-anchor="middle">vacuum pump 24 V</text>
+<text x="1475" y="192" font-size="9.8" fill="#1A4A30" opacity="0.7" text-anchor="middle">platen and pick cup, ~60 L/min</text>
+<rect x="1050" y="250" width="170" height="64" rx="7" fill="#E6F3EA" stroke="#2E7D4F" stroke-width="1.4"/>
+<text x="1135" y="276" font-size="12.5" font-weight="600" fill="#1A4A30" text-anchor="middle">platen valve</text>
+<text x="1135" y="292" font-size="9.8" fill="#1A4A30" opacity="0.7" text-anchor="middle">solenoid</text>
+<rect x="1240" y="250" width="170" height="64" rx="7" fill="#E6F3EA" stroke="#2E7D4F" stroke-width="1.4"/>
+<text x="1325" y="276" font-size="12.5" font-weight="600" fill="#1A4A30" text-anchor="middle">pick valve</text>
+<text x="1325" y="292" font-size="9.8" fill="#1A4A30" opacity="0.7" text-anchor="middle">solenoid</text>
 <rect x="1050" y="350" width="560" height="56" rx="7" fill="#FFFFFF" stroke="#D5D9E0" stroke-width="1" stroke-dasharray="4 3"/>
-<text x="1330" y="372" font-size="12.5" font-weight="600" fill="#5A6472" text-anchor="middle">four solenoids, one bus</text>
-<text x="1330" y="388" font-size="9.8" fill="#5A6472" opacity="0.7" text-anchor="middle">24 V DC, MOSFET low side, flyback on the board</text>
+<text x="1330" y="372" font-size="12.5" font-weight="600" fill="#5A6472" text-anchor="middle">no compressed air anywhere</text>
+<text x="1330" y="388" font-size="9.8" fill="#5A6472" opacity="0.7" text-anchor="middle">the pick cup is lowered by the Z axis, not by a cylinder</text>
 <rect x="1050" y="430" width="560" height="56" rx="7" fill="#FFFFFF" stroke="#D5D9E0" stroke-width="1" stroke-dasharray="4 3"/>
-<text x="1330" y="452" font-size="11.5" font-weight="600" fill="#5A6472" text-anchor="middle">spindle power never touches the 24 V rail</text>
-<text x="1330" y="468" font-size="9.8" fill="#5A6472" opacity="0.7" text-anchor="middle">500 W at 24 V is 33 A, and a DC spindle that size has unusable runout</text>
+<text x="1330" y="452" font-size="11.5" font-weight="600" fill="#5A6472" text-anchor="middle">mains loads: spindle and blower only</text>
+<text x="1330" y="468" font-size="9.8" fill="#5A6472" opacity="0.7" text-anchor="middle">500 W at 24 V would be 21 A, and a DC spindle that size has unusable runout</text>
 <rect x="50" y="634" width="340" height="52" rx="7" fill="#E3F2F1" stroke="#1F7A72" stroke-width="1.4"/>
 <text x="220" y="664" font-size="11.5" font-weight="600" fill="#0F4A45" text-anchor="middle">shroud - skirt 3 mm off board</text>
 <rect x="50" y="700" width="340" height="52" rx="7" fill="#E3F2F1" stroke="#1F7A72" stroke-width="1.4"/>
 <text x="220" y="730" font-size="12.5" font-weight="600" fill="#0F4A45" text-anchor="middle">cyclone separator</text>
 <rect x="50" y="766" width="340" height="52" rx="7" fill="#E3F2F1" stroke="#1F7A72" stroke-width="1.4"/>
-<text x="220" y="796" font-size="12.5" font-weight="600" fill="#0F4A45" text-anchor="middle">HEPA H13 on exhaust</text>
+<text x="220" y="796" font-size="12.5" font-weight="600" fill="#0F4A45" text-anchor="middle">HEPA H13, fines</text>
 <rect x="50" y="832" width="340" height="52" rx="7" fill="#E3F2F1" stroke="#1F7A72" stroke-width="1.4"/>
-<text x="220" y="862" font-size="12.5" font-weight="600" fill="#0F4A45" text-anchor="middle">shop vac 700 W</text>
+<text x="220" y="862" font-size="12.5" font-weight="600" fill="#0F4A45" text-anchor="middle">internal blower 250 W</text>
 <rect x="50" y="896" width="340" height="40" rx="7" fill="#FFFFFF" stroke="#D5D9E0" stroke-width="1" stroke-dasharray="4 3"/>
-<text x="220" y="920" font-size="11.5" font-weight="600" fill="#5A6472" text-anchor="middle">not sealed: airflow would lift the board</text>
+<text x="220" y="920" font-size="11.5" font-weight="600" fill="#5A6472" text-anchor="middle">closed loop: filtered air returns to the box</text>
 <rect x="445" y="634" width="100" height="64" rx="7" fill="#E3F2F1" stroke="#1F7A72" stroke-width="1.4"/>
 <text x="495" y="660" font-size="12.5" font-weight="600" fill="#0F4A45" text-anchor="middle">hopper</text>
 <text x="495" y="676" font-size="9.8" fill="#0F4A45" opacity="0.7" text-anchor="middle">30 blanks</text>

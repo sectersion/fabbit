@@ -25,8 +25,9 @@ secondary.
 | C9 | Same component set on every board | Hole sizes are fixed and few. This is what makes a single drill size, or even a single endmill doing both jobs, viable. |
 | C10 | Buildable with a 3D printer, drill press, and hand tools | No machined-from-billet parts. Precision must be *bought* (rails, screws) or *corrected in software*. This is the constraint that rules out a lot of clever designs. |
 | C11 | Offline, deterministic control | No OS, no updates, no cloud, no event wifi dependency. Standalone controller with a local job queue. |
+| C15 | **Self-contained: one power cord, nothing beside it** | No shop vac on the floor, no compressed-air line, no exhaust duct to a window. Extraction, filtration, and vacuum all live inside the enclosure. |
 | C12 | Operator is a **trained adult** (HQ staff or a gap-year at an event) | No CAM dialogs, no zeroing, no judgment. Gerber in, press go. |
-| C13 | **Set once, run autonomously** — ~5 min to load, ~5 min to unload, machine runs unattended in between | Human time is the constraint, not runtime. Auto tool change, auto probing per blank, breakage detection, and job resume are all mandatory, not optional. |
+| C13 | **Set once, run autonomously** — ~5 min to load, ~5 min to unload, machine runs unattended in between | Human time is the constraint, not runtime. Breakage detection and fault handling are mandatory, not optional. |
 | C14 | Autonomous run length is set by **how many blanks are resident** | The blank supply, not the tool changer, is what limits an unattended run. Drives bed size, fixturing, or a feeder. |
 
 ## Soft constraints
@@ -79,7 +80,7 @@ about 400 × 160 mm total:
 
 **Registration barely matters.** The board is cut *out of* the blank, so a ±1 mm placement
 error only shifts where the board lands on the blank. That means the pick head can be a
-cheap, sloppy mechanism riding on a precise gantry — a $25 pneumatic cylinder and a
+cheap, sloppy mechanism riding on a precise gantry — a bellows cup lowered by the machine's
 40 mm bellows cup, not a fourth axis.
 
 **Mount the pick head on its own short Z, not as a rack tool.** A fixed head beside the
@@ -133,7 +134,7 @@ perimeter gasket in a channel to seal against a warped edge.
 | Chips under a placed blank | Air blast across the platen between boards; filter on the platen vacuum |
 | Stack depletion not sensed | Height sensor or a counted-remaining model, checked against job queue |
 | Collision between pick head and ATC rack | Rack outside the work envelope; pick head at the far X limit when the ATC runs |
-| Finished board damaged on the way to the tray | Pick from the copper face only after the air blast clears burrs; drop height < 5 mm |
+| Finished board damaged on the way to the tray | Pick from the copper face after the shroud airflow clears burrs; drop height < 5 mm |
 
 ### Sequencing
 

@@ -103,27 +103,52 @@ Cheap to add later, wrong to build first.
 
 ---
 
-## 4. Vacuum — three circuits
+## 4. Vacuum — three circuits, all inside the box
 
-| Circuit | Pressure | Flow | Switch answers |
-|---|---|---|---|
-| Platen | ~30 kPa | low | board present and seated? |
-| Shroud | 5-10 kPa | 20-50 CFM | filter clogged? |
-| Pick cup | ~30 kPa | very low | did the pick succeed? |
+The machine is self-contained: one power cord, no shop vac on the floor, no compressed-air
+line, no exhaust duct. Everything that moves air lives inside the enclosure.
 
-One pump plus valves; three independent pressure switches, because a silent vacuum
-failure is a ruined board with no error message.
+| Circuit | Source | Pressure | Flow | Switch answers |
+|---|---|---|---|---|
+| Platen | 24 V rotary-vane pump | ~-60 kPa | ~60 L/min | board present and seated? |
+| Pick cup | same pump, via valve | ~-60 kPa | very low | did the pick succeed? |
+| Shroud | 120 V centrifugal blower | ~1.2 kPa static | ~45 CFM | filter clogged? |
+
+Two air movers, not one, because holding a board and carrying chips want opposite things:
+vacuum wants high pressure difference and almost no flow, extraction wants volume at low
+pressure. One device that does both is a shop vac, and a shop vac is a thing on the floor.
+
+### Extraction is a closed loop
+
+```
+shroud -> cyclone (chips) -> HEPA H13 (fines) -> blower -> back into the enclosure
+```
+
+Recirculating rather than venting. There is no duct to a window and no loss of room air, so
+the enclosure can be genuinely sealed against dust and noise. Phenolic dust is fine and
+light; a single-stage cyclone plus HEPA catches it long before the blower.
+
+Filter service is the one scheduled chore: the pressure switch on the shroud line trips as
+the HEPA loads, and the machine stops and asks rather than running a pass with no
+extraction.
+
+### Vacuum on the platen
+
+The pump runs continuously during a job; a valve switches the platen. A small accumulator
+between pump and platen lets it pull down a fresh blank quickly without sizing the pump for
+the whole transient.
 
 The shroud is a soft skirt a few mm above the board — deliberately not sealed, or the
-airflow lifts the workpiece and fights the platen. Cyclone then HEPA on the exhaust.
+airflow lifts the workpiece and fights the platen.
 
 ---
 
 ## 5. Material handling
 
 - **Hopper:** 30 blanks on a spring platform, top blank always at fixed Z.
-- **Pick head:** fixed beside the spindle on its own 40 mm pneumatic stroke, 40 mm bellows
-  cup. Not a rack tool — that would need a fluid coupling through the toolholder interface.
+- **Pick head:** a fixed arm beside the spindle with a 40 mm bellows cup, lowered by the
+  machine's own Z axis. No pneumatic cylinder, no compressed air — the gantry already moves
+  in Z, and using it removes a subsystem rather than adding one.
 - **Registration:** irrelevant. The board is cut out of the blank, so ±1 mm placement costs
   nothing. The pick head rides a precise gantry and only has to be within a millimeter.
 - **Tray:** finished boards drop from under 5 mm, picked from the copper face.
@@ -131,8 +156,11 @@ airflow lifts the workpiece and fights the platen. Cyclone then HEPA on the exha
 Sequence per board: pick blank → place on platen → vacuum on → touch off → isolation →
 drill → outline → vacuum off → pick → tray.
 
-Failure handling: double-pick (vacuum sensor + retry + air-blast separation), no-pick
-(retry twice, then pause), chip under blank (air blast, then re-seat).
+Failure handling: double-pick (pressure switch + retry), no-pick (retry twice, then pause),
+chip under blank (blow-off from the extraction nozzle, then re-seat).
+
+**The one external thing** is the 120 V outlet. Everything else — air movement, filtration,
+tooling, controls — is inside the machine.
 
 ---
 
@@ -216,19 +244,20 @@ Full diagram: [block-diagram.html](block-diagram.html) (open in a browser, print
 
 ```mermaid
 flowchart TD
-    IN["120 V wall input<br/>fused inlet, mains switch, E-stop"]
-    IN --> PSU["24 V 10 A PSU"]
+    IN["120 V wall input<br/>one cord, fused inlet, E-stop"]
+    IN --> PSU["24 V 12 A PSU"]
     IN --> VFD["VFD, 120 V in"]
-    IN --> VAC["Shop vac, 700 W<br/>separate outlet if possible"]
+    IN --> BLOWER["Internal blower, 250 W<br/>shroud - cyclone - HEPA - recirculated"]
 
     VFD --> SP["500 W ER11 spindle<br/>12 k RPM"]
-    PSU --> CTRL["Controller board<br/>RP2040 + W5500 + 6 x TMC2209<br/>24 V to 5 V to 3.3 V bucks"]
+    PSU --> CTRL["Controller board<br/>RP2040 + W5500 + 4 x TMC2209<br/>24 V to 5 V to 3.3 V bucks"]
+    PSU --> PUMP["24 V vacuum pump<br/>platen and pick cup"]
 
-    CTRL -->|"step / dir / enable"| MOT["Steppers: X, Y, Z, nut runner"]
+    CTRL -->|"step / dir / enable"| MOT["Steppers: X, Y, Z"]
     CTRL -->|"0-10 V or PWM"| VFD
     CTRL -->|"tach in"| SP
     CTRL -->|SPI| ETH["RJ45 magjack"]
-    CTRL -->|"MOSFET low side"| SOL["Solenoids: shaft lock, air blast"]
+    CTRL -->|"MOSFET low side"| SOL["Solenoids: platen, pick cup"]
     SENS["Sensors: 3 x pressure switch, tool present,<br/>probe, door interlock, E-stop, homing"] --> CTRL
 ```
 
@@ -243,7 +272,7 @@ stepper drivers, and the board drives the motors. The rail never touches a motor
 | Steppers | 6 × TMC2209 | 4 axes + spares, 24 V |
 | Spindle | VFD 0-10 V or PWM + relay + tach input | RPM sag is the bit-breakage signal |
 | Sensors | 3 × vacuum pressure switch, tool-present, probe, door interlock, E-stop, homing | each fault pauses, never continues |
-| Outputs | 2 solenoids (nut-runner lock, air blast) | |
+| Outputs | 2 solenoids (platen vacuum, pick cup) | no compressed air anywhere in the machine |
 | Job input | SD card + HTTP upload | offline-first, no cloud |
 
 ### Power
@@ -255,7 +284,9 @@ to TMC5160 for no benefit at these loads.
 | Load | Rail | Current |
 |---|---|---|
 | 4 × NEMA 17 | 24 V | ~4 A typical, 8 A peak |
-| 2 solenoids | 24 V | 1 A intermittent |
+| 2 solenoids | 24 V | 0.6 A intermittent |
+| internal blower | 120 V | 2.1 A at 250 W |
+| vacuum pump | 24 V | 1.5 A |
 | RP2040, W5500, sensors | 5 / 3.3 V via buck | 0.5 A at 24 V |
 | **PSU** | **24 V 10 A** | 240 W |
 | Spindle | 120 V AC via VFD | ~5 A at 500 W |
@@ -266,9 +297,9 @@ to be useful is a 775-class motor whose runout will break 0.2 mm V-bits. The VFD
 runs on mains, and that is also what makes the nut-runner possible, because a VFD holds
 torque at low RPM where a BLDC does not.
 
-**Watch the breaker.** A 0.8 kW spindle (~7.8 A) plus a 1 kW shop vac (~8.3 A) is 16 A on a
-15 A circuit — it will trip mid-board. A 500 W spindle plus a 700 W vac is about 11 A, which
-fits with margin. If both must run, put the vac on a different outlet.
+**Watch the breaker.** Spindle (~4.8 A), internal blower (~2.1 A), PSU (~3 A) and controls
+come to about 10 A on a 15 A circuit, which leaves margin for inrush. A shop vac on the same
+circuit would not — which is one more reason the extraction is inside the box.
 
 Two practical notes: start the vac before the job and leave it running, because an induction
 motor starting next to a switching supply can brown out the controller and reset it
@@ -345,7 +376,7 @@ KiCad template  →  kicad-cli export  →  preflight/quote  →  CAM  →  post
 | ATC (chuck + rack + holders) | $120 |
 | Vacuum: pump, cyclone, HEPA, hose, valves, sensors | $150 |
 | Platen, gasket, plenum | $60 |
-| Pick head: cylinder, cup, valve | $40 |
+| Pick head: cup, valve, arm | $25 |
 | Enclosure panels, hinges, interlock | $80 |
 | Tooling and spares (bits, drills, endmills) | $120 |
 | **Total** | **~$1,290** |

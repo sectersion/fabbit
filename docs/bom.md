@@ -12,9 +12,9 @@ number as an estimate and re-check at order time. Expect ±20% on imports.
 
 | Scenario | Hardware | With 20% |
 |---|---|---|
-| **Batched tool changes** (recommended) | **$1,235** | **$1,482** |
-| Nut-runner ATC (v2, optional) | $1,346 | $1,615 |
-| ISO20 ATC spindle | $2,766 | $3,319 |
+| **Batched tool changes, self-contained** (recommended) | **$1,209** | **$1,450** |
+| plus nut-runner ATC (v2, optional) | $1,320 | $1,584 |
+| plus ISO20 ATC spindle | $2,724 | $3,269 |
 
 Machine hardware excludes blanks: 50 × FR2 120 × 120 at $0.70 each, $35.
 
@@ -90,10 +90,10 @@ failure modes are already instrumented.
 |---|---|
 | FR2 blank, 120 × 120 × 1.6 mm | $0.70 |
 | Tooling wear (V-bit, drill, endmill amortized) | $0.50 |
-| Machine amortization ($1,235 over 1,000 boards) | $1.24 |
-| **Total** | **$2.44** |
+| Machine amortization ($1,209 over 1,000 boards) | $1.21 |
+| **Total** | **$2.41** |
 
-At 30 boards/hour and $2.44 marginal cost, payback against JLC's per-design minimum is
+At 30 boards/hour and $2.41 marginal cost, payback against JLC's per-design minimum is
 roughly 500 boards. The real argument was never cost — it is same-day turnaround with no
 minimum order and no sorting.
 
@@ -103,7 +103,7 @@ minimum order and no sorting.
 
 Order in this sequence so nothing idles waiting on a slow part:
 
-1. **Platen, gasket, vacuum, pressure switches** — the flattening test runs first and needs
+1. **Platen, gasket, pump, pressure switches** — the flattening test runs first and needs
    almost nothing else.
 2. **Spindle, VFD, collets, tooling** — the isolation test needs only this and a flat plate.
 3. **Rails, ballscrews, motors, controller board** — the motion platform.
