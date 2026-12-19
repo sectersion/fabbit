@@ -4,7 +4,7 @@ An honest pass over the design looking for things to delete. The target is not a
 machine, it is a machine with fewer ways to fail. Every subsystem listed here is one that
 exists, costs money, and can break.
 
-Current state: **seven subsystems, seven sensors, forty-odd line items, $1,185 hardware.**
+Current state: **eight subsystems, seven sensors, forty-odd line items, $1,300 hardware.**
 
 ---
 
@@ -98,7 +98,7 @@ want six-up simplicity". Both are coherent:
 | Human time per board | ~20 s | ~40 s |
 | Sensors | 8 | 6 |
 | Failure modes | +3, all hard to diagnose | — |
-| Cost | $1,185 | $1,160 |
+| Cost | $1,300 | $1,275 |
 
 **Recommendation: keep it, for now.** It is $25 and it is the difference between a machine
 that runs for an hour unattended and a machine that needs someone every ten minutes. But if
@@ -117,8 +117,8 @@ board made instead of ordered saves about **$1.30**.
 
 | Counting | Boards to pay back $1,185 |
 |---|---|
-| Parts and tooling only | **911** |
-| Plus staff time at $15/hour (about six minutes saved per design) | **423** |
+| Parts and tooling only | **1,000** |
+| Plus staff time at $15/hour (about six minutes saved per design) | **464** |
 
 At Hack Club's actual volume — about 400 boards per blinky event, six events a year, **2,400
 boards** — the machine pays back in **four and a half months** on cash alone and **two months**
@@ -137,7 +137,7 @@ Three conclusions:
 
 | Cut | Saves | Why it was right |
 |---|---|---|
-| Automatic tool changer | $111, 7 parts, 1 solenoid | Three prompted swaps per run beat a mechanism that must work five hundred times without a jam |
+| Automatic tool changer (tried, then restored) | $101 | Cut while chasing dependability, put back because unattended runs need it. It now has a qualification gate and a one-flag fallback to prompted changes. |
 | Shop vac | $80, plus a thing on the floor | Self-containment; replaced by an internal blower |
 | Compressed air | cylinder, fittings, regulator | The Z axis already moves |
 | Third station and tray | 2 stations of bed | Coplanar bed *is* the simplification |
@@ -159,8 +159,8 @@ Three conclusions:
 
 ## Revised system
 
-**Seven subsystems** (extraction merged into vacuum), **seven sensors**, **$1,185** hardware,
-**$1,421** with contingency, **$2.38** per board.
+**Eight subsystems**, **seven sensors**, **$1,300** hardware, **$1,559** with contingency,
+**$2.50** per board.
 
 The rule that produced this list, for the next time the design grows:
 

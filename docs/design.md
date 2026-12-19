@@ -180,57 +180,49 @@ measured per holder.
 
 ---
 
-## 7. Tool change: batch it, do not automate it
+## 7. Tool change: the spindle drives its own nut
 
-An automatic tool changer is the least reliable mechanism you could put in this machine, and
-it exists to solve a scheduling problem. Solve the scheduling problem instead.
+The machine has to change tools without a person, because the whole product is "load thirty
+blanks and walk away". The cheapest way to do that with the spindle we already have is to let
+it operate its own collet nut.
 
-**Sort the work by tool, not by board.** A run of thirty blanks becomes three passes:
+Each tool lives in a pre-assembled station: collet, nut and bit, already at the right depth.
+When the machine wants a different tool it parks over the station, a pin drops to lock the
+spindle shaft, and the spindle turns slowly to thread the nut out of its own taper. The
+station's cup catches the tool. To pick one up, the same thing in reverse: lower onto the
+nut, run the spindle until it is tight.
 
-| Pass | Tool | Work | Time for 30 boards |
-|---|---|---|---|
-| 1 | 0.2 mm V-bit | isolate every board | ~45 min |
-| 2 | 0.9 mm drill | drill every board | ~20 min |
-| 3 | 1.0 mm endmill | cut out every board | ~30 min |
+That is one extra stepper, one lock pin, a rack and four pieces of hardware — under $115 —
+and it reuses the ER11 interface, so runout does not change. A purchased ISO20
+automatic-tool-change spindle does the same job for about $1,040 plus a compressor.
 
-Between passes the machine pauses and asks for a tool. Someone opens the collet, drops in
-the next bit, touches off, presses go. That is about sixty seconds, three times per run.
+### What has to be true before it is trusted
 
-**Three guaranteed human touches per thirty boards, versus a mechanism that has to work
-five hundred times without a single jam.** At four seconds per board, amortized, the swap
-costs nothing. The tool changer costs a quarter of the budget and every failure mode it
-carries.
+An automatic tool change is the least testable subsystem in the machine, so it gets a
+qualification gate rather than a wish:
 
-This is what "set once, run unattended" actually means in practice: unattended for
-45-minute stretches, not for three days. The operator budget was always human time, not
-runtime, and three prompted swaps inside a working day is not a burden. A jammed drawbar in
-an unattended overnight run *is*.
+| Requirement | Test |
+|---|---|
+| Repeatability | 50 pick-and-place cycles, Z offset variance under 0.02 mm after touch-off |
+| Runout | measured at the tool tip, in each holder, under 20 µm |
+| No drops | zero loose tools in 50 cycles |
+| Chip ingress | nut threads still clean after ten boards on FR2 |
+| Detection | a missed or cross-threaded nut must fail the touch-off length check |
 
-### What this removes
+Chips on the nut are the failure that matters, and this machine has no compressed air to blow
+them off. The rack cup carries a brush ring that wipes the nut as it seats, and the spindle
+spins the nut out over the cup rather than over the work, so swarf falls away from the joint
+instead of into it.
 
-- The rack, the holders, the drawbar, the solenoid, the air blast, and the tool-present
-  sensor — roughly $111 and the machine's least testable subsystem.
-- The failure where the machine grabs nothing and cuts air for twenty minutes.
-- The failure where it fails to release and drags the rack across the bed.
-- The requirement that probing survive a toolholder interface, which was the one place an
-  intermittent connection could silently produce a wrong height map.
+### The fallback is a setting, not a redesign
 
-### What it costs
+The job runner treats a tool change as an action it can either perform or request. If the
+automatic path proves unreliable, one flag turns every change into a prompt: the machine
+pauses, says which tool it needs, and waits. The same G-code runs, the same cycles are
+timed, and the only thing lost is the unattended stretch.
 
-- Boards sit in a buffer between passes, so the blank handling has to hold partially milled
-  boards. This is a tray with six pockets and a registration stop, not a new mechanism.
-- The CAM pipeline must be batch-aware: it needs to emit per-tool passes across a queue of
-  boards rather than one board end to end. That is bookkeeping in software, and software is
-  the part you can test without cutting metal.
-- One touch per pass needs to be *verifiable*. The touch-off plate confirms the new bit's
-  length before the pass starts, and a mismatch pauses instead of continuing.
-
-### When to reconsider
-
-If the machine runs reliably for a few hundred boards and the only remaining complaint is
-that people want overnight runs, add the nut-runner then — on a machine that is already
-proven, with the failure modes already instrumented. Do not build it first and hope the
-rest works.
+That means the ATC is not on the critical path for shipping a working machine. It is on the
+critical path for shipping a machine you can leave alone, which is a different deadline.
 
 ---
 
@@ -251,10 +243,10 @@ flowchart TD
     IN --> BLOWER["Internal blower, 250 W<br/>shroud - cyclone - HEPA - recirculated"]
 
     VFD --> SP["500 W ER11 spindle<br/>12 k RPM"]
-    PSU --> CTRL["Controller board<br/>RP2040 + W5500 + 3 x TMC2209<br/>24 V to 5 V to 3.3 V bucks"]
+    PSU --> CTRL["Controller board<br/>RP2040 + W5500 + 4 x TMC2209<br/>24 V to 5 V to 3.3 V bucks"]
     PSU --> PUMP["24 V vacuum pump<br/>platen and pick cup"]
 
-    CTRL -->|"step / dir / enable"| MOT["Steppers: X, Y, Z"]
+    CTRL -->|"step / dir / enable"| MOT["Steppers: X, Y, Z, nut runner"]
     CTRL -->|"0-10 V or PWM"| VFD
     CTRL -->|"tach in"| SP
     CTRL -->|SPI| ETH["RJ45 magjack"]
@@ -270,10 +262,11 @@ stepper drivers, and the board drives the motors. The rail never touches a motor
 |---|---|---|
 | MCU | **RP2040**, QFN-56 | grblHAL port exists; PIO generates steps; ~$1 |
 | Network | **W5500** over SPI + RJ45 magjack | wired Ethernet, deterministic, no WiFi stack |
-| Steppers | 3 × TMC2209 | X, Y, Z at 24 V |
+| Steppers | 4 × TMC2209 | X, Y, Z and the nut-runner driver, 24 V |
 | Spindle | VFD 0-10 V or PWM + relay + tach input | RPM sag is the bit-breakage signal |
 | Sensors | 2 × pressure switch, probe, door interlock, E-stop, homing | each fault pauses, never continues. Tool presence comes from the touch-off length check. |
 | Outputs | 2 solenoids (platen vacuum, pick cup) | no compressed air anywhere in the machine |
+| ATC | nut-runner stepper, shaft lock pin | the lock pin shares the pick-cup valve line |
 | Job input | SD card + HTTP upload | offline-first, no cloud |
 
 ### Power
@@ -373,8 +366,8 @@ are in [bom.md](bom.md).
 
 | | Hardware | With 20% |
 |---|---|---|
-| Current design | **$1,164** | **$1,397** |
-| Per board | $2.36 — blank, tooling wear, amortization over 1,000 boards | |
+| Current design | **$1,300** | **$1,559** |
+| Per board | $2.50 — blank, tooling wear, amortization over 1,000 boards | |
 
 ---
 

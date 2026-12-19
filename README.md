@@ -57,10 +57,9 @@ plate — so the reference surface becomes the plate, which does not change betw
 One touch-off per board handles thickness tolerance. No probe mesh, no height-correction
 software, no probing time.
 
-There is no automatic tool changer. Instead the work is sorted by tool: isolate all thirty
-blanks, swap the bit by hand in sixty seconds, drill all thirty, swap again, cut out all
-thirty. Three prompted swaps per run, with the machine unattended for 20-45 minute
-stretches in between. See [docs/reliability.md](docs/reliability.md) for the reasoning.
+Tools change without a person. The spindle threads its own collet nut off and on while a pin
+locks the shaft, so a stack of thirty blanks runs unattended. If the changer fails its
+qualification gate it becomes a prompt instead, with no redesign.
 
 The controller is a custom board — RP2040 for motion, W5500 for wired Ethernet — running
 grblHAL. Standalone, no OS, no cloud.
@@ -91,7 +90,7 @@ compressed-air line and no duct to a window.
 |---|---|---|
 | Vacuum platen over probe mesh | 50× force margin means the vacuum flattens the warp, so the reference is the platen rather than the board. Deletes a software subsystem and 77 s of probing per board. | design §3 |
 | Ballscrews, not T8 | Anti-backlash nuts wear; wear disqualifies an unattended machine. | design §2 |
-| No automatic tool changer | Sort work by tool instead: three prompted swaps per thirty boards, and the least reliable mechanism in the machine disappears. | design §7 |
+| Nut-runner tool change | The spindle drives its own collet nut on and off: no drawbar, no compressor, runout unchanged. | design §7 |
 | RP2040 + W5500, not CH32V203 | grblHAL has no CH32V203 port; that part would mean writing the motion controller from scratch. | design §8 |
 | Wired Ethernet, not WiFi | A machine that pauses because an access point roamed has scrapped a board. | design §8 |
 | 0.9 mm as the only hole size | Single-sided boards have no vias, so small holes buy nothing and one size collapses the drill set. | design §6 |

@@ -50,7 +50,7 @@ produces a scrap board with a success message.
 | Blank pick | double-pick, no-pick | pressure switch on the cup, plus a retry |
 | Spindle | bit broken, collet slipping, bogging | RPM tach compared to commanded |
 | Z reference | wrong datum, probe contact lost | continuity check before every touch-off |
-| Tool change | wrong bit, bit not seated | touch-off length check against expected |
+| Tool change | wrong bit, bit not seated, tool dropped | touch-off length check against expected, after every change |
 | Air path | chip under a placed blank | blow-off before each place |
 | Motion | lost steps, jammed axis | follow error in the controller |
 | Enclosure | door open during a cut | interlock switch |
@@ -124,12 +124,29 @@ Pass criteria:
 
 ---
 
-## 7. What is deliberately absent
+## 7. Tool changer qualification
+
+An automatic tool change is the least testable subsystem in the machine, so it is qualified
+before it is trusted rather than after it disappoints.
+
+| Requirement | Test |
+|---|---|
+| Repeatability | 50 cycles, Z offset variance under 0.02 mm after touch-off |
+| Runout | under 20 µm at the tool tip, in every holder |
+| No drops | zero loose tools across 50 cycles |
+| Chip ingress | nut threads clean after ten boards |
+| Detection | a missed or cross-threaded nut fails the length check |
+
+If the automatic path does not clear this gate, the job runner switches to prompted changes
+and the machine ships anyway. The changer is on the critical path for unattended use, not for
+working at all.
+
+## 8. What is deliberately absent
 
 Things that would make the machine better on paper and worse in practice:
 
-- **An automatic tool changer.** Three prompted swaps per thirty boards, no mechanism to
-  jam. (design §7)
+- **Nothing on the tool changer beyond what is needed.** One stepper, a lock pin and a rack.
+  No drawbar, no pneumatic release, no compressor. (design §7)
 - **A high-speed spindle.** A 24 k RPM spindle with ER11 is stiffer and heavier and buys
   nothing at 15 mm/s.
 - **Closed-loop steppers.** The failure they protect against is a crash; the fix is a

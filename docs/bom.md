@@ -12,9 +12,9 @@ number as an estimate and re-check at order time. Expect ±20% on imports.
 
 | Scenario | Hardware | With 20% |
 |---|---|---|
-| **Self-contained, batch-by-tool, 4-layer** (recommended) | **$1,185** | **$1,421** |
-| plus nut-runner ATC (v2, optional) | $1,296 | $1,555 |
-| plus ISO20 ATC spindle | $2,700 | $3,240 |
+| **Self-contained, automatic tool change** (recommended) | **$1,300** | **$1,559** |
+| without the tool changer, prompted swaps | $1,199 | $1,439 |
+| with an ISO20 ATC spindle instead | $2,835 | $3,402 |
 
 Machine hardware excludes blanks: 50 × FR2 120 × 120 at $0.70 each, $35.
 
@@ -22,42 +22,40 @@ Machine hardware excludes blanks: 50 × FR2 120 × 120 at $0.70 each, $35.
 
 ## Tool change options
 
-### Batched tool changes — $0 — recommended
+### Prompted swaps — $0 — fallback
 
-Sort the work by tool instead of by board: isolate all thirty blanks, swap, drill all
-thirty, swap, cut out all thirty. Three prompted sixty-second swaps per run instead of a
-mechanism that has to work five hundred times without a jam. See design §7.
+If the changer turns out to be unreliable, one flag in the job runner turns every automatic
+change into a prompt. The machine pauses, names the tool, and waits. Nothing else changes:
+the same G-code, the same cycle timings. The only thing lost is the unattended stretch.
 
-Unattended stretches run 20-45 minutes. Human time per thirty boards is about twelve
-minutes: load, unload, and three swaps.
+This was the v1 plan and it remains the safety net. It is worth keeping the software path
+working even after the changer is qualified, because it costs nothing and it is the fastest
+way to isolate a changer fault from a job fault.
 
-### Nut-runner ATC — $111 — v2, only if overnight runs become a requirement
+### Nut-runner ATC — $101 — recommended
 
 The spindle drives its own collet nut on and off. Each tool is a pre-assembled
-collet + nut + bit sitting in a socket in the rack. To pick one up, the machine lowers the
-spindle onto the nut, a pin locks the spindle shaft, and the spindle rotates slowly to
-thread the nut on. Reverse to drop it.
+collet + nut + bit sitting in a station in the rack. To pick one up, the machine lowers onto
+the nut, a pin locks the spindle shaft, and the spindle turns slowly to thread it on.
+Reverse to drop it.
 
 | Item | Cost |
 |---|---|
-| Hex socket and coupling | $15 |
+| Nut-driver socket and coupling | $15 |
 | Spindle lock pin with solenoid | $25 |
 | Tool stations (collet + nut + bit), 3 | $36 |
-| Rack, printed | $20 |
-| Air blast nozzle and valve | $15 |
-| **Total** | **$111** |
+| Rack with brush rings, printed | $25 |
+| **Total** | **$101** |
 
 It uses the spindle's existing ER11 interface, so runout is unchanged and no precision
 mechanism is added. It is a known hobby pattern with published builds, not a product, so it
-carries real risk — the estimate carries a rework allowance for that reason. Deferred to v2:
-on a machine that has to be dependable, the least testable subsystem should not be in the
-first build.
+carries real risk. The qualification gate in design §7 decides whether it ships enabled or
+dormant.
 
-It requires a VFD spindle rather than a BLDC one, because the nut-runner needs controlled
-low-speed torque. That is why the spindle line is a 500 W VFD unit on mains, not a DC
-spindle on the 24 V rail.
+It needs a VFD spindle rather than a BLDC one, because the nut-runner needs controlled torque
+at low speed. That is why the spindle line is a 500 W VFD unit on mains.
 
-### ISO20 ATC spindle — $1,630
+### ISO20 ATC spindle — $1,630 — overkill
 
 | Item | Cost |
 |---|---|
@@ -90,11 +88,11 @@ failure modes are already instrumented.
 |---|---|
 | FR2 blank, 120 × 120 × 1.6 mm | $0.70 |
 | Tooling wear (V-bit, drill, endmill amortized) | $0.50 |
-| Machine amortization ($1,185 over 1,000 boards) | $1.18 |
-| **Total** | **$2.38** |
+| Machine amortization ($1,300 over 1,000 boards) | $1.30 |
+| **Total** | **$2.50** |
 
-At 30 boards/hour and $2.38 marginal cost, payback against JLC's per-design minimum is
-about 911 boards on cash alone, or 423 if staff time counts at $15/hour — four and a half
+At 30 boards/hour and $2.50 marginal cost, payback against JLC's per-design minimum is
+about 1,000 boards on cash alone, or 464 if staff time counts at $15/hour — four and a half
 months at Hack Club's 2,400 boards a year. The real argument
 was never cost — it is same-day turnaround with no minimum order and no sorting.
 
@@ -108,7 +106,7 @@ Order in this sequence so nothing idles waiting on a slow part:
    almost nothing else.
 2. **Spindle, VFD, collets, tooling** — the isolation test needs only this and a flat plate.
 3. **Rails, ballscrews, motors, controller board** — the motion platform.
-4. **Nothing ATC-related.** The v1 machine does batched tool changes with a wrench.
+4. **Tool changer parts** — last, and separately, so a delay on them does not block the first cuts.
 
 Spares on day one: 20 × 0.9 mm drills, 20 × V-bits, one spare NEMA 17, one spare pressure
 switch. Running out of a $0.30 drill mid-validation is the classic stall.
