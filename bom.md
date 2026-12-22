@@ -48,8 +48,8 @@ No numbering gaps: rows are in build order, not order date.
 | 17 | Ballscrew kit | SFU1204, 200 mm, BK10 + BF10 + DCG12H housing | 1 | $21.74 | $21.74 | [2251832853926580](https://www.aliexpress.us/item/2251832853926580.html) | sourced |
 | 18 | Coupler | Jaw, 5 × 8 | 1 | $4.75 | $4.75 | [3256805844884811](https://www.aliexpress.us/item/3256805844884811.html) | sourced |
 | 19 | Stepper | 42HS40 | 1 | $14.14 | $14.14 | AliExpress | sourced |
-| 20 | Plate | 6061, 6 mm, fixed — rail, BK10, BF10, motor | 1 | — | — | SendCutSend | est |
-| 21 | Plate | 6061, 6 mm, moving — block, housing, clamp | 1 | — | $35.00 | SendCutSend | est |
+| 20 | Plate | 6061, 6 mm, fixed — rail, BK10, BF10, motor | 1 | $17.50 | $17.50 | SendCutSend | est |
+| 21 | Plate | 6061, 6 mm, moving — block, housing, clamp | 1 | $17.50 | $17.50 | SendCutSend | est |
 | | | | | | **$87.99** | | |
 
 ## 5. Spindle
@@ -58,8 +58,8 @@ No numbering gaps: rows are in build order, not order date.
 |---|---|---|---|---|---|---|---|
 | 22 | Spindle kit | 0.8 kW ER11, 24000 RPM, air cooled, Ø65 × 223, 110 V; 1.5 kW VFD, 65 mm clamp, 9 collets, aviation plug | 1 | $163.49 | $163.49 | [3256807888040504](https://www.aliexpress.us/item/3256807888040504.html) | sourced |
 | 23 | Collet | ER11-1/8, 3.175 mm, 0.005 mm | 2 | $9.85 | $19.70 | [3256811372675418](https://www.aliexpress.us/item/3256811372675418.html) | sourced |
-| 24 | Cable | GX16-4, shielded, 4-core 1.5 mm², 2 m | 1 | $12.00 | $12.00 | AliExpress | est |
-| | | | | | **$195.19** | | |
+| 24 | Cable | GX16-4, shielded, 4-core 1.5 mm², 2 m | 1 | $8.00 | $8.00 | AliExpress | est |
+| | | | | | **$191.19** | | |
 
 ## 6. Bed
 
@@ -108,17 +108,17 @@ No numbering gaps: rows are in build order, not order date.
 | 47 | Stepper | 42HS40 | 1 | $14.14 | $14.14 | AliExpress | sourced |
 | | | | | | **$115.14** | | |
 
-## 10. Controller board
+## 10. Controller board — sponsored by JLCPCB
 
 | # | Part | Spec | Qty | Unit | Ext | Source | Status |
 |---|---|---|---|---|---|---|---|
 | 48 | PCB | 4-layer, 100 × 100, ENIG | 5 | $2.40 | $12.00 | JLCPCB | est |
 | 49 | Assembly | Stencil, setup, placement, one side | 1 | $60.00 | $60.00 | JLCPCB | est |
 | 50 | Respin allowance | One revision | 1 | $45.00 | $45.00 | JLCPCB | est |
-| 51 | MCU | RP2040, QFN-56 | 3 | $1.50 | $4.50 | LCSC | est |
-| 52 | Ethernet controller | W5500, LQFP-48 | 3 | $1.80 | $5.40 | LCSC | est |
+| 51 | MCU | RP2040, QFN-56 | 3 | $1.10 | $3.30 | LCSC **C2040** | verified |
+| 52 | Ethernet controller | W5500, LQFP-48 | 3 | $2.72 | $8.16 | LCSC **C32843** | verified |
 | 53 | Ethernet jack | RJ45 magjack | 3 | $2.00 | $6.00 | LCSC | est |
-| 54 | Stepper driver | TMC2209, QFN | 6 | $3.00 | $18.00 | LCSC | est |
+| 54 | Stepper driver | TMC2209-LA-T, QFN-28 | 6 | $1.56 | $9.36 | LCSC **C2150710** | verified |
 | 55 | Buck converter | 24 V → 5 V, 3 A | 3 | $1.50 | $4.50 | LCSC | est |
 | 56 | LDO | 5 V → 3.3 V | 3 | $0.50 | $1.50 | LCSC | est |
 | 57 | USB connector | USB-C, power only | 3 | $1.00 | $3.00 | LCSC | est |
@@ -130,7 +130,7 @@ No numbering gaps: rows are in build order, not order date.
 | 63 | Terminal block | 5.08 mm, 2-pin | 4 | $0.80 | $3.20 | LCSC | est |
 | 64 | Header | 2.54 mm, 1×8 | 5 | $0.50 | $2.50 | LCSC | est |
 | 65 | Passives | Resistors, capacitors, 0603 and 0805, roughly 40 lines | 1 | $20.00 | $20.00 | LCSC | est |
-| | | | | | **$196.85** | | |
+| | | | | | **$189.77** | | sponsored |
 
 ## 11. Power and wiring
 
@@ -188,19 +188,21 @@ No numbering gaps: rows are in build order, not order date.
 | X axis | $102.89 |
 | Y axis | $58.63 |
 | Z axis | $87.99 |
-| Spindle | $195.19 |
+| Spindle | $191.19 |
 | Bed | $76.00 |
 | Vacuum and extraction | $188.00 |
 | Material handling | $35.00 |
 | Tool changer | $115.14 |
-| Controller board | $196.85 |
+| Controller board | $189.77 |
 | Power and wiring | $136.00 |
 | Sensors | $28.00 |
 | Enclosure | $160.00 |
 | Tooling | $53.00 |
-| **Hardware subtotal** | **$1,565.29** |
-| Contingency, 20% | $313.06 |
-| **Total** | **$1,878.35** |
+| **Gross hardware** | **$1,554.21** |
+| Less JLCPCB sponsorship (boards, parts, assembly, section 10) | −$189.77 |
+| **Cost to project** | **$1,364.44** |
+| Contingency, 20% on project spend | $272.89 |
+| **Total** | **$1,637.33** |
 
 ## Consumables, not in the total
 
