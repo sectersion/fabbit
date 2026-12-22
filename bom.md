@@ -77,7 +77,7 @@ No numbering gaps: rows are in build order, not order date.
 
 | # | Part | Spec | Qty | Unit | Ext | Source | Status |
 |---|---|---|---|---|---|---|---|
-| 30 | Vacuum pump | Rotary vane, 24 V, ~60 L/min | 1 | $415.90 | $415.90 | [Alibaba ARV5BL24](https://www.alibaba.com/product-detail/Hot-Sale-98l-min-Brushless-DC_1600948659850.html) | sourced |
+| 30 | Vacuum pump | Diaphragm, 24 V, 60 L/min, -70 kPa | 1 | $105.90 | $105.90 | [Amazon B0FJ5PVMJM](https://www.amazon.com/Adjustable-submersible-Negative-Pressure-Diaphragm/dp/B0FJ5PVMJM) | sourced |
 | 31 | Solenoid valve | 2-way, 24 V, 1/4" | 2 | $12.48 | $24.96 | [Amazon B0FH772N3F](https://www.amazon.com/AIRIX-2V025-08-Pneumatic-Solenoid-Pilot-Operated/dp/B0FH772N3F) | sourced |
 | 32 | Pressure switch | Adjustable vacuum switch, -90 to -10 kPa, G1/8 | 3 | $21.29 | $63.87 | [Alitools](https://alitools.io/en/showcase/1pcs-g1-8-adjustable-pressure-switch-for-boiler-vacuum-pressure-switch-negative-pressure-switch-90-10kpa-4000243984080) | sourced |
 | 33 | HEPA filter | H13 element, panel 220 × 195 × 20 mm | 1 | $28.14 | $28.14 | [Amazon B0FW3CFBKM](https://www.amazon.com/dp/B0FW3CFBKM) | sourced |
@@ -86,7 +86,7 @@ No numbering gaps: rows are in build order, not order date.
 | 36 | Duct hose | 32 mm, 1.5 m | 1 | $25.00 | $25.00 | [3018nc](https://www.3018nc.com/product/1-1-4-inch-dust-hose-1-5m-length) | sourced |
 | 37 | Hose clamp | 25-40 mm, 4-pack | 2 | $6.14 | $12.28 | [Amazon B0B88YCH48](https://www.amazon.com/Boltza-25-40mm-Clamp-Stainless-Bandwidth/dp/B0B88YCH48) | sourced |
 | 38 | Vacuum gauge | Dial, -100 kPa | 1 | $7.99 | $7.99 | [Amazon B084Z344QF](https://www.amazon.com/MEASUREMAN-Glycerin-Filled-Pressure-Gauge/dp/B084Z344QF) | sourced |
-| | | | | | **$672.99** | | |
+| | | | | | **$362.99** | | |
 
 ## 8. Material handling
 
@@ -197,7 +197,7 @@ No numbering gaps: rows are in build order, not order date.
 | Z axis | $52.99 |
 | Spindle | $183.19 |
 | Bed | $153.09 |
-| Vacuum and extraction | $672.99 |
+| Vacuum and extraction | $362.99 |
 | Material handling | $45.52 |
 | Tool changer | $72.49 |
 | Controller board | $172.13 |
@@ -205,11 +205,11 @@ No numbering gaps: rows are in build order, not order date.
 | Sensors | $64.03 |
 | Enclosure | $59.51 |
 | Tooling | $50.41 |
-| **Gross hardware** | **$2,415.33** |
+| **Gross hardware** | **$2,105.33** |
 | Less JLCPCB sponsorship (section 10) | −$172.13 |
-| **Cost to project** | **$2,243.20** |
-| Contingency, 20% | $448.64 |
-| **Total** | **$2,691.84** |
+| **Cost to project** | **$1,933.20** |
+| Contingency, 20% | $386.64 |
+| **Total** | **$2,319.84** |
 
 Excludes rows 20, 21, 24, 27, 39, 50 and 85, which have no real listing yet, and the variable
 JLCPCB assembly charges listed in row 49.
