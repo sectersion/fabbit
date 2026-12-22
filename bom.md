@@ -25,9 +25,9 @@ No numbering gaps: rows are in build order, not order date.
 
 | # | Part | Spec | Qty | Unit | Ext | Source | Status |
 |---|---|---|---|---|---|---|---|
-| 8 | Linear rail | MGN15H, 400 mm, with 1 carriage | 2 | $26.22 | $52.44 | [Alitools 400 mm rail + carriage](https://alitools.io/en/showcase/free-shipping-15mm-linear-guide-mgn15-l-400mm-linear-rail-way-mgn15h-long-linear-carriage-for-cnc-x-y-z-axis-32598481809) | sourced |
+| 8 | Linear rail | MGN15H, 400 mm, with 1 carriage | 2 | $26.22 | $52.44 | [AliExpress 400 mm rail + carriage](https://www.aliexpress.us/item/32598481809.html) | sourced |
 | 9 | Carriage block | MGN15H, 2-pack | 2 | $8.30 | $16.60 | [AliExpress 1005008698189978](https://www.aliexpress.com/item/1005008698189978.html) | sourced |
-| 10 | Ballscrew kit | SFU1204, 400 mm, BK10 + BF10 + housing | 1 | $19.22 | $19.22 | [HLTNC](https://alitools.io/en/showcase/150-200-250-300-350-365-400-450-500-mm-ball-screw-sfu1204-with-supporter-bk-bf10-end-machining-ball-bearing-nut-coupling-33040241332) | sourced |
+| 10 | Ballscrew kit | SFU1204, 400 mm, BK10 + BF10 + housing | 1 | $19.22 | $19.22 | [HLTNC](https://www.aliexpress.us/item/33040241332.html) | sourced |
 | 11 | Coupler | Jaw, 5 × 8 | 1 | $4.75 | $4.75 | [3256805844884811](https://www.aliexpress.us/item/3256805844884811.html) | sourced |
 | 12 | Stepper | 42HS40 | 1 | $14.14 | $14.14 | AliExpress | sourced |
 | | | | | | **$107.15** | | |
@@ -36,7 +36,7 @@ No numbering gaps: rows are in build order, not order date.
 
 | # | Part | Spec | Qty | Unit | Ext | Source | Status |
 |---|---|---|---|---|---|---|---|
-| 13 | Linear rail | MGN15H, 200 mm, with 1 carriage | 1 | $29.04 | $29.04 | [Alitools 100-550 mm rail + carriage](https://alitools.io/en/showcase/free-shippingnew-15mm-linear-guide-mgn15-100-150-200-250-300-350-400-450-500-550-linear-rail-mgn15h-or-mgn15c-block-3d-4000163054485) | sourced |
+| 13 | Linear rail | MGN15H, 200 mm, with 1 carriage | 1 | $29.04 | $29.04 | [AliExpress 100-550 mm rail + carriage](https://www.aliexpress.us/item/4000163054485.html) | sourced |
 | 14 | Ballscrew kit | SFU1204, 200 mm, BK10 + BF10 + housing | 1 | $21.74 | $21.74 | [2251832853926580](https://www.aliexpress.us/item/2251832853926580.html) | sourced |
 | 15 | Coupler | Jaw, 5 × 8 | 1 | $4.75 | $4.75 | [3256805844884811](https://www.aliexpress.us/item/3256805844884811.html) | sourced |
 | 16 | Stepper | 42HS40 | 1 | $14.14 | $14.14 | AliExpress | sourced |
@@ -71,16 +71,16 @@ No numbering gaps: rows are in build order, not order date.
 | 27 | Gasket | Closed-cell foam, 5 mm × 10 mm section, 2 m | 1 | $8.89 | $8.89 | [Amazon B08LCVW98V](https://www.amazon.com/dp/B08LCVW98V) | sourced |
 | 28 | Plenum base | 6061 or MDF, 400 × 150 × 8 mm | 1 | — | — | SendCutSend | price needed |
 | 29 | Hose barb | 1/4" NPT to 6 mm, straight, brass, 5-pack | 1 | $7.21 | $7.21 | [AliExpress 1005004001636115](https://www.aliexpress.com/item/1005004001636115.html) | sourced |
-| 30 | Tubing | Silicone, 6 mm ID, 1 m | 1 | $2.29 | $2.29 | [Alitools](https://alitools.io/en/showcase/1-meter-food-grade-silicone-tube-antifreeze-environmentally-hose-pump-tube-id2-4-5-6-7-8-10-12-14-16-19-25mm-transparent-vmq-4000029071443) | sourced |
+| 30 | Tubing | Silicone, 6 mm ID, 1 m | 1 | $2.29 | $2.29 | [AliExpress](https://www.aliexpress.us/item/4000029071443.html) | sourced |
 | | | | | | **$148.61** | | excl. row 28 |
 
 ## 7. Vacuum and extraction
 
 | # | Part | Spec | Qty | Unit | Ext | Source | Status |
 |---|---|---|---|---|---|---|---|
-| 31 | Vacuum pump | Diaphragm, 24 V, 48 L/min, -85 kPa | 1 | $34.73 | $34.73 | [Alitools](https://alitools.io/en/showcase/mini-45w-6v-9v-12v-24v-dc-85kpa-air-pump-electric-vacuum-pump-suction-48l-min-air-flow-32830620260) | sourced |
-| 32 | Solenoid valve | 2V025-08, 2-way, 24 V, 1/4" | 2 | $3.12 | $6.24 | [Alitools](https://alitools.io/en/showcase/2v025-08-12v-24v-dc-110v-220v-ac-2port-2pos-1-4-bsp-normally-closed-solenoid-valve-coil-led-32255510026) | sourced |
-| 33 | Pressure switch | Adjustable vacuum switch, -90 to -10 kPa, G1/8 | 3 | $21.29 | $63.87 | [Alitools](https://alitools.io/en/showcase/1pcs-g1-8-adjustable-pressure-switch-for-boiler-vacuum-pressure-switch-negative-pressure-switch-90-10kpa-4000243984080) | sourced |
+| 31 | Vacuum pump | Diaphragm, 24 V, 48 L/min, -85 kPa | 1 | $34.73 | $34.73 | [AliExpress](https://www.aliexpress.us/item/32830620260.html) | sourced |
+| 32 | Solenoid valve | 2V025-08, 2-way, 24 V, 1/4" | 2 | $3.12 | $6.24 | [AliExpress](https://www.aliexpress.us/item/32255510026.html) | sourced |
+| 33 | Pressure switch | Adjustable vacuum switch, -90 to -10 kPa, G1/8 | 3 | $21.29 | $63.87 | [AliExpress](https://www.aliexpress.us/item/4000243984080.html) | sourced |
 | 34 | HEPA filter | H13 element, panel 220 × 195 × 20 mm | 1 | $21.99 | $21.99 | [AliExpress 3256806005057259](https://www.aliexpress.com/item/3256806005057259.html) | sourced |
 | 35 | Prefilter | Washable foam sheet, 24 × 12 × 3/8 in, 40 PPI | 1 | $13.99 | $13.99 | [Amazon B0F6MRSTWW](https://www.amazon.com/Material-Reusable-Purifier-Aquarium-Conditioner/dp/B0F6MRSTWW) | sourced |
 | 36 | Blower | Centrifugal, 110 V, 250 W | 1 | $80.86 | $80.86 | [Amazon B0C5HCLMW9](https://www.amazon.com/Electric-Blacksmith-Charcoal-Chimney-Centrifugal/dp/B0C5HCLMW9) | sourced |
@@ -94,7 +94,7 @@ No numbering gaps: rows are in build order, not order date.
 | # | Part | Spec | Qty | Unit | Ext | Source | Status |
 |---|---|---|---|---|---|---|---|
 | 40 | Hopper plate | Sheet metal, 120 × 120, bent | 1 | — | — | SendCutSend | price needed |
-| 41 | Spring | Compression, 20 mm OD, 10-pack | 1 | $6.50 | $6.50 | [Alitools](https://alitools.io/en/showcase/10pcs-1-5-wire-diameter-od-14-15-16-17-18-20-22-25-y-type-rotor-return-compression-pressure-spring-15-100mm-304-stainless-steel-1005001868693011) | sourced |
+| 41 | Spring | Compression, 20 mm OD, 10-pack | 1 | $6.50 | $6.50 | [AliExpress](https://www.aliexpress.us/item/1005001868693011.html) | sourced |
 | 42 | Suction cup | Bellows, 40 mm, 1/4" stem | 2 | $14.32 | $28.64 | [VacMotion PSB40-NBR-14MS](https://www.vacmotion.com/Details.aspx?Cat=Suctioncups&Id=3064) | sourced |
 | 43 | Push fitting | 6 mm, straight, 20-pack | 1 | $7.49 | $7.49 | [Amazon B0D14JNT3F](https://www.amazon.com/Pneumatic-Connector-Connect-fittings-Straight/dp/B0D14JNT3F) | sourced |
 | | | | | | **$42.63** | | excl. row 40 |
@@ -103,9 +103,9 @@ No numbering gaps: rows are in build order, not order date.
 
 | # | Part | Spec | Qty | Unit | Ext | Source | Status |
 |---|---|---|---|---|---|---|---|
-| 44 | Nut socket | 12 mm A/F, extra deep, 1/4" hex drive | 1 | $4.99 | $4.99 | [Alitools](https://alitools.io/en/showcase/1pc-5-5mm-19mm-extra-deep-bolt-nut-driver-bit-set-1-4-inch-6-35mm-hex-shank-impact-socket-adapter-nut-setters-for-power-tool-32968665330) | sourced |
+| 44 | Nut socket | 12 mm A/F, extra deep, 1/4" hex drive | 1 | $4.99 | $4.99 | [AliExpress](https://www.aliexpress.us/item/32968665330.html) | sourced |
 | 45 | Lock pin | Solenoid-actuated, 24 V, 11.4 mm stroke | 1 | $5.37 | $5.37 | [AliExpress 1005009536974016](https://www.aliexpress.com/item/1005009536974016.html) | sourced |
-| 46 | Tool station | ER11 3.175 mm collet + ER11-A nut + 1.0 mm 2-flute bit | 3 | $5.52 | $16.56 | [Collet](https://alitools.io/en/showcase/1pcs-er11-1-7mm-1-4-mm-6-35mm-1-8mm-3-175mm-spring-collet-high-precision-collet-set-for-cnc-engraving-machine-lathe-mill-tool-33019471492) + [Nut](https://alitools.io/en/showcase/brand-new-er11-nut-er11a-er11m-nut-for-cnc-milling-collet-use-can-cooperate-er-collet-chuck-and-er-series-tool-holder-shank-4000314370671) + [Bit](https://www.aliexpress.com/item/1005008363112666.html) | sourced |
+| 46 | Tool station | ER11 3.175 mm collet + ER11-A nut + 1.0 mm 2-flute bit | 3 | $5.52 | $16.56 | [Collet](https://www.aliexpress.us/item/33019471492.html) + [Nut](https://www.aliexpress.us/item/4000314370671.html) + [Bit](https://www.aliexpress.com/item/1005008363112666.html) | sourced |
 | 47 | Rack | Printed, 3 stations, brush rings | 1 | $7.99 | $7.99 | [Micro Center PLA](https://www.microcenter.com/product/713906/inland-175mm-pla-basic-3d-printing-filament-100-kg-(220-lbs)-plastic-spool-true-green) | sourced |
 | 48 | Stepper | 42HS40 | 1 | $14.14 | $14.14 | AliExpress | sourced |
 | | | | | | **$49.05** | | |
@@ -137,14 +137,14 @@ No numbering gaps: rows are in build order, not order date.
 
 | # | Part | Spec | Qty | Unit | Ext | Source | Status |
 |---|---|---|---|---|---|---|---|
-| 66 | PSU | 24 V, 10 A, enclosed, S-240-24 | 1 | $17.85 | $17.85 | [Alitools](https://alitools.io/en/showcase/factory-direct-sale-aluminum-shell-power-supply-24v-10a-240w-for-industrial-equipment-32822809983) | sourced |
-| 67 | IEC inlet | Fused, with switch, C14 | 1 | $0.95 | $0.95 | [Alitools](https://alitools.io/en/showcase/with-10a-fuse-red-rocker-switch-fused-iec-320-c14-inlet-power-socket-fuse-switch-connector-plug-connector-32798405330) | sourced |
+| 66 | PSU | 24 V, 10 A, enclosed, S-240-24 | 1 | $17.85 | $17.85 | [AliExpress](https://www.aliexpress.us/item/32822809983.html) | sourced |
+| 67 | IEC inlet | Fused, with switch, C14 | 1 | $0.95 | $0.95 | [AliExpress](https://www.aliexpress.us/item/32798405330.html) | sourced |
 | 68 | Contactor | 24 VDC coil, 18 A, CJX2-1810Z-24V | 1 | $10.30 | $10.30 | [Finglai](https://www.finglai.com/products/contactors/contactors/CJX2/CJX2-1810Z-24V.html) | sourced |
-| 69 | Fuse holders and fuses | 5 × 20 mm, DIN-rail holders 10 pcs + 100-pc fuse kit | 1 | $9.50 | $9.50 | [Holders](https://alitools.io/en/showcase/din-rail-fuse-terminal-blocks-gray-uk5-hesi-connector-screw-type-10pcs-uk5-hesiled-screw-fuse-holder-wire-conductor-1005001552165550) + [Fuses](https://alitools.io/en/showcase/wavgat-100pcs-set-5x20mm-quick-blow-glass-tube-fuse-assorted-kits-fast-blow-glass-fuses-5a-10a-15a-250v-0-2a-20a-32948509111) | sourced |
+| 69 | Fuse holders and fuses | 5 × 20 mm, DIN-rail holders 10 pcs + 100-pc fuse kit | 1 | $9.50 | $9.50 | [Holders](https://www.aliexpress.us/item/1005001552165550.html) + [Fuses](https://www.aliexpress.us/item/32948509111.html) | sourced |
 | 70 | DIN rail | 35 mm, 1 m | 1 | $4.39 | $4.39 | [DIYCNC](https://diycncmart.com/product/standard-35mm-din-rail-100-cm/) | sourced |
-| 71 | Terminal blocks | DIN mount, 2.5 mm², UK-2.5B, 10-pack | 2 | $1.21 | $2.42 | [Alitools](https://alitools.io/en/showcase/10pcs-uk-2-5b-din-rail-2-5-terminal-block-wire-connector-connductor-universal-class-six-color-screw-strips-uk2-5-1005001916022404) | sourced |
-| 72 | Cable chain | 10 × 20 mm, 1 m | 1 | $4.93 | $4.93 | [Alitools](https://alitools.io/en/showcase/10-x-20mm-10-20mm-l1000mm-cable-drag-chain-wire-carrier-with-end-connectors-for-cnc-router-machine-tools-fully-enclosed-4001264380397) | sourced |
-| 73 | Wire | 18 AWG and 22 AWG, 6 colours, silicone | 1 | $17.27 | $17.27 | [Alitools](https://alitools.io/en/showcase/26-24-22-18-awg-6-colors-mix-stranded-wire-kit-hook-up-electrical-wire-cable-jumper-silicone-insulation-wire-electronic-wire-33016312056) | sourced |
+| 71 | Terminal blocks | DIN mount, 2.5 mm², UK-2.5B, 10-pack | 2 | $1.21 | $2.42 | [AliExpress](https://www.aliexpress.us/item/1005001916022404.html) | sourced |
+| 72 | Cable chain | 10 × 20 mm, 1 m | 1 | $4.93 | $4.93 | [AliExpress](https://www.aliexpress.us/item/4001264380397.html) | sourced |
+| 73 | Wire | 18 AWG and 22 AWG, 6 colours, silicone | 1 | $17.27 | $17.27 | [AliExpress](https://www.aliexpress.us/item/33016312056.html) | sourced |
 | 74 | Ferrules and crimp set | 0.25-2.5 mm², 1900 pcs + tool | 1 | $9.29 | $9.29 | [OnSaleSpot](https://onsalespot.com/product/pz-0-25-2-5mm2-ferrules-crimping-tool-german-mini-crimper-plier-cable-cord-wire-939215) | sourced |
 | 75 | Earth stud and cable | M5 grounding post + 4 mm² yellow-green cable, 0.25 m | 1 | $3.11 | $3.11 | [Stud](https://www.aliexpress.com/item/1005010357077515.html) + [Cable](https://www.tme.com/th/en/details/m5-400yg025/cables-with-crimped-terminals/cheval/) | sourced |
 | | | | | | **$80.01** | | |
@@ -154,13 +154,13 @@ No numbering gaps: rows are in build order, not order date.
 | # | Part | Spec | Qty | Unit | Ext | Source | Status |
 |---|---|---|---|---|---|---|---|
 | 76 | Home switch | Optical slotted, NPN, 5-24 V, EE-SX670 — X, Y, Z | 3 | $3.25 | $9.75 | [Hilink EE-SX670](https://www.aliexpress.com/item/1005009558478784.html) | sourced |
-| 77 | Tool setter | Z-axis, spring-loaded plunger, NO, 24 V — measures tool length after each ATC change | 1 | $12.19 | $12.19 | [Aubalasti](https://alitools.io/en/showcase/aubalasti-z-axis-setter-tool-setting-instrument-auto-check-tool-sensor-block-zero-setting-sensor-for-cnc-router-4001274229239) | sourced |
+| 77 | Tool setter | Z-axis, spring-loaded plunger, NO, 24 V — measures tool length after each ATC change | 1 | $12.19 | $12.19 | [Aubalasti](https://www.aliexpress.us/item/4001274229239.html) | sourced |
 | 78 | E-stop | 22 mm mushroom, latching, 1NO+1NC, LA38-11ZS | 1 | $6.98 | $6.98 | [LA38-11ZS](https://bulkswitchmarts.com/product/22mm-1no-1nc-elevator-power-supply-mushroom-head-emergency-stop-button-switch-la38-11zs/) | sourced |
 | 79 | Door interlock | Magnetic reed, NC, MC-38 | 1 | $2.23 | $2.23 | [MC-38](https://www.aliexpress.com/item/1005008131224455.html) | sourced |
 | 80 | Lock pin sensor | Hall effect, A3144 module, with magnet — confirms ATC pin engaged | 1 | $1.30 | $1.30 | [KY-003 10-pack](https://www.aliexpress.com/item/1005011991709943.html) | sourced |
 | 81 | Nut-runner home | Optical slotted, NPN, EE-SX670 — ATC socket axis | 1 | $3.25 | $3.25 | [Hilink EE-SX670](https://www.aliexpress.com/item/1005009558478784.html) | sourced |
 | 82 | Far-end limit | Optical slotted, NPN, EE-SX670 — X and Y hard limits | 2 | $3.25 | $6.50 | [Hilink EE-SX670](https://www.aliexpress.com/item/1005009558478784.html) | sourced |
-| 83 | Smoke detector | 24 V, relay output, YT142 — cuts spindle power | 1 | $12.08 | $12.08 | [zoanco YT142](https://alitools.io/en/showcase/4-wire-conventional-smoke-detector-with-relay-output-12v-24v-smoke-alarm-like-r6601-conventional-smoke-detector-1452113191) | sourced |
+| 83 | Smoke detector | 24 V, relay output, YT142 — cuts spindle power | 1 | $12.08 | $12.08 | [zoanco YT142](https://www.aliexpress.us/item/1452113191.html) | sourced |
 | 84 | Tool-present sensor | Optical slotted, NPN, EE-SX670 — one per rack station | 3 | $3.25 | $9.75 | [Hilink EE-SX670](https://www.aliexpress.com/item/1005009558478784.html) | sourced |
 | | | | | | **$64.03** | | |
 
@@ -179,10 +179,10 @@ No numbering gaps: rows are in build order, not order date.
 
 | # | Part | Spec | Qty | Unit | Ext | Source | Status |
 |---|---|---|---|---|---|---|---|
-| 90 | V-bit | 0.2 mm, 30°, 10-pack | 1 | $9.05 | $9.05 | [Alitools](https://alitools.io/en/showcase/10pcs-30-degree-0-2mm-carbide-steel-cnc-router-pyramid-engraving-bits-32803726329) | sourced |
-| 91 | Drill | Carbide, 0.9 mm, 10-pack | 1 | $9.27 | $9.27 | [Alitools](https://alitools.io/en/showcase/10pcs-titanium-nitride-coated-carbide-0-9mm-micro-drill-bits-cnc-pcb-router-1-8-32591079997) | sourced |
+| 90 | V-bit | 0.2 mm, 30°, 10-pack | 1 | $9.05 | $9.05 | [AliExpress](https://www.aliexpress.us/item/32803726329.html) | sourced |
+| 91 | Drill | Carbide, 0.9 mm, 10-pack | 1 | $9.27 | $9.27 | [AliExpress](https://www.aliexpress.us/item/32591079997.html) | sourced |
 | 92 | Endmill | 1.0 mm, 2-flute, 5-pack | 1 | $15.49 | $15.49 | [Amazon B0BSF5JNR1](https://www.amazon.com/uxcell-Mill-Cutter-Engraving-Bits/dp/B0BSF5JNR1) | sourced |
-| 93 | Fastener kit | M3, M4 assorted, 880 pcs | 1 | $16.60 | $16.60 | [Alitools](https://alitools.io/en/showcase/nindejin-880pcs-hex-socket-head-cap-screw-set-m2-m3-m4-m5-stainless-steel-hexagon-flat-round-cap-head-screw-kit-assortment-33033655207) | sourced |
+| 93 | Fastener kit | M3, M4 assorted, 880 pcs | 1 | $16.60 | $16.60 | [AliExpress](https://www.aliexpress.us/item/33033655207.html) | sourced |
 | | | | | | **$50.41** | | |
 
 ---
