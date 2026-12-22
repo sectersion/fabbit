@@ -14,11 +14,11 @@ No numbering gaps: rows are in build order, not order date.
 | 1 | Extrusion | 2040 T-slot, 500 mm | 4 | $15.01 | $60.04 | [EU 2040 profile](https://www.aliexpress.us/item/3256805844884811.html) | sourced |
 | 2 | Extrusion | 2040 T-slot, 400 mm | 4 | $12.59 | $50.36 | AliExpress | sourced |
 | 3 | Extrusion | 2020 T-slot, 300 mm | 2 | $7.03 | $14.06 | AliExpress | sourced |
-| 4 | Corner bracket | **2040 inside corner, 2-hole, M5, die-cast or machined** — the internal type that sits in the slot, not a flat joining plate | 16 | — | — | AliExpress | price needed |
-| 5 | Slot T-nut | **40-series (2040) M5**, 5-pack | 4 | $5.72 | $22.88 | AliExpress | sourced |
+| 4 | Corner bracket | External L bracket, 20-series slot, fits 2020 and 2040, kit of 20 with screws and T-nuts | 1 | $29.96 | $29.96 | AliExpress | sourced |
+| 5 | Slot T-nut | 20-series M5, 100 pcs | 1 | $7.39 | $7.39 | AliExpress | sourced |
 | 6 | Button head screw | M5 × 10, 304 stainless, 10-pack | 4 | $2.94 | $11.76 | AliExpress | sourced |
 | 7 | Foot cover | Rubber, 2040 profile, 4-pack | 1 | $3.72 | $3.72 | AliExpress | sourced |
-| | | | | | **$162.82** | | excl. row 4 |
+| | | | | | **$177.29** | | |
 
 ## 2. X axis
 
@@ -184,7 +184,7 @@ No numbering gaps: rows are in build order, not order date.
 
 | | |
 |---|---|
-| Frame | $162.82 |
+| Frame | $177.29 |
 | X axis | $102.89 |
 | Y axis | $58.63 |
 | Z axis | $87.99 |
@@ -198,13 +198,13 @@ No numbering gaps: rows are in build order, not order date.
 | Sensors | $28.00 |
 | Enclosure | $160.00 |
 | Tooling | $53.00 |
-| **Gross hardware** | **$1,584.43** |
+| **Gross hardware** | **$1,598.90** |
 | Less JLCPCB sponsorship (section 10) | −$189.77 |
-| **Cost to project** | **$1,394.66** |
-| Contingency, 20% | $278.93 |
-| **Total** | **$1,673.59** |
+| **Cost to project** | **$1,409.13** |
+| Contingency, 20% | $281.83 |
+| **Total** | **$1,690.96** |
 
-Excludes row 4, corner brackets, which has no price yet. Every other row is priced.
+Every row is priced.
 
 ## Consumables, not in the total
 
