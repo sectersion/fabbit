@@ -13,13 +13,13 @@ No numbering gaps: rows are in build order, not order date.
 | # | Part | Spec | Qty | Unit | Ext | Source | Status |
 |---|---|---|---|---|---|---|---|
 | 1 | Extrusion | 2040 T-slot, 500 mm | 4 | $15.01 | $60.04 | [EU 2040 profile](https://www.aliexpress.us/item/3256805844884811.html) | sourced |
-| 2 | Extrusion | 2040 T-slot, 400 mm | 4 | $12.59 | $50.36 | AliExpress | sourced |
-| 3 | Extrusion | 2020 T-slot, 300 mm | 2 | $7.03 | $14.06 | AliExpress | sourced |
-| 4 | Corner bracket | External L bracket, 20-series slot, fits 2020 and 2040, kit of 20 with screws and T-nuts | 1 | $29.96 | $29.96 | AliExpress | sourced |
-| 5 | Slot T-nut | 20-series M5, 100 pcs | 1 | $7.39 | $7.39 | AliExpress | sourced |
-| 6 | Button head screw | M5 × 10, 304 stainless, 10-pack | 4 | $2.94 | $11.76 | AliExpress | sourced |
-| 7 | Foot cover | Rubber, 2040 profile, 4-pack | 1 | $3.72 | $3.72 | AliExpress | sourced |
-| | | | | | **$177.29** | | |
+| 2 | Extrusion | 2040 T-slot, 400 mm | 4 | $13.59 | $54.36 | [AliExpress 2040 400 mm](https://www.aliexpress.us/item/3256801418379178.html) | sourced |
+| 3 | Extrusion | 2020 T-slot, 300 mm | 2 | $6.83 | $13.66 | [AliExpress 2020 300 mm](https://www.aliexpress.us/item/3256801418379178.html) | sourced |
+| 4 | Corner bracket | External L bracket, 20-series slot, fits 2020 and 2040, kit of 20 with screws and T-nuts | 1 | $29.96 | $29.96 | [AliExpress 20Pcs 20x40 bracket](https://www.aliexpress.us/item/3256809250170671.html) | sourced |
+| 5 | Slot T-nut | 20-series M5, 100 pcs | 1 | $7.39 | $7.39 | [AliExpress EU20 M5 T-nut](https://www.aliexpress.us/item/3256807341076184.html) | sourced |
+| 6 | Button head screw | M5 × 10, 10.9 alloy steel, 100 pcs | 1 | $10.99 | $10.99 | [AliExpress Uxcell M5×10](https://www.aliexpress.us/item/3256807289177437.html) | sourced |
+| 7 | Foot cover | Rubber, 2040 profile, 4-pack | 1 | $3.72 | $3.72 | [AliExpress 2040 foot cover](https://www.aliexpress.us/item/3256811921270638.html) | sourced |
+| | | | | | **$180.12** | | |
 
 ## 2. X axis
 
@@ -29,8 +29,8 @@ No numbering gaps: rows are in build order, not order date.
 | 9 | Carriage block | MGN15H, 2-pack | 2 | $8.30 | $16.60 | [AliExpress 1005008698189978](https://www.aliexpress.com/item/1005008698189978.html) | sourced |
 | 10 | Ballscrew kit | SFU1204, 400 mm, BK10 + BF10 + housing | 1 | $19.22 | $19.22 | [HLTNC](https://www.aliexpress.us/item/33040241332.html) | sourced |
 | 11 | Coupler | Jaw, 5 × 8 | 1 | $4.75 | $4.75 | [3256805844884811](https://www.aliexpress.us/item/3256805844884811.html) | sourced |
-| 12 | Stepper | 42HS40 | 1 | $14.14 | $14.14 | AliExpress | sourced |
-| | | | | | **$107.15** | | |
+| 12 | Stepper | 42HS40 | 1 | $10.95 | $10.95 | [AliExpress 42HS40](https://www.aliexpress.us/item/3256805094903450.html) | sourced |
+| | | | | | **$103.96** | | |
 
 ## 3. Y axis
 
@@ -39,8 +39,8 @@ No numbering gaps: rows are in build order, not order date.
 | 13 | Linear rail | MGN15H, 200 mm, with 1 carriage | 1 | $29.04 | $29.04 | [AliExpress 100-550 mm rail + carriage](https://www.aliexpress.us/item/4000163054485.html) | sourced |
 | 14 | Ballscrew kit | SFU1204, 200 mm, BK10 + BF10 + housing | 1 | $21.74 | $21.74 | [2251832853926580](https://www.aliexpress.us/item/2251832853926580.html) | sourced |
 | 15 | Coupler | Jaw, 5 × 8 | 1 | $4.75 | $4.75 | [3256805844884811](https://www.aliexpress.us/item/3256805844884811.html) | sourced |
-| 16 | Stepper | 42HS40 | 1 | $14.14 | $14.14 | AliExpress | sourced |
-| | | | | | **$69.67** | | |
+| 16 | Stepper | 42HS40 | 1 | $10.95 | $10.95 | [AliExpress 42HS40](https://www.aliexpress.us/item/3256805094903450.html) | sourced |
+| | | | | | **$66.48** | | |
 
 ## 4. Z axis
 
@@ -49,10 +49,10 @@ No numbering gaps: rows are in build order, not order date.
 | 17 | Linear rail | MGN15H, 150 mm, with carriage | 1 | $12.36 | $12.36 | [2252799821165718](https://www.aliexpress.us/item/2252799821165718.html) | sourced |
 | 18 | Ballscrew kit | SFU1204, 200 mm, BK10 + BF10 + DCG12H housing | 1 | $21.74 | $21.74 | [2251832853926580](https://www.aliexpress.us/item/2251832853926580.html) | sourced |
 | 19 | Coupler | Jaw, 5 × 8 | 1 | $4.75 | $4.75 | [3256805844884811](https://www.aliexpress.us/item/3256805844884811.html) | sourced |
-| 20 | Stepper | 42HS40 | 1 | $14.14 | $14.14 | AliExpress | sourced |
+| 20 | Stepper | 42HS40 | 1 | $10.95 | $10.95 | [AliExpress 42HS40](https://www.aliexpress.us/item/3256805094903450.html) | sourced |
 | 21 | Plate | 6061, 6 mm, fixed — rail, BK10, BF10, motor | 1 | — | — | SendCutSend | price needed |
 | 22 | Plate | 6061, 6 mm, moving — block, housing, clamp | 1 | — | — | SendCutSend | price needed |
-| | | | | | **$52.99** | | excl. rows 21-22 |
+| | | | | | **$49.80** | | excl. rows 21-22 |
 
 ## 5. Spindle
 
@@ -107,8 +107,8 @@ No numbering gaps: rows are in build order, not order date.
 | 45 | Lock pin | Solenoid-actuated, 24 V, 11.4 mm stroke | 1 | $5.37 | $5.37 | [AliExpress 1005009536974016](https://www.aliexpress.com/item/1005009536974016.html) | sourced |
 | 46 | Tool station | ER11 3.175 mm collet + ER11-A nut + 1.0 mm 2-flute bit | 3 | $5.52 | $16.56 | [Collet](https://www.aliexpress.us/item/33019471492.html) + [Nut](https://www.aliexpress.us/item/4000314370671.html) + [Bit](https://www.aliexpress.com/item/1005008363112666.html) | sourced |
 | 47 | Rack | Printed, 3 stations, brush rings | 1 | $7.99 | $7.99 | [Micro Center PLA](https://www.microcenter.com/product/713906/inland-175mm-pla-basic-3d-printing-filament-100-kg-(220-lbs)-plastic-spool-true-green) | sourced |
-| 48 | Stepper | 42HS40 | 1 | $14.14 | $14.14 | AliExpress | sourced |
-| | | | | | **$49.05** | | |
+| 48 | Stepper | 42HS40 | 1 | $10.95 | $10.95 | [AliExpress 42HS40](https://www.aliexpress.us/item/3256805094903450.html) | sourced |
+| | | | | | **$45.86** | | |
 
 ## 10. Controller board — sponsored by JLCPCB
 
@@ -191,25 +191,25 @@ No numbering gaps: rows are in build order, not order date.
 
 | | |
 |---|---|
-| Frame | $177.29 |
-| X axis | $107.15 |
-| Y axis | $69.67 |
-| Z axis | $52.99 |
+| Frame | $180.12 |
+| X axis | $103.96 |
+| Y axis | $66.48 |
+| Z axis | $49.80 |
 | Spindle | $197.18 |
 | Bed | $148.61 |
 | Vacuum and extraction | $266.95 |
 | Material handling | $42.63 |
-| Tool changer | $49.05 |
+| Tool changer | $45.86 |
 | Controller board | $172.13 |
 | Power and wiring | $80.01 |
 | Sensors | $64.03 |
 | Enclosure | $17.23 |
 | Tooling | $50.41 |
-| **Gross hardware** | **$1,495.33** |
+| **Gross hardware** | **$1,485.40** |
 | Less JLCPCB sponsorship (section 10) | −$172.13 |
-| **Cost to project** | **$1,323.20** |
-| Contingency, 20% | $264.64 |
-| **Total** | **$1,587.84** |
+| **Cost to project** | **$1,313.27** |
+| Contingency, 20% | $262.65 |
+| **Total** | **$1,575.92** |
 
 Excludes rows 21, 22, 28, 40 and 85, which have no real listing yet, and the variable
 JLCPCB assembly charges listed in row 50.
