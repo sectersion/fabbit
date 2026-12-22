@@ -70,9 +70,9 @@ No numbering gaps: rows are in build order, not order date.
 | 26 | Platen | Aluminium tooling plate, 400 × 150 × 10 mm | 1 | $130.22 | $130.22 | [TCI 6061-T651 10 mm, 6 × 24 in](https://tciprecision.com/product/MG-6061-0394-06-24/) | sourced |
 | 27 | Gasket | Closed-cell foam, 5 mm × 10 mm section, 2 m | 1 | $8.89 | $8.89 | [Amazon B08LCVW98V](https://www.amazon.com/dp/B08LCVW98V) | sourced |
 | 28 | Plenum base | 6061 or MDF, 400 × 150 × 8 mm | 1 | — | — | SendCutSend | price needed |
-| 29 | Hose barb | 1/4" NPT to 6 mm, straight, brass, 5-pack | 1 | $7.99 | $7.99 | [Amazon B07VMLNWCR](https://www.amazon.com/AUTOHAUX-Brass-Fitting-Connector-Joiner/dp/B07VMLNWCR) | sourced |
+| 29 | Hose barb | 1/4" NPT to 6 mm, straight, brass, 5-pack | 1 | $7.21 | $7.21 | [AliExpress 1005004001636115](https://www.aliexpress.com/item/1005004001636115.html) | sourced |
 | 30 | Tubing | Silicone, 6 mm ID, 1 m | 1 | $2.29 | $2.29 | [Alitools](https://alitools.io/en/showcase/1-meter-food-grade-silicone-tube-antifreeze-environmentally-hose-pump-tube-id2-4-5-6-7-8-10-12-14-16-19-25mm-transparent-vmq-4000029071443) | sourced |
-| | | | | | **$149.39** | | excl. row 28 |
+| | | | | | **$148.61** | | excl. row 28 |
 
 ## 7. Vacuum and extraction
 
@@ -197,7 +197,7 @@ No numbering gaps: rows are in build order, not order date.
 | Y axis | $69.67 |
 | Z axis | $52.99 |
 | Spindle | $183.19 |
-| Bed | $149.39 |
+| Bed | $148.61 |
 | Vacuum and extraction | $266.95 |
 | Material handling | $42.63 |
 | Tool changer | $49.05 |
@@ -206,11 +206,11 @@ No numbering gaps: rows are in build order, not order date.
 | Sensors | $64.03 |
 | Enclosure | $17.23 |
 | Tooling | $50.41 |
-| **Gross hardware** | **$1,482.12** |
+| **Gross hardware** | **$1,481.34** |
 | Less JLCPCB sponsorship (section 10) | −$172.13 |
-| **Cost to project** | **$1,309.99** |
-| Contingency, 20% | $262.00 |
-| **Total** | **$1,571.99** |
+| **Cost to project** | **$1,309.21** |
+| Contingency, 20% | $261.84 |
+| **Total** | **$1,571.05** |
 
 Excludes rows 21, 22, 25, 28, 40, 51 and 86, which have no real listing yet, and the variable
 JLCPCB assembly charges listed in row 49.
