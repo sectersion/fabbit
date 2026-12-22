@@ -116,10 +116,10 @@ No numbering gaps: rows are in build order, not order date.
 |---|---|---|---|---|---|---|---|
 | 49 | PCB | 4-layer, 100 × 100, ENIG | 5 | $18.38 | $91.90 | [JLCPCB quote](https://cart.jlcpcb.com/quote) | sourced |
 | 50 | Assembly | Standard PCBA single-side: setup $25.56 + stencil $8.21 fixed; placement $0.0016/joint, feeder loading $1.53/unique part, X-ray $1.64/pc, fixture $16.42, handling ≥$14.93, stencil storage $4.93, confirm $0.45, hand-soldering $3.58 extra | 1 | $33.77 | $33.77 | [JLCPCB assembly price](https://jlcpcb.com/help/article/pcb-assembly-price) | sourced |
-| 51 | MCU | RP2040, QFN-56 | 3 | $1.10 | $3.30 | LCSC **C2040** | verified |
-| 52 | Ethernet controller | W5500, LQFP-48 | 3 | $2.72 | $8.16 | LCSC **C32843** | verified |
+| 51 | MCU | RP2040, QFN-56 | 3 | $1.10 | $3.30 | [LCSC C2040](https://www.lcsc.com/product-detail/C2040.html) | verified |
+| 52 | Ethernet controller | W5500, LQFP-48 | 3 | $2.72 | $8.16 | [LCSC C32843](https://www.lcsc.com/product-detail/C32843.html) | verified |
 | 53 | Ethernet jack | RJ45 magjack, HR911105A, C12074 | 3 | $1.74 | $5.23 | [LCSC C12074](https://www.lcsc.com/product-detail/C12074.html) | sourced |
-| 54 | Stepper driver | TMC2209-LA-T, QFN-28 | 6 | $1.56 | $9.36 | LCSC **C2150710** | verified |
+| 54 | Stepper driver | TMC2209-LA-T, QFN-28 | 6 | $1.56 | $9.36 | [LCSC C2150710](https://www.lcsc.com/product-detail/C2150710.html) | verified |
 | 55 | Buck converter | 24 V → 5 V, 3 A, TPS5430DDAR, C9864 | 3 | $0.54 | $1.63 | [LCSC C9864](https://www.lcsc.com/product-detail/C9864.html) | sourced |
 | 56 | LDO | 5 V → 3.3 V, AMS1117-3.3, C6186 | 3 | $0.20 | $0.61 | [LCSC C6186](https://www.lcsc.com/product-detail/C6186.html) | sourced |
 | 57 | USB connector | USB-C, power only, 6P, C456012 | 3 | $0.04 | $0.11 | [LCSC C456012](https://www.lcsc.com/product-detail/C456012.html) | sourced |
