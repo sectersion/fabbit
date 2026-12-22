@@ -167,12 +167,12 @@ No numbering gaps: rows are in build order, not order date.
 
 | # | Part | Spec | Qty | Unit | Ext | Source | Status |
 |---|---|---|---|---|---|---|---|
-| 85 | Panel | Acrylic or aluminium, 3 mm, cut to size | 5 | $18.00 | $90.00 | SendCutSend | est |
-| 86 | Hinge | Piano or butt, 300 mm | 2 | $6.00 | $12.00 | Amazon | est |
-| 87 | Acoustic foam | 20 mm, self-adhesive | 1 | $30.00 | $30.00 | Amazon | est |
-| 88 | LED strip | 24 V, 1 m | 1 | $8.00 | $8.00 | AliExpress | est |
-| 89 | Panel fasteners | Cam latch | 4 | $5.00 | $20.00 | Amazon | est |
-| | | | | | **$160.00** | | |
+| 85 | Panel | Acrylic or aluminium, 3 mm, cut to size | 5 | — | — | SendCutSend | price needed |
+| 86 | Hinge | Piano hinge, 300 mm, 304 stainless, 2-pack | 1 | $7.99 | $7.99 | [Amazon B0D2MWW2X1](https://www.amazon.com/Stainless-Continuous-Hinges-Folding-Screws/dp/B0D2MWW2X1) | sourced |
+| 87 | Acoustic foam | 20 mm, self-adhesive, eggcrate, 33 × 13 in panel, 3 sq ft | 3 | $13.99 | $41.97 | [Amazon B0DXPQMW44](https://www.amazon.com/AggSound-Self-Adhesive-Absorption-Recording-Treatment/dp/B0DXPQMW44) | sourced |
+| 88 | LED strip | 24 V, 2835, 1 m, CRI 90+ | 1 | $1.19 | $1.19 | [AliExpress 32886330564](https://www.aliexpress.com/item/32886330564.html) | sourced |
+| 89 | Panel fasteners | Quarter-turn cam lock, 304 stainless, MS705-4, 20 mm cutout, triangle key | 4 | $2.09 | $8.36 | [Amazon B0DG334HZV](https://www.amazon.com/Triangle-Stainless-Industrial-Electric-Special/dp/B0DG334HZV) | sourced |
+| | | | | | **$59.51** | | excl. row 85 |
 
 ## 14. Tooling
 
@@ -202,15 +202,15 @@ No numbering gaps: rows are in build order, not order date.
 | Controller board | $189.77 |
 | Power and wiring | $136.00 |
 | Sensors | $64.03 |
-| Enclosure | $160.00 |
+| Enclosure | $59.51 |
 | Tooling | $53.00 |
-| **Gross hardware** | **$1,634.93** |
+| **Gross hardware** | **$1,534.44** |
 | Less JLCPCB sponsorship (section 10) | −$189.77 |
-| **Cost to project** | **$1,445.16** |
-| Contingency, 20% | $289.03 |
-| **Total** | **$1,734.19** |
+| **Cost to project** | **$1,344.67** |
+| Contingency, 20% | $268.93 |
+| **Total** | **$1,613.60** |
 
-Every row is priced.
+Excludes row 85, enclosure panels, which need a SendCutSend quote. Every other row is priced.
 
 ## Consumables, not in the total
 
