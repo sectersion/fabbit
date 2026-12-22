@@ -11,14 +11,14 @@ No numbering gaps: rows are in build order, not order date.
 
 | # | Part | Spec | Qty | Unit | Ext | Source | Status |
 |---|---|---|---|---|---|---|---|
-| 1 | Extrusion | 2040, 500 mm | 4 | $12.00 | $48.00 | AliExpress | est |
-| 2 | Extrusion | 2040, 400 mm | 4 | $10.00 | $40.00 | AliExpress | est |
-| 3 | Extrusion | 2020, 300 mm | 2 | $6.00 | $12.00 | AliExpress | est |
-| 4 | Corner bracket | 2020/2040, 90° | 16 | $0.60 | $9.60 | AliExpress | est |
-| 5 | T-nut | M5, pack of 100 | 1 | $8.00 | $8.00 | AliExpress | est |
-| 6 | Button head screw | M5 × 10, pack of 100 | 1 | $9.00 | $9.00 | AliExpress | est |
-| 7 | Feet | Rubber, M8 stud | 4 | $1.50 | $6.00 | AliExpress | est |
-| | | | | | **$132.60** | | |
+| 1 | Extrusion | 2040 T-slot, 500 mm | 4 | $15.01 | $60.04 | [EU 2040 profile](https://www.aliexpress.us/item/3256805844884811.html) | sourced |
+| 2 | Extrusion | 2040 T-slot, 400 mm | 4 | $12.59 | $50.36 | AliExpress | sourced |
+| 3 | Extrusion | 2020 T-slot, 300 mm | 2 | $7.03 | $14.06 | AliExpress | sourced |
+| 4 | Corner bracket | **2040 inside corner, 2-hole, M5, die-cast or machined** — the internal type that sits in the slot, not a flat joining plate | 16 | — | — | AliExpress | price needed |
+| 5 | Slot T-nut | **40-series (2040) M5**, 5-pack | 4 | $5.72 | $22.88 | AliExpress | sourced |
+| 6 | Button head screw | M5 × 10, 304 stainless, 10-pack | 4 | $2.94 | $11.76 | AliExpress | sourced |
+| 7 | Foot cover | Rubber, 2040 profile, 4-pack | 1 | $3.72 | $3.72 | AliExpress | sourced |
+| | | | | | **$162.82** | | excl. row 4 |
 
 ## 2. X axis
 
@@ -184,7 +184,7 @@ No numbering gaps: rows are in build order, not order date.
 
 | | |
 |---|---|
-| Frame | $132.60 |
+| Frame | $162.82 |
 | X axis | $102.89 |
 | Y axis | $58.63 |
 | Z axis | $87.99 |
@@ -198,11 +198,13 @@ No numbering gaps: rows are in build order, not order date.
 | Sensors | $28.00 |
 | Enclosure | $160.00 |
 | Tooling | $53.00 |
-| **Gross hardware** | **$1,554.21** |
-| Less JLCPCB sponsorship (boards, parts, assembly, section 10) | −$189.77 |
-| **Cost to project** | **$1,364.44** |
-| Contingency, 20% on project spend | $272.89 |
-| **Total** | **$1,637.33** |
+| **Gross hardware** | **$1,584.43** |
+| Less JLCPCB sponsorship (section 10) | −$189.77 |
+| **Cost to project** | **$1,394.66** |
+| Contingency, 20% | $278.93 |
+| **Total** | **$1,673.59** |
+
+Excludes row 4, corner brackets, which has no price yet. Every other row is priced.
 
 ## Consumables, not in the total
 
