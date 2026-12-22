@@ -1,8 +1,8 @@
 # BOM
 
 Every part, one row each. `Status` is `sourced` where a listing and price exist, `verified` where
-the part number and price were checked on the supplier's page, and `price needed` where no real
-listing has been found yet.
+the part number and price were checked on the supplier's page, `estimate` where the price is an
+estimate pending the design or a quote, and `price needed` where no real listing has been found yet.
 
 No numbering gaps: rows are in build order, not order date.
 
@@ -50,9 +50,9 @@ No numbering gaps: rows are in build order, not order date.
 | 18 | Ballscrew kit | SFU1204, 200 mm, BK10 + BF10 + DCG12H housing | 1 | $21.74 | $21.74 | [2251832853926580](https://www.aliexpress.us/item/2251832853926580.html) | sourced |
 | 19 | Coupler | Jaw, 5 × 8 | 1 | $4.75 | $4.75 | [3256805844884811](https://www.aliexpress.us/item/3256805844884811.html) | sourced |
 | 20 | Stepper | 42HS40 | 1 | $10.95 | $10.95 | [AliExpress 42HS40](https://www.aliexpress.us/item/3256805094903450.html) | sourced |
-| 21 | Plate | 6061, 6 mm, fixed — rail, BK10, BF10, motor | 1 | — | — | SendCutSend | price needed |
-| 22 | Plate | 6061, 6 mm, moving — block, housing, clamp | 1 | — | — | SendCutSend | price needed |
-| | | | | | **$49.80** | | excl. rows 21-22 |
+| 21 | Plate | 6061, 6 mm, fixed — rail, BK10, BF10, motor | 1 | $30.00 | $30.00 | SendCutSend | estimate |
+| 22 | Plate | 6061, 6 mm, moving — block, housing, clamp | 1 | $30.00 | $30.00 | SendCutSend | estimate |
+| | | | | | **$109.80** | | |
 
 ## 5. Spindle
 
@@ -69,10 +69,10 @@ No numbering gaps: rows are in build order, not order date.
 |---|---|---|---|---|---|---|---|
 | 26 | Platen | Aluminium tooling plate, 400 × 150 × 10 mm | 1 | $130.22 | $130.22 | [TCI 6061-T651 10 mm, 6 × 24 in](https://tciprecision.com/product/MG-6061-0394-06-24/) | sourced |
 | 27 | Gasket | Closed-cell foam, 5 mm × 10 mm section, 2 m | 1 | $8.89 | $8.89 | [Amazon B08LCVW98V](https://www.amazon.com/dp/B08LCVW98V) | sourced |
-| 28 | Plenum base | 6061 or MDF, 400 × 150 × 8 mm | 1 | — | — | SendCutSend | price needed |
+| 28 | Plenum base | 6061 or MDF, 400 × 150 × 8 mm | 1 | $40.00 | $40.00 | SendCutSend | estimate |
 | 29 | Hose barb | 1/4" NPT to 6 mm, straight, brass, 5-pack | 1 | $7.21 | $7.21 | [AliExpress 1005004001636115](https://www.aliexpress.com/item/1005004001636115.html) | sourced |
 | 30 | Tubing | Silicone, 6 mm ID, 1 m | 1 | $2.29 | $2.29 | [AliExpress](https://www.aliexpress.us/item/4000029071443.html) | sourced |
-| | | | | | **$148.61** | | excl. row 28 |
+| | | | | | **$188.61** | | |
 
 ## 7. Vacuum and extraction
 
@@ -93,11 +93,11 @@ No numbering gaps: rows are in build order, not order date.
 
 | # | Part | Spec | Qty | Unit | Ext | Source | Status |
 |---|---|---|---|---|---|---|---|
-| 40 | Hopper plate | Sheet metal, 120 × 120, bent | 1 | — | — | SendCutSend | price needed |
+| 40 | Hopper plate | Sheet metal, 120 × 120, bent | 1 | $25.00 | $25.00 | SendCutSend | estimate |
 | 41 | Spring | Compression, 20 mm OD, 10-pack | 1 | $6.50 | $6.50 | [AliExpress](https://www.aliexpress.us/item/1005001868693011.html) | sourced |
 | 42 | Suction cup | Bellows, 40 mm, 1/4" stem | 2 | $14.32 | $28.64 | [VacMotion PSB40-NBR-14MS](https://www.vacmotion.com/Details.aspx?Cat=Suctioncups&Id=3064) | sourced |
 | 43 | Push fitting | 6 mm, straight, 20-pack | 1 | $7.49 | $7.49 | [Amazon B0D14JNT3F](https://www.amazon.com/Pneumatic-Connector-Connect-fittings-Straight/dp/B0D14JNT3F) | sourced |
-| | | | | | **$42.63** | | excl. row 40 |
+| | | | | | **$67.63** | | |
 
 ## 9. Tool changer
 
@@ -168,12 +168,12 @@ No numbering gaps: rows are in build order, not order date.
 
 | # | Part | Spec | Qty | Unit | Ext | Source | Status |
 |---|---|---|---|---|---|---|---|
-| 85 | Panel | Acrylic or aluminium, 3 mm, cut to size | 5 | — | — | SendCutSend | price needed |
+| 85 | Panel | Acrylic or aluminium, 3 mm, cut to size | 5 | $20.00 | $100.00 | SendCutSend | estimate |
 | 86 | Hinge | Piano hinge, 300 mm, 304 stainless, 2-pack | 1 | $7.99 | $7.99 | [Amazon B0D2MWW2X1](https://www.amazon.com/Stainless-Continuous-Hinges-Folding-Screws/dp/B0D2MWW2X1) | sourced |
 | 87 | Acoustic foam | 20 mm, self-adhesive, eggcrate, 50 × 300 cm roll | 1 | $4.69 | $4.69 | [AliExpress 1005013224715560](https://www.aliexpress.com/item/1005013224715560.html) | sourced |
 | 88 | LED strip | 24 V, 2835, 1 m, CRI 90+ | 1 | $1.19 | $1.19 | [AliExpress 32886330564](https://www.aliexpress.com/item/32886330564.html) | sourced |
 | 89 | Panel fasteners | Quarter-turn cam lock, stainless, MS705-4, triangle key | 4 | $0.84 | $3.36 | [AliExpress 1005011816442269](https://www.aliexpress.com/item/1005011816442269.html) | sourced |
-| | | | | | **$17.23** | | excl. row 85 |
+| | | | | | **$117.23** | | |
 
 ## 14. Tooling
 
@@ -194,25 +194,25 @@ No numbering gaps: rows are in build order, not order date.
 | Frame | $180.12 |
 | X axis | $103.96 |
 | Y axis | $66.48 |
-| Z axis | $49.80 |
+| Z axis | $109.80 |
 | Spindle | $197.18 |
-| Bed | $148.61 |
+| Bed | $188.61 |
 | Vacuum and extraction | $266.95 |
-| Material handling | $42.63 |
+| Material handling | $67.63 |
 | Tool changer | $45.86 |
 | Controller board | $172.13 |
 | Power and wiring | $80.01 |
 | Sensors | $64.03 |
-| Enclosure | $17.23 |
+| Enclosure | $117.23 |
 | Tooling | $50.41 |
-| **Gross hardware** | **$1,485.40** |
+| **Gross hardware** | **$1,710.40** |
 | Less JLCPCB sponsorship (section 10) | −$172.13 |
-| **Cost to project** | **$1,313.27** |
-| Contingency, 20% | $262.65 |
-| **Total** | **$1,575.92** |
+| **Cost to project** | **$1,538.27** |
+| Contingency, 20% | $307.65 |
+| **Total** | **$1,845.92** |
 
-Excludes rows 21, 22, 28, 40 and 85, which have no real listing yet, and the variable
-JLCPCB assembly charges listed in row 50.
+Rows 21, 22, 28, 40 and 85 are SendCutSend estimates pending the design; the variable
+JLCPCB assembly charges listed in row 50 are excluded.
 
 ## Consumables, not in the total
 
