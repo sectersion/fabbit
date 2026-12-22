@@ -1,139 +1,214 @@
 # BOM
 
-Two kinds of line: **sourced** rows have a real listing and a real price. **Allowance** rows are
-estimates for parts not yet picked, kept so the total is complete. Replace an allowance with a
-sourced row as you find the part.
+Every part, one row each. `Status` is `sourced` where a listing and price exist, `est` where the
+price is a class estimate for a part not yet picked.
 
-Prices are before tax and freight.
+No numbering gaps: rows are in build order, not order date.
 
-## Sourced
+---
 
-| # | Part | Spec | Qty | Unit | Ext | Source | Date | Notes |
-|---|---|---|---|---|---|---|---|---|
-| 1 | Spindle kit | 0.8 kW ER11, 24000 RPM, air cooled, body Ø65 × 223 mm, 110 V variant; includes 1.5 kW VFD, 65 mm clamp, 9 × ER11 collets (Φ1-Φ7 + Φ4, Φ6), aviation plug | 1 | $163.49 | $163.49 | [AliExpress 3256807888040504](https://www.aliexpress.us/item/3256807888040504.html) | 2026-12-19 | 4 × 7002 bearings, max torque 0.32 N·m, 3.0 A, 400 Hz |
-| 2 | Linear rail | MGN15H, 150 mm, with carriage | 1 | $12.36 | $12.36 | [AliExpress 2252799821165718](https://www.aliexpress.us/item/2252799821165718.html) | 2026-12-19 | Z axis. 16 mm block height, 32 mm wide, 43.4 mm long, 21.56 N·m allowable moment |
-| 3 | Ballscrew kit | SFU1204, C7 rolled, 200 mm, BK10 + BF10 + DCG12H nut housing + coupler | 1 | $21.74 | $21.74 | [AliExpress 2251832853926580](https://www.aliexpress.us/item/2251832853926580.html) | 2026-12-19 | Z axis. 4 mm lead. Coupler supplied is 6.35 × 8 mm, unused |
-| 4 | Stepper | NEMA 17 42HS40, 2 A, 0.42-0.48 N·m, 5 mm shaft, 40 mm body, 1 m cable | 4 | $14.14 | $56.56 | AliExpress | 2026-12-19 | X, Y, Z and the nut runner |
-| 5 | Coupler | Jaw spider coupler, D25 × L35, 5 × 8 mm | 3 | $4.75 | $14.25 | [AliExpress 3256805844884811](https://www.aliexpress.us/item/3256805844884811.html) | 2026-12-19 | One per axis; replaces the 6.35 × 8 in each ballscrew kit |
-| 6 | Collet | ER11-1/8 (3.175 mm), imperial, accuracy 0.005 mm | 2 | $9.85 | $19.70 | [AliExpress 3256811372675418](https://www.aliexpress.us/item/3256811372675418.html) | 2026-12-19 | One in use, one spare |
-| 7 | Z axis plates | 6061, 6 mm — fixed (rail, BK10, BF10, motor) and moving (block, nut housing, clamp) | 1 | $35.00 | $35.00 | SendCutSend | 2026-12-19 | Two plates with holes, cut from DXF; confirm at order |
-| 8 | Spindle cable | GX16-4, shielded, 4-core 1.5 mm², 2 m | 1 | $12.00 | $12.00 | AliExpress | 2026-12-22 | Check the kit box first; many include one |
-| | | | | | **$335.10** | | | |
+## 1. Frame
 
-## Allowances
+| # | Part | Spec | Qty | Unit | Ext | Source | Status |
+|---|---|---|---|---|---|---|---|
+| 1 | Extrusion | 2040, 500 mm | 4 | $12.00 | $48.00 | AliExpress | est |
+| 2 | Extrusion | 2040, 400 mm | 4 | $10.00 | $40.00 | AliExpress | est |
+| 3 | Extrusion | 2020, 300 mm | 2 | $6.00 | $12.00 | AliExpress | est |
+| 4 | Corner bracket | 2020/2040, 90° | 16 | $0.60 | $9.60 | AliExpress | est |
+| 5 | T-nut | M5, pack of 100 | 1 | $8.00 | $8.00 | AliExpress | est |
+| 6 | Button head screw | M5 × 10, pack of 100 | 1 | $9.00 | $9.00 | AliExpress | est |
+| 7 | Feet | Rubber, M8 stud | 4 | $1.50 | $6.00 | AliExpress | est |
+| | | | | | **$132.60** | | |
 
-Not yet sourced. Prices are class estimates for budgeting, replaceable one row at a time.
+## 2. X axis
 
-### Frame
+| # | Part | Spec | Qty | Unit | Ext | Source | Status |
+|---|---|---|---|---|---|---|---|
+| 8 | Linear rail | MGN15H, 400 mm, with 2 carriages | 2 | $28.00 | $56.00 | AliExpress | est |
+| 9 | Ballscrew kit | SFU1204, 400 mm, BK10 + BF10 + housing | 1 | $28.00 | $28.00 | AliExpress | est |
+| 10 | Coupler | Jaw, 5 × 8 | 1 | $4.75 | $4.75 | [3256805844884811](https://www.aliexpress.us/item/3256805844884811.html) | sourced |
+| 11 | Stepper | 42HS40 | 1 | $14.14 | $14.14 | AliExpress | sourced |
+| | | | | | **$102.89** | | |
 
-| Part | Spec | Qty | Unit | Ext |
-|---|---|---|---|---|
-| Extrusion | 2040, 500 mm | 4 | $12 | $48 |
-| Extrusion | 2040, 400 mm | 4 | $10 | $40 |
-| Brackets, corner plates, T-nuts | — | 1 | $30 | $30 |
-| | | | | **$118** |
+## 3. Y axis
 
-### X and Y motion
+| # | Part | Spec | Qty | Unit | Ext | Source | Status |
+|---|---|---|---|---|---|---|---|
+| 12 | Linear rail | MGN15H, 200 mm, with 2 carriages | 1 | $18.00 | $18.00 | AliExpress | est |
+| 13 | Ballscrew kit | SFU1204, 200 mm, BK10 + BF10 + housing | 1 | $21.74 | $21.74 | [2251832853926580](https://www.aliexpress.us/item/2251832853926580.html) | sourced |
+| 14 | Coupler | Jaw, 5 × 8 | 1 | $4.75 | $4.75 | [3256805844884811](https://www.aliexpress.us/item/3256805844884811.html) | sourced |
+| 15 | Stepper | 42HS40 | 1 | $14.14 | $14.14 | AliExpress | sourced |
+| | | | | | **$58.63** | | |
 
-| Part | Spec | Qty | Unit | Ext |
-|---|---|---|---|---|
-| Linear rail | MGN15H, 400 mm, X | 2 | $20 | $40 |
-| Linear rail | MGN15H, 200 mm, Y | 1 | $14 | $14 |
-| Ballscrew kit | SFU1204, 400 mm, BK10/BF10, housing | 1 | $28 | $28 |
-| Ballscrew kit | SFU1204, 200 mm, BK10/BF10, housing | 1 | $22 | $22 |
-| Plate, X carriage | 6061, 6 mm, SendCutSend | 1 | $30 | $30 |
-| | | | | **$134** |
+## 4. Z axis
 
-### Bed
+| # | Part | Spec | Qty | Unit | Ext | Source | Status |
+|---|---|---|---|---|---|---|---|
+| 16 | Linear rail | MGN15H, 150 mm, with carriage | 1 | $12.36 | $12.36 | [2252799821165718](https://www.aliexpress.us/item/2252799821165718.html) | sourced |
+| 17 | Ballscrew kit | SFU1204, 200 mm, BK10 + BF10 + DCG12H housing | 1 | $21.74 | $21.74 | [2251832853926580](https://www.aliexpress.us/item/2251832853926580.html) | sourced |
+| 18 | Coupler | Jaw, 5 × 8 | 1 | $4.75 | $4.75 | [3256805844884811](https://www.aliexpress.us/item/3256805844884811.html) | sourced |
+| 19 | Stepper | 42HS40 | 1 | $14.14 | $14.14 | AliExpress | sourced |
+| 20 | Plate | 6061, 6 mm, fixed — rail, BK10, BF10, motor | 1 | — | — | SendCutSend | est |
+| 21 | Plate | 6061, 6 mm, moving — block, housing, clamp | 1 | — | $35.00 | SendCutSend | est |
+| | | | | | **$87.99** | | |
 
-| Part | Spec | Qty | Unit | Ext |
-|---|---|---|---|---|
-| Platen | Aluminium tooling plate, 400 × 150 × 10 mm | 1 | $45 | $45 |
-| Gasket | Closed-cell foam, 5 mm | 1 | $8 | $8 |
-| Plenum and fittings | — | 1 | $20 | $20 |
-| | | | | **$73** |
+## 5. Spindle
 
-### Vacuum and extraction
+| # | Part | Spec | Qty | Unit | Ext | Source | Status |
+|---|---|---|---|---|---|---|---|
+| 22 | Spindle kit | 0.8 kW ER11, 24000 RPM, air cooled, Ø65 × 223, 110 V; 1.5 kW VFD, 65 mm clamp, 9 collets, aviation plug | 1 | $163.49 | $163.49 | [3256807888040504](https://www.aliexpress.us/item/3256807888040504.html) | sourced |
+| 23 | Collet | ER11-1/8, 3.175 mm, 0.005 mm | 2 | $9.85 | $19.70 | [3256811372675418](https://www.aliexpress.us/item/3256811372675418.html) | sourced |
+| 24 | Cable | GX16-4, shielded, 4-core 1.5 mm², 2 m | 1 | $12.00 | $12.00 | AliExpress | est |
+| | | | | | **$195.19** | | |
 
-| Part | Spec | Qty | Unit | Ext |
-|---|---|---|---|---|
-| Vacuum pump | Rotary vane, 24 V, ~60 L/min | 1 | $55 | $55 |
-| Blower | Centrifugal, 120 V, 250 W | 1 | $45 | $45 |
-| HEPA filter | H13, internal | 1 | $25 | $25 |
-| Prefilter | Washable foam | 1 | $6 | $6 |
-| Pressure switches | — | 3 | $8 | $24 |
-| Inline filter | Platen and pump | 1 | $8 | $8 |
-| | | | | **$163** |
+## 6. Bed
 
-### Electronics
+| # | Part | Spec | Qty | Unit | Ext | Source | Status |
+|---|---|---|---|---|---|---|---|
+| 25 | Platen | Aluminium tooling plate, 400 × 150 × 10 mm | 1 | $45.00 | $45.00 | Amazon | est |
+| 26 | Gasket | Closed-cell foam, 5 mm × 10 mm section, 2 m | 1 | $8.00 | $8.00 | Amazon | est |
+| 27 | Plenum base | 6061 or MDF, 400 × 150 × 8 mm | 1 | $12.00 | $12.00 | SendCutSend | est |
+| 28 | Hose barb | 1/4" NPT to 6 mm, straight | 2 | $3.00 | $6.00 | AliExpress | est |
+| 29 | Tubing | Silicone, 6 mm ID, 1 m | 1 | $5.00 | $5.00 | AliExpress | est |
+| | | | | | **$76.00** | | |
 
-| Part | Spec | Qty | Unit | Ext |
-|---|---|---|---|---|
-| Controller PCB | 4-layer, 100 × 100, ENIG, 5 pcs | 1 | $12 | $12 |
-| Assembly fees | Stencil, setup, placement | 1 | $60 | $60 |
-| Respin allowance | One revision | 1 | $45 | $45 |
-| RP2040, W5500, magjack, TMC2209 ×6, bucks, passives | LCSC | 1 | $74 | $74 |
-| PSU | 24 V, 10 A, enclosed | 1 | $35 | $35 |
-| Mains hardware | DIN rail, contactor, fuses, inlet, terminals | 1 | $80 | $80 |
-| Cable chain, wire, connectors | — | 1 | $70 | $70 |
-| Limit switches | Homing | 3 | $4 | $12 |
-| E-stop | Latching | 1 | $8 | $8 |
-| | | | | **$396** |
+## 7. Vacuum and extraction
 
-### Enclosure
+| # | Part | Spec | Qty | Unit | Ext | Source | Status |
+|---|---|---|---|---|---|---|---|
+| 30 | Vacuum pump | Rotary vane, 24 V, ~60 L/min | 1 | $55.00 | $55.00 | AliExpress | est |
+| 31 | Solenoid valve | 2-way, 24 V, 1/4" | 2 | $5.00 | $10.00 | AliExpress | est |
+| 32 | Pressure switch | Adjustable, 24 V | 3 | $8.00 | $24.00 | AliExpress | est |
+| 33 | HEPA filter | H13 element | 1 | $25.00 | $25.00 | Amazon | est |
+| 34 | Prefilter | Washable foam sheet | 1 | $6.00 | $6.00 | Amazon | est |
+| 35 | Blower | Centrifugal, 120 V, 250 W | 1 | $45.00 | $45.00 | AliExpress | est |
+| 36 | Duct hose | 32 mm, 1.5 m | 1 | $10.00 | $10.00 | AliExpress | est |
+| 37 | Hose clamp | 25-40 mm | 6 | $1.00 | $6.00 | AliExpress | est |
+| 38 | Vacuum gauge | Dial, -100 kPa | 1 | $7.00 | $7.00 | AliExpress | est |
+| | | | | | **$188.00** | | |
 
-| Part | Spec | Qty | Unit | Ext |
-|---|---|---|---|---|
-| Panels, frame, hinges, lid interlock, acoustic lining | — | 1 | $180 | $180 |
-| | | | | **$180** |
+## 8. Material handling
 
-### Material handling
+| # | Part | Spec | Qty | Unit | Ext | Source | Status |
+|---|---|---|---|---|---|---|---|
+| 39 | Hopper plate | Sheet metal, 120 × 120, bent | 1 | $12.00 | $12.00 | SendCutSend | est |
+| 40 | Spring | Compression, 20 mm OD | 2 | $3.00 | $6.00 | AliExpress | est |
+| 41 | Suction cup | Bellows, 40 mm, 1/4" stem | 2 | $6.00 | $12.00 | AliExpress | est |
+| 42 | Push fitting | 6 mm, straight | 4 | $1.25 | $5.00 | AliExpress | est |
+| | | | | | **$35.00** | | |
 
-| Part | Spec | Qty | Unit | Ext |
-|---|---|---|---|---|
-| Hopper platform | Spring-loaded, sheet metal | 1 | $20 | $20 |
-| Suction cup | Bellows, 40 mm | 2 | $6 | $12 |
-| Solenoid valve | 24 V | 1 | $5 | $5 |
-| Tubing and fittings | — | 1 | $10 | $10 |
-| | | | | **$47** |
+## 9. Tool changer
 
-### Tool changer
+| # | Part | Spec | Qty | Unit | Ext | Source | Status |
+|---|---|---|---|---|---|---|---|
+| 43 | Nut socket | 12 mm A/F, 25 mm reach, 1/4" hex drive | 1 | $15.00 | $15.00 | AliExpress | est |
+| 44 | Lock pin | Solenoid-actuated, 24 V | 1 | $25.00 | $25.00 | AliExpress | est |
+| 45 | Tool station | ER11 collet + nut + bit, assembled | 3 | $12.00 | $36.00 | AliExpress | est |
+| 46 | Rack | Printed, 3 stations, brush rings | 1 | $25.00 | $25.00 | print | est |
+| 47 | Stepper | 42HS40 | 1 | $14.14 | $14.14 | AliExpress | sourced |
+| | | | | | **$115.14** | | |
 
-| Part | Spec | Qty | Unit | Ext |
-|---|---|---|---|---|
-| Nut driver | Socket and coupling | 1 | $15 | $15 |
-| Lock pin | With solenoid | 1 | $25 | $25 |
-| Tool stations | Collet + nut + bit, pre-assembled | 3 | $12 | $36 |
-| Rack | Printed, with brush rings | 1 | $25 | $25 |
-| | | | | **$101** |
+## 10. Controller board
 
-### Tooling and fasteners
+| # | Part | Spec | Qty | Unit | Ext | Source | Status |
+|---|---|---|---|---|---|---|---|
+| 48 | PCB | 4-layer, 100 × 100, ENIG | 5 | $2.40 | $12.00 | JLCPCB | est |
+| 49 | Assembly | Stencil, setup, placement, one side | 1 | $60.00 | $60.00 | JLCPCB | est |
+| 50 | Respin allowance | One revision | 1 | $45.00 | $45.00 | JLCPCB | est |
+| 51 | MCU | RP2040, QFN-56 | 3 | $1.50 | $4.50 | LCSC | est |
+| 52 | Ethernet controller | W5500, LQFP-48 | 3 | $1.80 | $5.40 | LCSC | est |
+| 53 | Ethernet jack | RJ45 magjack | 3 | $2.00 | $6.00 | LCSC | est |
+| 54 | Stepper driver | TMC2209, QFN | 6 | $3.00 | $18.00 | LCSC | est |
+| 55 | Buck converter | 24 V → 5 V, 3 A | 3 | $1.50 | $4.50 | LCSC | est |
+| 56 | LDO | 5 V → 3.3 V | 3 | $0.50 | $1.50 | LCSC | est |
+| 57 | USB connector | USB-C, power only | 3 | $1.00 | $3.00 | LCSC | est |
+| 58 | Oscillator | 25 MHz for W5500 | 3 | $0.35 | $1.05 | LCSC | est |
+| 59 | Tactile switch | Reset, boot | 6 | $0.20 | $1.20 | LCSC | est |
+| 60 | MOSFET | Solenoid drive, 4 A | 4 | $0.50 | $2.00 | LCSC | est |
+| 61 | Diode | Flyback, 3 A | 4 | $0.10 | $0.40 | LCSC | est |
+| 62 | Terminal block | 5.08 mm, 4-pin | 6 | $1.10 | $6.60 | LCSC | est |
+| 63 | Terminal block | 5.08 mm, 2-pin | 4 | $0.80 | $3.20 | LCSC | est |
+| 64 | Header | 2.54 mm, 1×8 | 5 | $0.50 | $2.50 | LCSC | est |
+| 65 | Passives | Resistors, capacitors, 0603 and 0805, roughly 40 lines | 1 | $20.00 | $20.00 | LCSC | est |
+| | | | | | **$196.85** | | |
 
-| Part | Spec | Qty | Unit | Ext |
-|---|---|---|---|---|
-| V-bit | 0.2 mm, 30° | 10 | $2 | $20 |
-| Drill | Carbide, 0.9 mm | 10 | $1.50 | $15 |
-| Endmill | 1.0 mm, 2-flute | 5 | $2 | $10 |
-| Fasteners | M3/M4/M5 assortment | 1 | $25 | $25 |
-| | | | | **$70** |
+## 11. Power and wiring
+
+| # | Part | Spec | Qty | Unit | Ext | Source | Status |
+|---|---|---|---|---|---|---|---|
+| 66 | PSU | 24 V, 10 A, enclosed | 1 | $35.00 | $35.00 | AliExpress | est |
+| 67 | IEC inlet | Fused, with switch | 1 | $8.00 | $8.00 | AliExpress | est |
+| 68 | Contactor | 24 V coil, 10 A | 1 | $12.00 | $12.00 | AliExpress | est |
+| 69 | Fuse holders and fuses | 5 × 20 mm | 1 | $8.00 | $8.00 | AliExpress | est |
+| 70 | DIN rail | 35 mm, 1 m | 1 | $6.00 | $6.00 | AliExpress | est |
+| 71 | Terminal blocks | DIN mount, 2.5 mm² | 20 | $1.00 | $20.00 | AliExpress | est |
+| 72 | Cable chain | 10 × 20 mm, 1 m | 1 | $15.00 | $15.00 | AliExpress | est |
+| 73 | Wire | 18 AWG and 22 AWG, assorted colours | 1 | $20.00 | $20.00 | AliExpress | est |
+| 74 | Ferrules and crimp set | — | 1 | $8.00 | $8.00 | AliExpress | est |
+| 75 | Earth stud and cable | M5, 4 mm² | 1 | $4.00 | $4.00 | Amazon | est |
+| | | | | | **$136.00** | | |
+
+## 12. Sensors
+
+| # | Part | Spec | Qty | Unit | Ext | Source | Status |
+|---|---|---|---|---|---|---|---|
+| 76 | Limit switch | Mechanical, NO | 3 | $4.00 | $12.00 | AliExpress | est |
+| 77 | E-stop | Latching, NC | 1 | $8.00 | $8.00 | AliExpress | est |
+| 78 | Door interlock | Magnetic reed | 1 | $8.00 | $8.00 | AliExpress | est |
+| | | | | | **$28.00** | | |
+
+## 13. Enclosure
+
+| # | Part | Spec | Qty | Unit | Ext | Source | Status |
+|---|---|---|---|---|---|---|---|
+| 79 | Panel | Acrylic or aluminium, 3 mm, cut to size | 5 | $18.00 | $90.00 | SendCutSend | est |
+| 80 | Hinge | Piano or butt, 300 mm | 2 | $6.00 | $12.00 | Amazon | est |
+| 81 | Acoustic foam | 20 mm, self-adhesive | 1 | $30.00 | $30.00 | Amazon | est |
+| 82 | LED strip | 24 V, 1 m | 1 | $8.00 | $8.00 | AliExpress | est |
+| 83 | Panel fasteners | Cam latch | 4 | $5.00 | $20.00 | Amazon | est |
+| | | | | | **$160.00** | | |
+
+## 14. Tooling
+
+| # | Part | Spec | Qty | Unit | Ext | Source | Status |
+|---|---|---|---|---|---|---|---|
+| 84 | V-bit | 0.2 mm, 30° | 10 | $2.00 | $20.00 | AliExpress | est |
+| 85 | Drill | Carbide, 0.9 mm | 10 | $1.50 | $15.00 | AliExpress | est |
+| 86 | Endmill | 1.0 mm, 2-flute | 5 | $2.00 | $10.00 | AliExpress | est |
+| 87 | Fastener kit | M3, M4 assorted | 1 | $8.00 | $8.00 | AliExpress | est |
+| | | | | | **$53.00** | | |
+
+---
 
 ## Totals
 
 | | |
 |---|---|
-| Sourced | $335.10 |
-| Allowances | $1,282 |
-| **Hardware subtotal** | **$1,617** |
-| Contingency, 20% | $323 |
-| **Total** | **$1,940** |
+| Frame | $132.60 |
+| X axis | $102.89 |
+| Y axis | $58.63 |
+| Z axis | $87.99 |
+| Spindle | $195.19 |
+| Bed | $76.00 |
+| Vacuum and extraction | $188.00 |
+| Material handling | $35.00 |
+| Tool changer | $115.14 |
+| Controller board | $196.85 |
+| Power and wiring | $136.00 |
+| Sensors | $28.00 |
+| Enclosure | $160.00 |
+| Tooling | $53.00 |
+| **Hardware subtotal** | **$1,565.29** |
+| Contingency, 20% | $313.06 |
+| **Total** | **$1,878.35** |
 
-## Consumables
+## Consumables, not in the total
 
 | Part | Spec | Qty | Unit | Ext |
 |---|---|---|---|---|
-| FR2 blank | 120 × 120 × 1.6 mm, single sided | 50 | $0.70 | $35 |
+| FR2 blank | 120 × 120 × 1.6 mm, single sided | 50 | $0.70 | $35.00 |
 
-## Not in this BOM
+## Not included
 
-Freight and import duty, roughly $100-150 for this mix. Assembly labour. Software, all open
-source.
+Freight and import duty, roughly $100-150 for this mix. Assembly labour. Software: KiCad,
+pcb2gcode or FlatCAM, grblHAL, all open source.
