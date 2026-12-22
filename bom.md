@@ -152,30 +152,36 @@ No numbering gaps: rows are in build order, not order date.
 
 | # | Part | Spec | Qty | Unit | Ext | Source | Status |
 |---|---|---|---|---|---|---|---|
-| 76 | Limit switch | Mechanical, NO | 3 | $4.00 | $12.00 | AliExpress | est |
-| 77 | E-stop | Latching, NC | 1 | $8.00 | $8.00 | AliExpress | est |
-| 78 | Door interlock | Magnetic reed | 1 | $8.00 | $8.00 | AliExpress | est |
-| | | | | | **$28.00** | | |
+| 76 | Home switch | Optical slotted, NPN, 5-24 V, EE-SX670 — X, Y, Z | 3 | $3.25 | $9.75 | [Hilink EE-SX670](https://www.aliexpress.com/item/1005009558478784.html) | sourced |
+| 77 | Tool setter | Z-axis, spring-loaded plunger, NO, 24 V — measures tool length after each ATC change | 1 | $12.19 | $12.19 | [Aubalasti](https://alitools.io/en/showcase/aubalasti-z-axis-setter-tool-setting-instrument-auto-check-tool-sensor-block-zero-setting-sensor-for-cnc-router-4001274229239) | sourced |
+| 78 | E-stop | 22 mm mushroom, latching, 1NO+1NC, LA38-11ZS | 1 | $6.98 | $6.98 | [LA38-11ZS](https://bulkswitchmarts.com/product/22mm-1no-1nc-elevator-power-supply-mushroom-head-emergency-stop-button-switch-la38-11zs/) | sourced |
+| 79 | Door interlock | Magnetic reed, NC, MC-38 | 1 | $2.23 | $2.23 | [MC-38](https://www.aliexpress.com/item/1005008131224455.html) | sourced |
+| 80 | Lock pin sensor | Hall effect, A3144 module, with magnet — confirms ATC pin engaged | 1 | $1.30 | $1.30 | [KY-003 10-pack](https://www.aliexpress.com/item/1005011991709943.html) | sourced |
+| 81 | Nut-runner home | Optical slotted, NPN, EE-SX670 — ATC socket axis | 1 | $3.25 | $3.25 | [Hilink EE-SX670](https://www.aliexpress.com/item/1005009558478784.html) | sourced |
+| 82 | Far-end limit | Optical slotted, NPN, EE-SX670 — X and Y hard limits | 2 | $3.25 | $6.50 | [Hilink EE-SX670](https://www.aliexpress.com/item/1005009558478784.html) | sourced |
+| 83 | Smoke detector | 24 V, relay output, YT142 — cuts spindle power | 1 | $12.08 | $12.08 | [zoanco YT142](https://alitools.io/en/showcase/4-wire-conventional-smoke-detector-with-relay-output-12v-24v-smoke-alarm-like-r6601-conventional-smoke-detector-1452113191) | sourced |
+| 84 | Tool-present sensor | Optical slotted, NPN, EE-SX670 — one per rack station | 3 | $3.25 | $9.75 | [Hilink EE-SX670](https://www.aliexpress.com/item/1005009558478784.html) | sourced |
+| | | | | | **$64.03** | | |
 
 ## 13. Enclosure
 
 | # | Part | Spec | Qty | Unit | Ext | Source | Status |
 |---|---|---|---|---|---|---|---|
-| 79 | Panel | Acrylic or aluminium, 3 mm, cut to size | 5 | $18.00 | $90.00 | SendCutSend | est |
-| 80 | Hinge | Piano or butt, 300 mm | 2 | $6.00 | $12.00 | Amazon | est |
-| 81 | Acoustic foam | 20 mm, self-adhesive | 1 | $30.00 | $30.00 | Amazon | est |
-| 82 | LED strip | 24 V, 1 m | 1 | $8.00 | $8.00 | AliExpress | est |
-| 83 | Panel fasteners | Cam latch | 4 | $5.00 | $20.00 | Amazon | est |
+| 85 | Panel | Acrylic or aluminium, 3 mm, cut to size | 5 | $18.00 | $90.00 | SendCutSend | est |
+| 86 | Hinge | Piano or butt, 300 mm | 2 | $6.00 | $12.00 | Amazon | est |
+| 87 | Acoustic foam | 20 mm, self-adhesive | 1 | $30.00 | $30.00 | Amazon | est |
+| 88 | LED strip | 24 V, 1 m | 1 | $8.00 | $8.00 | AliExpress | est |
+| 89 | Panel fasteners | Cam latch | 4 | $5.00 | $20.00 | Amazon | est |
 | | | | | | **$160.00** | | |
 
 ## 14. Tooling
 
 | # | Part | Spec | Qty | Unit | Ext | Source | Status |
 |---|---|---|---|---|---|---|---|
-| 84 | V-bit | 0.2 mm, 30° | 10 | $2.00 | $20.00 | AliExpress | est |
-| 85 | Drill | Carbide, 0.9 mm | 10 | $1.50 | $15.00 | AliExpress | est |
-| 86 | Endmill | 1.0 mm, 2-flute | 5 | $2.00 | $10.00 | AliExpress | est |
-| 87 | Fastener kit | M3, M4 assorted | 1 | $8.00 | $8.00 | AliExpress | est |
+| 90 | V-bit | 0.2 mm, 30° | 10 | $2.00 | $20.00 | AliExpress | est |
+| 91 | Drill | Carbide, 0.9 mm | 10 | $1.50 | $15.00 | AliExpress | est |
+| 92 | Endmill | 1.0 mm, 2-flute | 5 | $2.00 | $10.00 | AliExpress | est |
+| 93 | Fastener kit | M3, M4 assorted | 1 | $8.00 | $8.00 | AliExpress | est |
 | | | | | | **$53.00** | | |
 
 ---
@@ -195,14 +201,14 @@ No numbering gaps: rows are in build order, not order date.
 | Tool changer | $115.14 |
 | Controller board | $189.77 |
 | Power and wiring | $136.00 |
-| Sensors | $28.00 |
+| Sensors | $64.03 |
 | Enclosure | $160.00 |
 | Tooling | $53.00 |
-| **Gross hardware** | **$1,598.90** |
+| **Gross hardware** | **$1,634.93** |
 | Less JLCPCB sponsorship (section 10) | −$189.77 |
-| **Cost to project** | **$1,409.13** |
-| Contingency, 20% | $281.83 |
-| **Total** | **$1,690.96** |
+| **Cost to project** | **$1,445.16** |
+| Contingency, 20% | $289.03 |
+| **Total** | **$1,734.19** |
 
 Every row is priced.
 
